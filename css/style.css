@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* text for screen readers only */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 ::selection{background:var(--amber);color:var(--bg)}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:-.015em;margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:-.015em;margin:0;text-wrap:balance}
 h1 em,h2 em,h3 em{font-style:italic}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 26px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;letter-spacing:.04em;text-decoration:none;transition:background .25s,color .25s}
@@ -204,21 +204,41 @@ aside.open{transform:none}
 }
 @media(max-width:760px){
   nav .in{gap:10px;height:58px}
+  nav.solid,nav:has(.links.open){background:var(--bg)}
   .logo{margin-right:auto}
   .menub{display:block}
-  .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:0 20px 10px;background:rgba(11,10,9,.97);border-bottom:1px solid var(--line)}
+  /* the menu fills the screen below the bar */
+  .links{display:none;position:fixed;top:58px;left:0;right:0;bottom:0;flex-direction:column;gap:0;padding:8px 20px calc(24px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);overflow:auto}
   .links.open{display:flex}
-  .links a{padding:15px 0;font-size:15px;border-bottom:1px solid var(--line)}
-  .links a:last-child{border-bottom:0}
-  /* phones: the titles cover more of the picture, so the scrim reaches higher */
-  .stage::after{background:linear-gradient(to top,rgba(8,7,6,.94) 0%,rgba(8,7,6,.78) 38%,rgba(8,7,6,.2) 62%,rgba(8,7,6,0) 72%),linear-gradient(to bottom,rgba(8,7,6,.6) 0%,rgba(8,7,6,0) 14%)}
-  .sec{min-height:125svh;padding-bottom:9svh}
-  .txt p{font-size:15px;margin-top:16px}
-  .k{margin-bottom:14px}
-  .sec{padding-top:80px}
+  .links a{padding:18px 0;font-family:var(--display);font-size:32px;line-height:1.1;letter-spacing:0;color:var(--ink);border-bottom:1px solid var(--line)}
+  /* Phones: js/tour.js draws the picture as a frame at the top of the screen that fades into the
+     page, and each section's words rest below it, fully on screen. The scrim only darkens the top
+     of the picture under the bar. */
+  .stage::after{background:linear-gradient(to bottom,rgba(8,7,6,.6) 0%,rgba(8,7,6,0) 14%)}
+  .sec,.sec.hero,.sec.beat{min-height:100vh;min-height:100svh;padding:80px 20px calc(5svh + env(safe-area-inset-bottom))}
+  .hero h1{font-size:clamp(36px,10.6vw,46px)}
+  .sec h2{font-size:clamp(30px,8.6vw,38px)}
+  .txt p{font-size:15px;margin-top:14px}
+  .k{margin-bottom:12px}
+  .cue{margin-top:18px!important}
+  .cue i{height:30px}
+  .panel{gap:0}
   .credit{bottom:auto;top:66px}
-  .tabs{gap:22px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .tab{flex:none}
+  /* after the film: tighter spacing for a phone */
+  .band{padding:72px 20px}
+  .head{margin-bottom:32px}
+  h2.t,.cform h2.t{font-size:clamp(40px,11.4vw,54px)}
+  .lede{font-size:16px}
+  .tabs{gap:0 22px;margin-bottom:36px}
+  .grid{gap:56px}
+  .card h3{font-size:28px}
+  .steps{gap:36px}
+  .step b{font-size:34px}
+  .step h3{margin:16px 0 8px;font-size:26px}
+  .cform{padding:64px 20px 72px}
+  .cform .lede{margin:16px 0 32px}
+  form,.two{gap:18px}
+  footer{padding:40px 20px calc(40px + env(safe-area-inset-bottom))}
 }
 @media(max-width:760px) and (max-height:720px){
   .cue{display:none!important}

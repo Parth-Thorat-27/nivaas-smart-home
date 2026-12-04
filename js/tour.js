@@ -54,6 +54,23 @@ const cv = document.getElementById('gl'), cx = cv.getContext('2d');
 const vids = document.getElementById('vids');
 let W = 0, H = 0, DPR = 1;
 
+// Phones held upright: the picture is a frame at the top of the screen with the words below it,
+// which shows nearly twice as much of each 16:9 frame as cropping it to the full height of a tall
+// screen. While a room's lights go off and on there are no words, so the frame grows to fill the
+// screen, then shrinks back as the next room's words arrive. Same breakpoint as css/style.css.
+const narrow = matchMedia('(max-width: 760px)');
+let bands = []; // per beat: the picture's height in CSS pixels
+function measureBands() {
+  bands = secs.map(s => {
+    const p = s.querySelector('.panel');
+    if (!narrow.matches || !p) return H;
+    // where the words sit while their section is at rest (centred on screen); offsetTop ignores
+    // the panel's fade-in offset, and both offsets are measured from .story
+    const top = innerHeight / 2 - s.offsetHeight / 2 + p.offsetTop - s.offsetTop;
+    return Math.min(H * .64, Math.max(H * .4, top + 48));
+  });
+}
+
 /* ---------- loading ---------- */
 
 // Photos: decoded before first use, so drawing them never stalls a frame.
@@ -134,11 +151,12 @@ function preload(i, t, now) {
 const smooth = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t) };
 const lerp = (a, b, t) => a + (b - a) * t;
 
-// Where a 16:9 picture sits when it covers the whole screen (like CSS object-fit: cover),
-// keeping the focus point as central as the picture's edges allow.
-function cover(focus) {
-  const w = Math.max(W, H * ASPECT), h = w / ASPECT;
-  return {x: Math.min(0, Math.max(W - w, W / 2 - focus * w)), y: (H - h) / 2, w, h};
+// Where a 16:9 picture sits when it covers the top `band` pixels of the screen (the whole screen
+// except on phones), like CSS object-fit: cover, keeping the focus point as central as the
+// picture's edges allow.
+function cover(focus, band) {
+  const w = Math.max(W, band * ASPECT), h = w / ASPECT;
+  return {x: Math.min(0, Math.max(W - w, W / 2 - focus * w)), y: (band - h) / 2, w, h};
 }
 function paint(src, r, alpha) {
   if (!src || alpha <= .003) return;
@@ -150,6 +168,7 @@ const paintBeat = (j, r, alpha) => paint(photos[photoOf(BEATS[j])], r, alpha);
 const nav = document.getElementById('nav'), prog = document.getElementById('prog');
 const chapters = [...document.querySelectorAll('#chapters button')];
 const fading = [...document.querySelectorAll('.story .txt, .story .side')];
+const fadeSecs = fading.map(el => el.closest('.sec'));
 let raf = 0, lastRoom = -1;
 function draw() { if (!raf) raf = requestAnimationFrame(frame) }
 
@@ -162,9 +181,17 @@ function frame(now) {
   nav.classList.toggle('solid', filmBottom < nav.offsetHeight + 140);
   if (filmBottom <= 0) return;
 
-  // a section's text fades out only as it slides under the nav, never while resting below it
+  // Larger screens: a section's text fades out only as it slides under the nav, never while resting
+  // below it. Phones: text shows while its section is at rest and fades as it moves on, so it never
+  // drifts up over the picture. (All positions are read before any is written.)
   const navH = nav.offsetHeight;
-  fading.forEach(el => { const top = el.getBoundingClientRect().top; el.style.opacity = Math.min(1, Math.max(0, (top - navH + 70) / 70)) });
+  if (narrow.matches) {
+    const d = fadeSecs.map(s => { const b = s.getBoundingClientRect(); return Math.abs(b.top + b.height / 2 - innerHeight / 2) / innerHeight });
+    fading.forEach((el, k) => { el.style.opacity = 1 - smooth(.12, .32, d[k]) });
+  } else {
+    const tops = fading.map(el => el.getBoundingClientRect().top);
+    fading.forEach((el, k) => { el.style.opacity = Math.min(1, Math.max(0, (tops[k] - navH + 70) / 70)) });
+  }
 
   const f = getF(), i = Math.min(Math.floor(f), LAST), t = i === LAST ? 0 : f - i;
   prog.style.transform = `scaleX(${f / LAST})`;
@@ -174,7 +201,8 @@ function frame(now) {
   let busy = false;
 
   const fa = ROOMS[BEATS[i].room].focus, fb = ROOMS[BEATS[Math.min(i + 1, LAST)].room].focus;
-  const r = cover(lerp(fa, fb, smooth(0, 1, t)));
+  const band = lerp(bands[i] || H, bands[Math.min(i + 1, LAST)] || H, smooth(.15, .85, t));
+  const r = cover(lerp(fa, fb, smooth(0, 1, t)), band);
   cx.globalAlpha = 1; cx.fillStyle = '#0b0a09'; cx.fillRect(0, 0, cv.width, cv.height);
 
   // Each stretch between two beats: the first and last 10% hold the beat's photo, so the picture
@@ -206,6 +234,13 @@ function frame(now) {
     busy = true;
   } else if (hero && hero.el && !hero.el.paused) hero.el.pause();
 
+  // phones: the bottom of the picture frame fades into the page, where the words sit
+  if (band < H - 1) {
+    const fade = Math.min(170, band * .38), g = cx.createLinearGradient(0, (band - fade) * DPR, 0, band * DPR);
+    g.addColorStop(0, 'rgba(11,10,9,0)'); g.addColorStop(.55, 'rgba(11,10,9,.72)'); g.addColorStop(1, '#0b0a09');
+    cx.globalAlpha = 1; cx.fillStyle = g; cx.fillRect(0, (band - fade) * DPR, cv.width, fade * DPR + 1);
+  }
+
   if (!NV.ready && photos[photoOf(BEATS[0])]) {
     NV.ready = true;
     const l = document.getElementById('load');
@@ -221,6 +256,7 @@ function frame(now) {
 function resize() {
   DPR = Math.min(devicePixelRatio || 1, 2); W = stage.clientWidth; H = stage.clientHeight;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+  measureBands();
   draw();
 }
 
@@ -233,6 +269,8 @@ NV.tour = {photos, clips, beats: BEATS, video: VIDEO};
 loadPhoto(photoOf(BEATS[0]));
 resize();
 new ResizeObserver(resize).observe(stage); // the picture area changes size with the window and layout
+// the words can rewrap (fonts arriving, rotating the phone), which moves where they rest
+new ResizeObserver(() => { measureBands(); draw() }).observe(document.querySelector('.story'));
 addEventListener('scroll', () => { scrolled = true; draw() }, {passive: true});
 document.querySelectorAll('.panel').forEach(p => p.addEventListener('transitionend', draw));
 })();
