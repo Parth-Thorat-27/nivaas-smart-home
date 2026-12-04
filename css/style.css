@@ -229,7 +229,8 @@ aside.open{transform:none}
   .head{margin-bottom:32px}
   h2.t,.cform h2.t{font-size:clamp(40px,11.4vw,54px)}
   .lede{font-size:16px}
-  .tabs{gap:0 22px;margin-bottom:36px}
+  .tabs{gap:0 8px;justify-content:space-between;margin-bottom:36px}
+  .tab{letter-spacing:.1em}
   .grid{gap:56px}
   .card h3{font-size:28px}
   .steps{gap:36px}
