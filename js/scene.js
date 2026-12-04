@@ -8,17 +8,28 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 {
 const NV=window.NV,{st,DV,toggle,getF,secs,hots}=NV;
 const cv=document.getElementById('gl');
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});
+// No WebGL (old device, or disabled by the browser): say so straight away instead of leaving the loader spinning.
+let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'})}catch(err){NV.fail();throw err}
 const mob=Math.min(innerWidth,innerHeight)<700;
+// Visitors who ask their system for reduced motion get no camera drift, bob or mouse parallax.
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 R.setPixelRatio(Math.min(devicePixelRatio,mob?1.5:1.6));
 R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1;
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 RectAreaLightUniformsLib.init();
 const sc=new THREE.Scene();
 const pmrem=new THREE.PMREMGenerator(R);sc.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;sc.environmentIntensity=.3;
+/* On desktop, reflections and ambient light come from a photographed sky (HDR, CC0, Poly Haven).
+   Phones keep the generated studio environment above, which costs no download (the sky file is
+   1.4 MB). Both environments are 256 px cubes, so the swap does not recompile any shader. */
+if(!mob)new RGBELoader().load('assets/hdri/sky-1k.hdr',t=>{
+  const old=sc.environment;sc.environment=pmrem.fromEquirectangular(t).texture;old.dispose();t.dispose();
+},undefined,()=>console.warn('Sky HDRI failed to load; keeping the studio environment'));
 const cam=new THREE.PerspectiveCamera(50,1,.05,500);
 const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:mob?2:4});
 const comp=new EffectComposer(R,rt);comp.addPass(new RenderPass(sc,cam));
@@ -32,15 +43,10 @@ function T(c,rx=1,ry=1,srgb=true){const t=new THREE.CanvasTexture(c);t.wrapS=t.w
 const sh=(b,l)=>`rgb(${b.map(v=>Math.max(0,Math.min(255,v+l))).join(',')})`;
 function speck(x,w,h,n,a,s=2){for(let i=0;i<n;i++){x.fillStyle=Math.random()<.5?`rgba(0,0,0,${Math.random()*a})`:`rgba(255,255,255,${Math.random()*a})`;x.fillRect(Math.random()*w,Math.random()*h,s,s)}}
 function blot(x,w,h,n,a,col,r0=20,r1=140){for(let i=0;i<n;i++){const r=rn(r0,r1),X=Math.random()*w,Y=Math.random()*h,g=x.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r)}}
-const wood=(base,dark,n)=>C(1024,1024,(x,w,h)=>{const pw=w/n;for(let i=0;i<n;i++){let y=-rn(0,400);while(y<h){const L=rn(380,820);x.fillStyle=sh(base,rn(-14,14));x.fillRect(i*pw,y,pw,L);
-  for(let g=0;g<30;g++){x.strokeStyle=`rgba(${dark},${rn(.03,.13)})`;x.lineWidth=rn(.5,2.2);x.beginPath();const gx=i*pw+rn(0,pw),ph=rn(0,6);x.moveTo(gx,y);for(let yy=y;yy<y+L;yy+=24)x.lineTo(gx+Math.sin(yy*.012+ph)*rn(1.5,4),yy);x.stroke()}
-  x.fillStyle=`rgba(${dark},.45)`;x.fillRect(i*pw,y,pw,2);y+=L}x.fillStyle=`rgba(${dark},.5)`;x.fillRect(i*pw,0,1.5,h)}speck(x,w,h,8000,.05)});
 const tiles=(base,grout,nx,ny,var_=6)=>C(1024,1024,(x,w,h)=>{const tw=w/nx,th=h/ny;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){x.fillStyle=sh(base,rn(-var_,var_));x.fillRect(i*tw,j*th,tw,th)}blot(x,w,h,60,.05,'90,85,80');blot(x,w,h,40,.06,'255,255,255');speck(x,w,h,20000,.06,1.5);x.fillStyle=grout;for(let i=0;i<=nx;i++)x.fillRect(i*tw-1.5,0,3,h);for(let j=0;j<=ny;j++)x.fillRect(0,j*th-1.5,w,3)});
 const marbleC=C(1024,1024,(x,w,h)=>{x.fillStyle='#efebe6';x.fillRect(0,0,w,h);blot(x,w,h,50,.06,'150,145,140',60,260);
   for(let v=0;v<16;v++){let X=rn(0,w),Y=rn(0,h),a=rn(0,6.28);x.strokeStyle=`rgba(${v%4?'120,115,110':'170,140,95'},${rn(.12,.42)})`;x.lineWidth=rn(.6,2.8);x.filter=v%3?'blur(.6px)':'blur(1.6px)';x.beginPath();x.moveTo(X,Y);for(let k=0;k<260;k++){a+=rn(-.35,.35);X+=Math.cos(a)*5;Y+=Math.sin(a)*5;x.lineTo((X+w)%w,(Y+h)%h);if(X<0||X>w||Y<0||Y>h){X=(X+w)%w;Y=(Y+h)%h;x.moveTo(X,Y)}}x.stroke()}x.filter='none';speck(x,w,h,8000,.03,1.5)});
 const flat=(col,a=.03,n=20000,bl='0,0,0')=>C(512,512,(x,w,h)=>{x.fillStyle=col;x.fillRect(0,0,w,h);blot(x,w,h,40,a,bl,30,160);speck(x,w,h,n,a+.02,1.5)});
-const boucleC=C(512,512,(x,w,h)=>{x.fillStyle='#e9e3d9';x.fillRect(0,0,w,h);for(let i=0;i<26000;i++){x.fillStyle=Math.random()<.5?`rgba(120,105,90,${rn(.05,.2)})`:`rgba(255,255,255,${rn(.1,.35)})`;x.beginPath();x.arc(Math.random()*w,Math.random()*h,rn(.8,2.4),0,6.3);x.fill()}});
-const grassC=C(512,512,(x,w,h)=>{x.fillStyle='#34502a';x.fillRect(0,0,w,h);const P=['#3f5f30','#2c4523','#4a6b36','#56773c','#304a26'];for(let i=0;i<46000;i++){x.strokeStyle=P[i%5];x.globalAlpha=rn(.3,.8);x.lineWidth=rn(.6,1.4);const X=Math.random()*w,Y=Math.random()*h;x.beginPath();x.moveTo(X,Y);x.lineTo(X+rn(-1.5,1.5),Y-rn(3,8));x.stroke()}x.globalAlpha=1});
 const waterN=C(256,256,(x,w,h)=>{const d=x.createImageData(w,h),H=(i,j)=>Math.sin(i*6.283/w*3+Math.sin(j*6.283/h*2)*1.4)+.6*Math.sin(j*6.283/h*5+i*6.283/w*2)+.3*Math.sin((i+j)*6.283/w*7);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const dx=H(i+1,j)-H(i-1,j),dy=H(i,j+1)-H(i,j-1),l=Math.hypot(dx,dy,1.2),k=4*(j*w+i);d.data[k]=(-dx/l*.5+.5)*255;d.data[k+1]=(-dy/l*.5+.5)*255;d.data[k+2]=(1.2/l*.5+.5)*255;d.data[k+3]=255}x.putImageData(d,0,0)});
 const artC=C(512,640,(x,w,h)=>{x.fillStyle='#e8dfd2';x.fillRect(0,0,w,h);x.fillStyle='#c0714a';x.beginPath();x.moveTo(90,560);x.lineTo(90,300);x.arc(220,300,130,Math.PI,0);x.lineTo(350,560);x.fill();x.fillStyle='#8a9886';x.beginPath();x.arc(360,200,78,0,6.3);x.fill();x.strokeStyle='#2a2826';x.lineWidth=5;x.beginPath();x.moveTo(60,470);x.bezierCurveTo(200,380,300,560,460,430);x.stroke();speck(x,w,h,9000,.05,1.5)});
 const art2C=C(640,420,(x,w,h)=>{x.fillStyle='#d9d2c5';x.fillRect(0,0,w,h);x.fillStyle='#2f3a36';x.fillRect(0,h*.62,w,h);x.fillStyle='#b9a68a';x.beginPath();x.arc(w*.68,h*.62,95,Math.PI,0);x.fill();x.fillStyle='#6f7f73';x.beginPath();x.moveTo(0,h*.62);x.quadraticCurveTo(w*.3,h*.38,w*.55,h*.62);x.fill();speck(x,w,h,9000,.05,1.5)});
@@ -51,29 +57,76 @@ function drawTV(t){const w=512,h=288,g=tvx.createLinearGradient(0,0,0,h),p=(Math
 drawTV(0);const tvT=new THREE.CanvasTexture(tvC);tvT.colorSpace=THREE.SRGBColorSpace;
 const dotC=C(64,64,(x)=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64)});
 
-const oakC=wood([196,158,116],'90,60,35',7),walC=wood([112,76,52],'40,24,14',5),tileC=tiles([214,209,201],'#bab3a8',2,4),darkTileC=tiles([118,114,110],'#5c5955',2,4,4);
+const tileC=tiles([214,209,201],'#bab3a8',2,4);
+
+/* ---------- scanned materials ----------
+   Real material scans from Poly Haven (CC0 licence, see assets/CREDITS.md), stored as WebP:
+   1024 px on desktop, 512 px on phones. Each scan has a colour map (not every scan: for plaster,
+   linen and concrete only the surface detail is used and the colour is set in code), a normal
+   map, and an "ARM" map whose red channel is ambient occlusion and green is roughness.
+   Every map starts as a single pixel of the scan's average colour, so each shader is compiled
+   once with the map slots it will need, and the real image is swapped in when it arrives.
+   Adding a map to a material later forces a shader recompile, which freezes integrated
+   graphics for about half a second per material. */
+const TEX_PX=mob?512:1024;
+const texLoads=[];
+const pixel=css=>C(1,1,x=>{x.fillStyle=css;x.fillRect(0,0,1,1)});
+function photoTex(name,kind,avg){
+  const t=new THREE.Texture(pixel(avg));
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=aniso;
+  if(kind==='diff')t.colorSpace=THREE.SRGBColorSpace;
+  t.needsUpdate=true;
+  const img=new Image(),url=`assets/textures/${name}_${kind}-${TEX_PX}.webp`;let tries=0;
+  texLoads.push(new Promise(done=>{
+    // dispose() first: the GPU copy was allocated at 1x1 and cannot grow in place.
+    img.onload=()=>{t.dispose();t.image=img;t.needsUpdate=true;done()};
+    // one retry: phones on patchy networks and small servers sometimes drop one of ~30 parallel requests
+    img.onerror=()=>{if(tries++<1){setTimeout(()=>img.src=url+'?retry',1000);return}
+      console.warn('Texture failed to load, keeping its placeholder colour:',url);done()};
+  }));
+  img.src=url;
+  return t;
+}
+// diff / arm: average colours measured from the files, used as placeholders. diff=null: no colour map.
+const scan=(name,diff,arm)=>({map:diff?photoTex(name,'diff',diff):null,normalMap:photoTex(name,'nor','#8080ff'),arm:photoTex(name,'arm',arm)});
+const scans={
+ oak:scan('oak','#9c8164','#fa6001'), walnut:scan('walnut','#a98a71','#f4a502'),
+ boucle:scan('boucle','#e9d3bb','#a8b306'), rug:scan('rug','#797571','#d9a033'),
+ darktile:scan('darktile','#474747','#ed9003'), grass:scan('grass','#4f3d15','#dbf103'),
+ plaster:scan('plaster',null,'#ace702'), linen:scan('linen',null,'#c5a806'), paver:scan('paver',null,'#f48a02'),
+};
+// The scan's ARM map supplies roughness, so the material's own roughness is 1 (a multiplier).
+// tile = metres covered by one copy of the texture; see worldUV() below.
+function scanned(make,s,tile,o={}){const m=make({map:s.map,normalMap:s.normalMap,roughnessMap:s.arm,aoMap:s.arm,roughness:1,...o});m.userData.tile=tile;return m}
+
 const SM=o=>new THREE.MeshStandardMaterial(o),PM=o=>new THREE.MeshPhysicalMaterial(o);
 const mat={
- plaster:SM({map:T(flat('#f0ece6',.025)),roughness:.95}),
+ // painted walls are nearly smooth: keep only a faint trace of the plaster scan's relief and shading
+ plaster:scanned(SM,scans.plaster,2.5,{color:0xf0ece6,normalScale:new THREE.Vector2(.18,.18),aoMapIntensity:.15}),
  charcoal:SM({color:0x2a2c2f,roughness:.75}),
  black:SM({color:0x141516,roughness:.35,metalness:.7}),
  brass:SM({color:0xc9a46a,roughness:.3,metalness:1}),
- walnut:SM({map:T(walC,1,1),roughness:.5}),
- walnutSlat:SM({map:T(walC,.15,1),roughness:.55}),
+ // the walnut scan is lighter than walnut furniture, so it is darkened with a colour multiplier
+ walnut:scanned(SM,scans.walnut,1.2,{color:0xaa917f}),
+ walnutSlat:scanned(SM,scans.walnut,1.2,{color:0xaa917f}),
  marble:PM({map:T(marbleC),roughness:.15,clearcoat:.5,clearcoatRoughness:.12}),
  marbleWall:SM({map:T(marbleC,2,2),roughness:.18}),
- fabric:PM({map:T(boucleC,2,2),roughness:1,sheen:1,sheenRoughness:.7,sheenColor:0xffffff}),
- linen:PM({color:0xf1ede6,roughness:1,sheen:.7,sheenRoughness:.6,sheenColor:0xffffff}),
- greige:PM({color:0xd8cfc2,roughness:.95,sheen:.5,sheenColor:0xffffff}),
- sage:PM({color:0x8d9b88,roughness:1,sheen:.8,sheenColor:0xe2ecdc}),
- terra:PM({color:0xb7693f,roughness:1,sheen:.7,sheenColor:0xffcfaa}),
- rug:PM({map:T(flat('#cfc8bd',.06,30000,'80,70,60'),3,3),roughness:1,sheen:.6,sheenColor:0xffffff}),
+ fabric:scanned(PM,scans.boucle,.22,{normalScale:new THREE.Vector2(.8,.8),sheen:1,sheenRoughness:.7,sheenColor:0xffffff}),
+ linen:scanned(PM,scans.linen,.35,{color:0xf1ede6,sheen:.7,sheenRoughness:.6,sheenColor:0xffffff}),
+ greige:scanned(PM,scans.linen,.35,{color:0xd8cfc2,sheen:.5,sheenColor:0xffffff}),
+ sage:scanned(PM,scans.linen,.35,{color:0x8d9b88,sheen:.8,sheenColor:0xe2ecdc}),
+ terra:scanned(PM,scans.linen,.35,{color:0xb7693f,sheen:.7,sheenColor:0xffcfaa}),
+ rug:scanned(PM,scans.rug,.8,{sheen:.6,sheenColor:0xffffff}),
+ oak:scanned(SM,scans.oak,2),
+ oakBed:scanned(SM,scans.oak,2,{color:0xe9dccb}),
+ darkTile:scanned(SM,scans.darktile,1.2),
  glass:PM({color:0xd6e6ee,roughness:.03,metalness:0,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false,envMapIntensity:1.5}),
  frosted:PM({color:0xeef2f3,roughness:.5,transparent:true,opacity:.75}),
  ceramic:PM({color:0xfbfbfa,roughness:.1,clearcoat:1,clearcoatRoughness:.05}),
  mirror:SM({color:0xe2e8ec,roughness:.02,metalness:1}),
- grass:SM({map:T(grassC,.33,.33),roughness:1}),
- paver:SM({map:T(flat('#b9b3aa',.07,26000,'60,55,50'),1,1),roughness:.85}),
+ // the lawn scan is a dry, brownish grass; the multiplier pushes it towards a watered green
+ grass:scanned(SM,scans.grass,3,{color:new THREE.Color(.75,1.7,.6)}),
+ paver:scanned(SM,scans.paver,1.5,{color:0xc9c4bc}),
  leaf:PM({color:0x3d6a36,roughness:.55,side:THREE.DoubleSide,sheen:.5,sheenColor:0xa6d68f}),
  pot:SM({map:T(flat('#6e6a64',.08)),roughness:.85}),
  foliage:SM({color:0x34522c,roughness:.9}),
@@ -81,14 +134,31 @@ const mat={
  curtain:PM({color:0xf6f2ec,roughness:1,transparent:true,opacity:.86,side:THREE.DoubleSide,sheen:.6,sheenColor:0xffffff}),
  cabinet:SM({color:0xd3cabd,roughness:.7}),
 };
-const floorM=(c,w,d,size,rough,col)=>SM({map:T(c,w/size,d/size),roughness:rough,color:col||0xffffff});
+/* Give a geometry real-world texture scale: one texture copy per `tile` metres on every face.
+   Default UVs stretch one copy across each face, so a 20 m wall and a 40 cm shelf would show
+   the same plaster grain at wildly different sizes. Each vertex is projected onto the plane its
+   face points along (a "box projection"), offset by the mesh position so neighbouring wall
+   sections line up. */
+function worldUV(geo,tile,ox=0,oy=0,oz=0){
+  const p=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv;
+  for(let i=0;i<p.count;i++){
+    const ax=Math.abs(n.getX(i)),ay=Math.abs(n.getY(i)),az=Math.abs(n.getZ(i));
+    const x=p.getX(i)+ox,y=p.getY(i)+oy,z=p.getZ(i)+oz;
+    if(ax>=ay&&ax>=az)uv.setXY(i,z/tile,y/tile);
+    else if(ay>=az)uv.setXY(i,x/tile,z/tile);
+    else uv.setXY(i,x/tile,y/tile);
+  }
+  uv.needsUpdate=true;return geo;
+}
+// materials made by scanned() carry a tile size; everything else keeps its default UVs
+const fit=(geo,m,x,y,z)=>m&&m.userData&&m.userData.tile?worldUV(geo,m.userData.tile,x,y,z):geo;
 
 /* ---------- helpers ---------- */
 const picks=[],G=id=>{const g=new THREE.Group();g.userData.id=id;sc.add(g);picks.push(g);return g};
 function add(m,x,y,z,p,cast=true){m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;(p||sc).add(m);return m}
-const B=(w,h,d,m,x,y,z,p,c)=>add(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m),x,y,z,p,c);
-const RB=(w,h,d,r,m,x,y,z,p)=>add(new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,r),m),x,y,z,p);
-const CY=(a,b,h,m,x,y,z,p,s=40)=>add(new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,s),m),x,y,z,p);
+const B=(w,h,d,m,x,y,z,p,c)=>add(new THREE.Mesh(fit(new THREE.BoxGeometry(w,h,d),m,x,y,z),m),x,y,z,p,c);
+const RB=(w,h,d,r,m,x,y,z,p)=>add(new THREE.Mesh(fit(new RoundedBoxGeometry(w,h,d,3,r),m,x,y,z),m),x,y,z,p);
+const CY=(a,b,h,m,x,y,z,p,s=40)=>add(new THREE.Mesh(fit(new THREE.CylinderGeometry(a,b,h,s),m,x,y,z),m),x,y,z,p);
 const SP=(r,m,x,y,z,p)=>add(new THREE.Mesh(new THREE.SphereGeometry(r,32,20),m),x,y,z,p);
 const PL=(w,h,m,x,y,z,ry,p)=>{const o=add(new THREE.Mesh(new THREE.PlaneGeometry(w,h),m),x,y,z,p,false);o.rotation.y=ry||0;return o};
 const emM=(c,e=3)=>{const m=SM({color:0x111111,emissive:c,emissiveIntensity:0,roughness:.4});m.userData.e=e;return m};
@@ -111,8 +181,8 @@ wz(10,-6,1,[{a:-4.8,b:-.8,lo:.04,hi:3.0}]);winZ(10,-4.8,-.8,.04,3.0,2);
 wz(10,1,6);wz(-10,-6,6);
 wx(6,-10,10,[{a:-9.2,b:-7.6,lo:.04,hi:3.0},{a:-5,b:-3.6,lo:0,hi:2.75},{a:5.8,b:8.6,lo:2.15,hi:2.85}]);winX(6,-9.2,-7.6,.04,3.0);winX(6,5.8,8.6,2.15,2.85,mat.frosted);
 wz(0,-6,1,[{a:-1.3,b:-.2,lo:0,hi:2.5}]);wx(1,-10,10,[{a:-9.4,b:-4,lo:0,hi:H},{a:3,b:4,lo:0,hi:2.5}]);wz(2,1,6);
-B(10,.1,7,floorM(oakC,10,7,1.8,.5),-5,.05,-2.5);B(10,.1,7,floorM(oakC,10,7,1.8,.55,0xe9dccb),5,.05,-2.5);
-B(12,.1,5,floorM(tileC,12,5,2.4,.32),-4,.05,3.5);B(8,.1,5,floorM(darkTileC,8,5,2.4,.3),6,.05,3.5);
+B(10,.1,7,mat.oak,-5,.05,-2.5);B(10,.1,7,mat.oakBed,5,.05,-2.5);
+B(12,.1,5,SM({map:T(tileC,12/2.4,5/2.4),roughness:.32}),-4,.05,3.5);B(8,.1,5,mat.darkTile,6,.05,3.5);
 // roof slab doubles as ceiling
 const ceilM=SM({color:0xf6f3ee,roughness:.95,transparent:true}),roofM=SM({color:0x2a2c2f,roughness:.8,transparent:true});
 const roof=B(21.2,.42,13.2,[roofM,roofM,roofM,ceilM,roofM,roofM],0,H+.21,0);
@@ -124,7 +194,8 @@ B(15.2,.32,.3,SM({map:T(flat('#7d7a75',.08)),roughness:.9}),2.4,.16,6.2);
 
 /* ---------- landscape ---------- */
 {const s=new THREE.Shape();s.moveTo(-90,-90);s.lineTo(90,-90);s.lineTo(90,90);s.lineTo(-90,90);const hole=new THREE.Path();hole.moveTo(3.8,-12.8);hole.lineTo(10.2,-12.8);hole.lineTo(10.2,-8.4);hole.lineTo(3.8,-8.4);s.holes.push(hole);
- const g=new THREE.ShapeGeometry(s);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,mat.grass);m.receiveShadow=true;sc.add(m)}
+ const g=new THREE.ShapeGeometry(s);g.rotateX(-Math.PI/2);const m=new THREE.Mesh(g,mat.grass);[scans.grass.map,scans.grass.normalMap,scans.grass.arm].forEach(t=>t.repeat.set(1/3,1/3)); // shape UVs are already in metres
+ m.receiveShadow=true;sc.add(m)}
 const poolTile=SM({color:0x7fb6c0,roughness:.3,side:THREE.BackSide});B(6.4,1.4,4.4,poolTile,7,-.7,10.6,null,false);
 const waterT=new THREE.CanvasTexture(waterN);waterT.wrapS=waterT.wrapT=THREE.RepeatWrapping;waterT.repeat.set(2,1.4);
 const water=PL(6.4,4.4,PM({color:0x1f7f8c,roughness:.04,transparent:true,opacity:.86,normalMap:waterT,normalScale:new THREE.Vector2(.35,.35),envMapIntensity:1.4}),7,-.1,10.6);water.rotation.x=-Math.PI/2;
@@ -251,7 +322,7 @@ const pc=new THREE.CatmullRomCurve3(CP.map(a=>new THREE.Vector3(a[0],a[1],a[2]))
 const anc=[];CP.forEach((a,k)=>{if(a[6]!=null)anc[a[6]]=k/(CP.length-1)});
 const ease=x=>x*x*(3-2*x),cl=x=>Math.max(0,Math.min(1,x)),Lp=(a,b,k)=>a+(b-a)*k;
 const tAt=f=>{const i=Math.min(Math.floor(f),anc.length-2),fr=f-i;return anc[i]+(anc[i+1]-anc[i])*ease(cl((fr-.1)/.8))};
-let mx=0,my=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}});
+let mx=0,my=0;addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!still){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}});
 const size=()=>{const w=innerWidth,h=innerHeight;R.setSize(w,h,false);comp.setSize(w,h);cam.aspect=w/h;cam.fov=w<h?70:52;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
 /* picking */
 const ray=new THREE.Raycaster(),pv=new THREE.Vector2();let dn=null;
@@ -267,29 +338,44 @@ let auto=0,first=true,lastRoom=-1,frame=0;const clk=new THREE.Clock(),rails=[...
 function loop(){requestAnimationFrame(loop);
   const past=secs[6].getBoundingClientRect().bottom<0;hsWrap.style.display=past?'none':'';rail.style.display=past?'none':'';if(past)return;
   const dt=Math.min(clk.getDelta(),.25),t=clk.elapsedTime,f=getF(),u=tAt(f),ks=1-Math.exp(-dt*3.5);frame++;
-  pc.getPoint(u,tp);tc.getPoint(u,tt);if(f<.6)tp.x+=Math.sin(t*.2)*1.5*(1-f/.6);
+  const k=b=>1-Math.pow(1-b,dt*60); // blend factors below were tuned per frame at 60 fps; this keeps their speed on 120 Hz screens
+  pc.getPoint(u,tp);tc.getPoint(u,tt);if(f<.6&&!still)tp.x+=Math.sin(t*.2)*1.5*(1-f/.6);
   if(first){cp.copy(tp);ct.copy(tt);first=false}cp.lerp(tp,ks);ct.lerp(tt,ks);
-  dir.subVectors(ct,cp).applyAxisAngle(new THREE.Vector3(0,1,0),-mx*.18);dir.y-=my*.6;cam.position.copy(cp);cam.position.y+=Math.sin(t*.7)*.015;cam.lookAt(tmp.copy(cp).add(dir));
+  dir.subVectors(ct,cp).applyAxisAngle(new THREE.Vector3(0,1,0),-mx*.18);dir.y-=my*.6;cam.position.copy(cp);if(!still)cam.position.y+=Math.sin(t*.7)*.015;cam.lookAt(tmp.copy(cp).add(dir));
   const room=Math.round(f);if(room!==lastRoom){lastRoom=room;rails.forEach((b,j)=>b.setAttribute('aria-current',j===room))}
   if(f>1.5&&st.lock&&!auto){auto=1;st.lock=0;NV.refresh()}if(f<1.05&&auto){auto=0;st.lock=1;NV.refresh()}
   const ro=1-cl((f-5.15)/.35);roofM.opacity=ceilM.opacity=ro;roof.visible=canopy.visible=fasc.visible=ro>.01;roofM.depthWrite=ceilM.depthWrite=ro>.99;
-  v.day=Lp(v.day,st.day,.04);const d=v.day,n=1-d;
+  v.day=Lp(v.day,st.day,k(.04));const d=v.day,n=1-d;
   skyU.top.value.copy(cols.nTop).lerp(cols.dTop,d);skyU.mid.value.copy(cols.nMid).lerp(cols.dMid,d);skyU.bot.value.copy(cols.nBot).lerp(cols.dBot,d);sc.fog.color.copy(cols.nFog).lerp(cols.dFog,d);
   stars.material.opacity=n;moon.visible=d<.5;hemi.intensity=.3+1.1*d;sun.intensity=.45+2.8*d;sun.color.set(0xb9c8ff).lerp(C1.set(0xffe9c8),d);sun.position.set(-14+32*d,24,18);sc.environmentIntensity=.22+.6*d;R.toneMappingExposure=1-.1*d;
   poolL.intensity=poolL.userData.b*n;arcL.intensity=arcL.userData.b*n;
-  for(const id in LS){const tg=id==='bdim'?(st.bdim?st.bdimv/100:0):(st[id]?1:0);v[id]=Lp(v[id],tg,.07);const L=LS[id];L.pl.forEach(l=>l.intensity=v[id]*l.userData.b);L.em.forEach(m=>m.emissiveIntensity=v[id]*(m.userData.e||3));L.cn.forEach(m=>m.opacity=v[id]*.05*(.3+.7*n))}
+  for(const id in LS){const tg=id==='bdim'?(st.bdim?st.bdimv/100:0):(st[id]?1:0);v[id]=Lp(v[id],tg,k(.07));const L=LS[id];L.pl.forEach(l=>l.intensity=v[id]*l.userData.b);L.em.forEach(m=>m.emissiveIntensity=v[id]*(m.userData.e||3));L.cn.forEach(m=>m.opacity=v[id]*.05*(.3+.7*n))}
   C1.setHSL((t*.05)%1,.85,.55);LS.lstrip.em[0].emissive.copy(C1);LS.lstrip.pl[0].color.copy(C1);C1.setHSL(.72+Math.sin(t*.3)*.07,.8,.6);LS.bstrip.em[0].emissive.copy(C1);LS.bstrip.pl[0].color.copy(C1);
-  v.door=Lp(v.door,st.lock?0:1,.04);door.rotation.y=1.45*ease(v.door);ledM.color.set(st.lock?0x3ccf8e:0xff4d4d);
-  v.lc=Lp(v.lc,st.lcur,.04);v.bc=Lp(v.bc,st.bcur,.04);if(frame%2===0||Math.abs(v.lc-st.lcur)>.01)lcurU(v.lc,t);if(frame%2===1||Math.abs(v.bc-st.bcur)>.01)bcurU(v.bc,t);
+  v.door=Lp(v.door,st.lock?0:1,k(.04));door.rotation.y=1.45*ease(v.door);ledM.color.set(st.lock?0x3ccf8e:0xff4d4d);
+  v.lc=Lp(v.lc,st.lcur,k(.04));v.bc=Lp(v.bc,st.bcur,k(.04));if(frame%2===0||Math.abs(v.lc-st.lcur)>.01)lcurU(v.lc,t);if(frame%2===1||Math.abs(v.bc-st.bcur)>.01)bcurU(v.bc,t);
   if(st.ocam){head.rotation.y=-.6+Math.sin(t*.4)*.55;camLed.visible=Math.sin(t*4)>0}else camLed.visible=false;
   [st.fcob,st.lpanel,st.lcob,st.welcome].forEach((s,j)=>wbtn[j].emissiveIntensity=s?2.2:.05);gLed.color.set(st.wgeyser?0xff4d2e:0x333333);
   waterT.offset.set(t*.015,t*.01);if(frame%3===0&&f>2.2&&f<4.5){drawTV(t);tvT.needsUpdate=true}
   if(f>2.2&&f<4){const p=dust.geometry.attributes.position;for(let i=0;i<p.count;i++){p.array[i*3+1]=dBase[i*3+1]+Math.sin(t*.25+i)*.12;p.array[i*3]=dBase[i*3]+Math.sin(t*.13+i*1.7)*.15}p.needsUpdate=true;dust.material.opacity=.55*v.lcob}else dust.material.opacity=0;
   const W=innerWidth,Hh=innerHeight;ids.forEach((id,j)=>{const h=hots[j],dd=Math.abs(f-DV[id][2]);const show=dd<.4||f>5.65;tmp.copy(hp[j]).project(cam);
-    if(!show||tmp.z>1||Math.abs(tmp.x)>1.02||Math.abs(tmp.y)>1.02){h.style.opacity=0;h.style.pointerEvents='none';return}
-    h.style.opacity=1;h.style.pointerEvents='auto';h.classList.toggle('dot',f>5.65);h.style.transform=`translate(${(tmp.x+1)/2*W-15}px,${(1-tmp.y)/2*Hh-18}px)`});
+    if(!show||tmp.z>1||Math.abs(tmp.x)>1.02||Math.abs(tmp.y)>1.02){h.style.opacity=0;h.style.pointerEvents='none';h.style.visibility='hidden';return}
+    h.style.opacity=1;h.style.pointerEvents='auto';h.style.visibility='visible';h.classList.toggle('dot',f>5.65);h.style.transform=`translate(${(tmp.x+1)/2*W-15}px,${(1-tmp.y)/2*Hh-18}px)`});
   comp.render();
   if(!NV.ready){NV.ready=true;const l=document.getElementById('load');if(l){l.classList.add('gone');setTimeout(()=>l.remove(),900)}}
 }
-loop();
+
+/* Start rendering once every shader has compiled and the textures have arrived.
+   Compiling is most of the load time: the scene has about 20 lights and every material's shader
+   handles all of them, which took 12 s on an Intel laptop when done one shader at a time on the
+   first frame, freezing the page. compileAsync() compiles them in parallel in the background.
+   The shaders must be compiled for the composer's render target, not the screen: the two use
+   different tone-mapping and colour-space settings, so compiling for the wrong one would make
+   the first frame compile everything again.
+   Textures get at most 8 s: on a slow connection the tour starts with placeholder colours and the
+   real textures appear as they arrive. */
+R.setRenderTarget(comp.readBuffer);
+const compiled=R.compileAsync(sc,cam);
+R.setRenderTarget(null);
+const texturesOrTimeout=Promise.race([Promise.all(texLoads),new Promise(r=>setTimeout(r,8000))]);
+Promise.all([compiled,texturesOrTimeout]).then(()=>{clk.getDelta();loop()});
 }
