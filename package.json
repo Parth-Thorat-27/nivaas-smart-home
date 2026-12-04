@@ -2,7 +2,7 @@
   "name": "nivaas-smart-home",
   "version": "1.0.0",
   "private": true,
-  "description": "Scroll-driven 3D smart home tour and shop (Three.js)",
+  "description": "Nivaas Smart Home website: a scroll-driven film of a smart home, and a quote-request shop",
   "scripts": {
     "start": "npx --yes serve -l 5500 ."
   }
