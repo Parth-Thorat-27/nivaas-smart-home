@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nivaas Smart Home: photo walkthrough (concept)</title>
+<!-- A design concept, not part of the live site: keep it out of search results -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className = "js"</script>
+<link rel="stylesheet" href="tour.css?v=3">
+</head>
+<body>
+<a class="skip" href="#offer">Skip to all devices</a>
+<!-- Concept: the house tour from the photos alone. No light switching: each room's devices are
+     shown one at a time, the camera gliding to each like a guided showroom visit. -->
+<header class="bar">
+  <a class="logo" href="#top">Nivaas</a>
+  <span class="tag">Photo walkthrough · concept</span>
+  <nav class="chapters" id="chapters" aria-label="Rooms"></nav>
+  <a class="alt" href="#offer">All devices</a>
+  <a class="alt" href="../../index.html">Video version →</a>
+  <i class="prog" id="prog" aria-hidden="true"></i>
+</header>
+
+<main id="main">
+<div class="walk" id="top">
+  <div class="stage" aria-hidden="true">
+    <div class="frames" id="frames"></div>
+    <!-- a pool of light on the device being shown -->
+    <div class="spot" id="spot"></div>
+    <div class="dip" id="dip"></div>
+    <!-- the next room's name, set large between rooms -->
+    <div class="ctitle" id="ctitle" aria-hidden="true"><span class="n"></span><span class="nm"></span></div>
+    <div class="pins" id="pins"></div>
+    <div class="scrim l"></div><div class="scrim r"></div>
+    <!-- the leader line from the device to its card -->
+    <svg class="lead" id="lead" aria-hidden="true"><line pathLength="1"/><circle r="2.5"/></svg>
+    <div class="grain"></div>
+    <p class="credit">Illustrative images</p>
+  </div>
+  <div class="steps" id="steps"></div>
+  <noscript><p class="nojs">The walkthrough needs JavaScript. Everything we offer is listed below.</p></noscript>
+</div>
+
+<section class="offer" id="offer">
+  <div class="head"><h2>Everything <em>we offer</em></h2>
+  <p>Ten devices that work on their own over Wi‑Fi and together through the Nivaas hub. Prices in INR, including GST.</p></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="cta">
+  <h2>See it in <em>your home</em></h2>
+  <p>Tell us about your home and we will suggest a setup and quote.</p>
+  <a class="btn" href="../../index.html#contact">Book a free home visit</a>
+</section>
+</main>
+
+<footer><span class="fw">Nivaas</span><span>Concept: photo walkthrough. Pictures show an illustrative house.</span></footer>
+
+<script src="tour.js?v=3"></script>
+</body>
+</html>
