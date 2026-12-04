@@ -135,9 +135,18 @@ const smooth = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0),
 const lerp = (a, b, t) => a + (b - a) * t;
 
 let W = 0, H = 0, phone = false, centres = [];
+// Phones and upright tablets: the photo is a frame at the top of the screen that fades into the
+// page (tour.css, --band), and each card rests below it. That shows far more of the photo than
+// cropping it to the full height of a tall screen. bands = the frame's height at each step;
+// band = its height right now, between two steps.
+let bands = [], band = 0;
+const stage = $('.stage'), bar = $('.bar'), walk = $('.walk');
 function measure() {
   W = innerWidth; H = innerHeight; phone = W < 900 || H > W; // matches the CSS media query
   centres = secs.map(s => s.getBoundingClientRect().top + scrollY + s.offsetHeight / 2);
+  // the frame ends a little below the top of where the card rests (the step centred on screen);
+  // offsetTop ignores the cards' entrance animation, and both offsets are measured from .steps
+  bands = secs.map((s, k) => phone ? Math.min(H * .66, Math.max(H * .42, H / 2 - s.offsetHeight / 2 + texts[k].offsetTop - s.offsetTop + 40)) : H);
   draw();
 }
 // scroll position as a step number: 3.5 = half way from step 3 to step 4
@@ -148,16 +157,17 @@ function position() {
   return LAST;
 }
 
-// Where a room photo sits for a view {at, z}: it covers the screen, and the point `at` is brought
-// to where the eye goes beside the card (right of it on wide screens, above it on phones).
-// Phones crop the photo hard already, so they zoom in less.
+// Where a room photo sits for a view {at, z}: it covers the picture area (the whole screen, or the
+// frame at the top on phones), and the point `at` is brought to where the eye goes: beside the
+// card on wide screens, the middle of the frame on phones. Phones crop the photo already, so they
+// zoom in a little less.
 function place(view) {
-  const base = Math.max(W, H * ASPECT), z = phone ? Math.max(1, 1 + (view.z - 1) * .55) : view.z;
+  const base = Math.max(W, band * ASPECT), z = phone ? Math.max(1, 1 + (view.z - 1) * .8) : view.z;
   const w = base * z, h = w / ASPECT;
-  const tx = phone ? W * .5 : W * lerp(.64, .36, view.side || 0), ty = phone ? H * .34 : H * .5;
+  const tx = phone ? W * .5 : W * lerp(.64, .36, view.side || 0), ty = band * .5;
   return {
     x: Math.min(0, Math.max(W - w, tx - view.at[0] * w)),
-    y: Math.min(0, Math.max(H - h, ty - view.at[1] * h)), w, h,
+    y: Math.min(0, Math.max(band - h, ty - view.at[1] * h)), w, h,
   };
 }
 const mixView = (a, b, t) => ({at: [lerp(a.at[0], b.at[0], t), lerp(a.at[1], b.at[1], t)], z: Math.exp(lerp(Math.log(a.z), Math.log(b.z), t)), side: lerp(a.side || 0, b.side || 0, t)});
@@ -186,6 +196,10 @@ function frame() {
   const f = position(), i = Math.min(Math.floor(f), LAST), t = i === LAST ? 0 : f - i;
   // hold still around each step so its card can be read, move in between
   const u = smooth(.18, .82, t);
+  band = lerp(bands[i], bands[Math.min(i + 1, LAST)], u);
+  stage.style.setProperty('--band', band.toFixed(1) + 'px');
+  // the header turns solid once the walk has scrolled away, so the pages below don't run under it
+  bar.classList.toggle('solid', walk.getBoundingClientRect().bottom < BAR + 40);
   const A = STEPS[i], B = STEPS[Math.min(i + 1, LAST)];
   need(A.r); need(B.r); need(Math.min(B.r + 1, ROOMS.length - 1));
   frames.forEach((img, r) => { if (r !== A.r && r !== B.r) show(img, null, 0) });
@@ -220,7 +234,8 @@ function frame() {
     const v = place(cur), x = v.x + cur.at[0] * v.w, y = v.y + cur.at[1] * v.h;
     // no ring where the card would cover it (on phones, a device at the very bottom of the photo)
     const c = texts[at].getBoundingClientRect();
-    ringOn = !(x > c.left - 24 && x < c.right + 24 && y > c.top - 24 && y < c.bottom + 24);
+    // nor under the header (on small phones, a device at the very top of the photo)
+    ringOn = !(x > c.left - 24 && x < c.right + 24 && y > c.top - 24 && y < c.bottom + 24) && y > BAR + 18;
     pin.style.transform = `translate3d(${x}px,${y}px,0)`;
     // a pool of light on the device: the rest of the picture dims around it
     spot.style.setProperty('--x', x + 'px'); spot.style.setProperty('--y', y + 'px');
@@ -243,9 +258,11 @@ function frame() {
   // the logo. (Read every position first, then write, so the browser lays out once per frame.)
   const ds = centres.map(c => Math.abs(c - (scrollY + H / 2)) / H);
   const tops = ds.map((d, k) => d < .42 && d >= .08 ? texts[k].getBoundingClientRect().top : Infinity);
+  // (Phones: cards rest below the picture, so they clear away sooner and never ride up over it.)
+  const [fadeFrom, fadeTo, onTo] = phone ? [.1, .26, .22] : [.28, .48, .42];
   texts.forEach((el, k) => {
-    el.style.opacity = 1 - smooth(.28, .48, ds[k]);
-    secs[k].classList.toggle('on', ds[k] < .42 && tops[k] > BAR - 8);
+    el.style.opacity = 1 - smooth(fadeFrom, fadeTo, ds[k]);
+    secs[k].classList.toggle('on', ds[k] < onTo && tops[k] > BAR - 8);
   });
   const side = phone ? 0 : lerp(A.right ? 1 : 0, B.right ? 1 : 0, u);
   scrimL.style.opacity = 1 - side; scrimR.style.opacity = side;

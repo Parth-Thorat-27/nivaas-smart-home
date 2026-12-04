@@ -16,7 +16,7 @@ a{color:inherit}
 .skip{position:fixed;left:16px;top:-60px;z-index:60;padding:10px 16px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;transition:top .2s}
 .skip:focus{top:12px}
 .nojs{position:relative;z-index:2;margin:0;padding:40vh var(--pad);text-align:center;color:var(--soft)}
-h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:-.015em;margin:0}
+h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:-.015em;margin:0;text-wrap:balance}
 h2 em,h3 em{font-style:italic}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 24px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;letter-spacing:.04em;text-decoration:none;transition:background .25s,color .25s}
 .btn:hover{background:transparent;color:var(--ink)}
@@ -31,6 +31,8 @@ h2 em,h3 em{font-style:italic}
 .alt{font-size:13px;letter-spacing:.04em;text-decoration:none;color:rgba(243,238,230,.8);white-space:nowrap}
 .chapters+.alt{margin-left:12px}
 .alt:hover{color:var(--ink)}
+/* solid once the walk has scrolled away (tour.js), so the pages below don't run under it */
+.bar.solid{background:var(--bg);border-bottom:1px solid var(--line)}
 .prog{position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--amber);transform-origin:left;transform:scaleX(0)}
 
 /* ---------- the walk: pinned photos, steps scrolling over them ---------- */
@@ -145,25 +147,38 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 .fw{font-family:var(--display);font-size:22px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
 
 @media(max-width:1280px){.chapters{display:none}.alt{margin-left:auto}.alt+.alt{margin-left:0}}
-/* ---------- phones and upright tablets: photo above, card at the bottom over a dark scrim ---------- */
+/* ---------- phones and upright tablets: the photo is a frame at the top of the screen that fades
+   into the page, and the card rests below it. tour.js sets the frame's height (--band) per step. ---------- */
 @media(max-width:899px),(orientation:portrait){
   .tag{display:none}
   .alt[href="#offer"]{display:none}
   .scrim{display:none}
   .st.right{justify-content:flex-start}
-  .stage::after{background:linear-gradient(to top,rgba(8,7,6,.95) 0%,rgba(8,7,6,.8) 40%,rgba(8,7,6,.15) 64%,rgba(8,7,6,0) 74%),linear-gradient(to bottom,rgba(8,7,6,.55) 0%,rgba(8,7,6,0) 14%)}
-  .frames,.pins,.lead{transform-origin:50% 34%}
+  .stage::after{background:linear-gradient(to bottom,rgba(8,7,6,.55) 0,rgba(8,7,6,0) 90px,rgba(8,7,6,0) calc(var(--band,100%) - 170px),rgba(8,7,6,.72) calc(var(--band,100%) - 70px),var(--bg) var(--band,100%))}
+  .frames,.pins,.lead{transform-origin:50% calc(var(--band,600px) * .5)}
+  .ctitle{top:calc(var(--band,100vh) * .5)}
   .spot{--r:80px}
-  .st{align-items:flex-end;padding:0 20px 7svh}
+  .st{align-items:flex-end;padding:0 20px calc(6svh + env(safe-area-inset-bottom))}
   .txt{max-width:none}
-  .intro h2{font-size:44px}
-  .prod h3{font-size:38px}
+  .intro h2{font-size:clamp(36px,10.6vw,46px)}
+  .prod h3{font-size:clamp(30px,9vw,38px)}
   .where{font-size:18px;margin-top:8px}
   .d{font-size:15px;margin-top:12px}
   .prod ul{display:none}
   .buy{margin-top:16px}
   .price{font-size:26px}
   .credit{bottom:auto;top:66px}
+}
+/* phones: everything on offer in two columns, and tighter spacing after the walk */
+@media(max-width:600px){
+  .offer,.cta{padding:72px 20px}
+  .head{margin-bottom:32px}
+  .head h2,.cta h2{font-size:clamp(40px,11.4vw,54px)}
+  .grid{grid-template-columns:1fr 1fr;gap:32px 14px}
+  .item figure{margin-bottom:6px}
+  .item h3{font-size:19px}
+  .item .price{font-size:17px}
+  footer{padding:36px 20px calc(36px + env(safe-area-inset-bottom))}
 }
 .still .frames,.still .pins,.still .lead,.still .grain,.still .pin::after{animation:none}
 .still .txt>*{transform:none;filter:none}
