@@ -100,6 +100,7 @@ Then the walk clip for that stretch carries on to the next room. After the washr
 - **Photos** are cropped to 16:9 exactly as Flow framed the clips, so photo and clip line up, at 2560×1440 (phones get 1920×1080 copies, `*-1920.webp`).
 - **Clips** are re-encoded without sound and with a keyframe every 6 frames, which keeps scrubbing smooth (median frame 8 ms on this laptop). Walk clips are 1080p on large screens and 720p on phones; light-switch clips and the opening shot are 720p everywhere.
 - **Loading is kept to what the visitor is about to see:** photos of the current beat and its neighbours; the clip for the stretch being scrolled, and the next one from half way, only once the visitor scrolls; the opening shot only on large screens without data saving. Measured on a local server, the first 6 seconds without scrolling download about 0.55 MB on a phone and 4.5 MB on a desktop (most of it the opening shot).
+- **Phones** (760 px wide or less): the film is a frame at the top of the screen that fades into the page, with each room's words resting below it, so 40–50% of each 16:9 frame's width shows instead of the 25–32% a full-height crop would show (measured at 360×640, 390×844 and 412×915). While a room's lights go off and on there are no words, so the frame grows to fill the screen and shrinks back when the next room's words arrive. Words fade as their section moves on, so they never sit over the picture. The frame's height comes from where each section's words rest (`measureBands()` in `js/tour.js`). Checked at 360×640, 375×667, 390×844 and 412×915.
 - **Reduced motion:** visitors who ask for it get crossfades between the photos instead of footage, and no moving opening shot.
 - **Without video support** (some browsers lack H.264) the film falls back to the same crossfades on its own.
 
@@ -114,7 +115,7 @@ How the concept moves (all in `concepts/photo-tour/tour.js` and `tour.css`):
 - **Between rooms** the camera pushes towards the room's way out (`exit` on each room in `ROOMS`) and blurs, the screen dips to dark while the next room's name is set large in the middle with its letters drawing together, and the next room comes into focus as the camera settles.
 - **On each device** the rest of the photo dims around it, a ring draws itself around the device, and an amber line draws from the device to its card's title (wide screens only).
 - **Cards** come in line by line: each line rises and sharpens in turn, the spec rules draw across, and a room's title wipes up into view. A card clears away as soon as it slides under the header.
-- **Phones** get the same moves without blur, which is costly on phone graphics chips. **Reduced motion** keeps the dip to dark and the room names, with no camera moves or blur.
+- **Phones and upright tablets** get the same moves without blur, which is costly on phone graphics chips. As on the main site, the photo is a frame at the top of the screen that fades into the page (`--band`, set per step in `tour.js`), the card rests below it, and cards clear away sooner so they never ride up over the picture. **Reduced motion** keeps the dip to dark and the room names, with no camera moves or blur.
 
 Measured in Edge at 1600×900 on this laptop, frames during a room change took about 16 ms (median), in time with the screen's refresh.
 
