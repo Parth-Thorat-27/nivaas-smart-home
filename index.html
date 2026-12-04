@@ -1,107 +1,161 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nivaas Smart Home</title>
+<title>Nivaas Smart Home: smart locks, lighting, curtains and switches</title>
+<meta name="description" content="Walk through a smart home room by room and switch its lights yourself. Shop smart locks, cameras, switch panels, curtains and lighting, and book a free home visit.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- Link previews (WhatsApp, Facebook, LinkedIn). Once the domain is known, make og:image a full
+     https:// address: several apps ignore relative image paths. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nivaas Smart Home">
+<meta property="og:title" content="Nivaas Smart Home">
+<meta property="og:description" content="Walk through a smart home, then shop the locks, lights and curtains you saw.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- "js" on <html> lets the CSS hide text that the scripts will reveal; without scripts it stays visible -->
+<script>document.documentElement.className = "js"</script>
+<!-- ?v= changes with each release so browsers fetch the new file instead of a cached one -->
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
-<canvas id="gl" aria-label="3D tour of a smart home"></canvas>
-<div id="load"><div><b>Building your home…</b><div id="lbar"><i></i></div></div></div>
-<div id="hs"></div>
-<nav><div class="in">
-  <a class="logo" href="#s0"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFB547" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i>Nivaas Smart</a>
-  <div class="links"><a href="#s0">Home tour</a><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#contact">Contact</a></div>
-  <button class="cartb" id="openCart" aria-label="Open cart">Cart<b id="count">0</b></button>
-</div></nav>
-<div id="rail" aria-label="Rooms"></div>
+<a class="skip" href="#shop">Skip the house tour</a>
+<nav id="nav"><div class="in">
+  <a class="logo" href="#s0">Nivaas</a>
+  <div class="chapters" id="chapters" aria-label="Rooms in the tour"></div>
+  <div class="links" id="links"><a href="#s0">Home tour</a><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#contact">Contact</a></div>
+  <button class="cartb" id="openCart" aria-controls="cart" aria-expanded="false">Cart <b id="count">0</b><span class="sr"> items</span></button>
+  <button class="menub" id="menuBtn" aria-controls="links" aria-expanded="false">Menu</button>
+</div><i class="prog" id="prog" aria-hidden="true"></i></nav>
 
-<main class="story">
-  <section class="sec hero" id="s0"><div class="panel">
-    <h1>Step inside a home that answers to you</h1>
-    <p>Scroll to walk from the garden to the bedroom. Every light, lock and curtain you pass is live — tap it to switch it.</p>
-    <div class="chips" data-room="0"></div>
-    <div class="cue"><span></span>Scroll to walk in</div>
-  </div></section>
-  <section class="sec r" id="s1"><div class="panel">
-    <p class="k">Front door</p><h2>Your door knows you</h2>
-    <p>Fingerprint, PIN, card or phone. Keep scrolling and it unlocks as you arrive, then locks itself behind you.</p>
-    <div class="chips" data-room="1"></div><div class="mp" data-prods="lock,cob"></div>
-  </div></section>
-  <section class="sec" id="s2"><div class="panel">
-    <p class="k">Entrance</p><h2>One tap to welcome you home</h2>
-    <p>The glass switch panel by the door runs a welcome scene: entrance spots and living-room lights come on together.</p>
-    <div class="chips" data-room="2"></div><div class="mp" data-prods="switch,cob"></div>
-  </div></section>
-  <section class="sec r" id="s3"><div class="panel">
-    <p class="k">Living room</p><h2>Light the room for the moment</h2>
-    <p>Curtains that open with the sun, a slim panel light for evenings, COB spots for art and a glowing strip behind the TV.</p>
-    <div class="chips" data-room="3"></div><div class="mp" data-prods="curtain,panel,cob,strip"></div>
-  </div></section>
-  <section class="sec" id="s4"><div class="panel">
-    <p class="k">Bedroom</p><h2>Wind down without getting up</h2>
-    <p>Dim the pendant lights, draw the curtains and leave a soft glow under the bed for night-time steps.</p>
-    <div class="chips" data-room="4"></div>
-    <div class="rng"><span>Dimmer</span><input id="bdimv" type="range" min="5" max="100" value="60" aria-label="Bedside dimmer level"><output id="bdo">60%</output></div>
-    <div class="mp" data-prods="dimmer,curtain,panel,strip"></div>
-  </div></section>
-  <section class="sec r" id="s5"><div class="panel">
-    <p class="k">Washroom</p><h2>Hot water before you walk in</h2>
-    <p>A smart switch module schedules the geyser, the mirror light comes on to your touch and shower spots stay splash-safe.</p>
-    <div class="chips" data-room="5"></div><div class="mp" data-prods="switch,panel,cob"></div>
-  </div></section>
-  <section class="sec" id="s6"><div class="panel">
-    <p class="k">Whole home</p><h2>Every room, one app</h2>
-    <p id="cnt"></p>
-    <div class="row" id="scenes"></div>
-    <div class="row"><button class="pill" id="day" aria-pressed="false">Daylight view</button></div>
-    <a class="btn" href="#shop">Shop all devices</a>
-  </div></section>
-</main>
+<!-- The film: the walkthrough (drawn by js/tour.js) stays pinned full-screen while the sections
+     scroll over it. Each room has three beats: arrive (lights on), lights off, lights back on. The off and on
+     beats are empty sections with no text; data-room and data-beat tell js/tour.js what to show. -->
+<main id="main">
+<div class="film">
+  <div class="stage" id="stage">
+    <canvas id="gl" role="img" aria-label="Walkthrough of a smart home, room by room"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <p class="credit">Illustrative images</p>
+    <div id="load"><div><span class="lw">Nivaas</span><div id="lbar"><i></i></div></div></div>
+  </div>
 
-<div class="solid">
+  <div class="story">
+    <section class="sec hero" id="s0" data-room="0" data-beat="arrive"><div class="panel">
+      <div class="txt"><p class="k"><span>01</span>Garden</p>
+        <h1>Step inside a home <em>that answers to you</em></h1>
+        <p>Scroll to walk from the garden through every room, and watch each one switch its lights off and on.</p>
+        <p class="cue"><i></i>Scroll to walk in</p></div>
+      <div class="side"><div class="mp" data-prods="facade,cam"></div></div>
+    </div></section>
+    <section class="sec beat" id="s0-off" data-room="0" data-beat="off" aria-hidden="true"></section>
+    <section class="sec beat" id="s0-on" data-room="0" data-beat="on" aria-hidden="true"></section>
+    <section class="sec" id="s1" data-room="1" data-beat="arrive"><div class="panel">
+      <div class="txt"><p class="k"><span>02</span>Front door</p>
+        <h2>Your door <em>knows you</em></h2>
+        <p>Fingerprint, PIN, card or phone. Keep scrolling and it unlocks as you arrive, then locks itself behind you.</p></div>
+      <div class="side"><div class="mp" data-prods="lock,cob"></div></div>
+    </div></section>
+    <section class="sec beat" id="s1-off" data-room="1" data-beat="off" aria-hidden="true"></section>
+    <section class="sec beat" id="s1-on" data-room="1" data-beat="on" aria-hidden="true"></section>
+    <section class="sec" id="s2" data-room="2" data-beat="arrive"><div class="panel">
+      <div class="txt"><p class="k"><span>03</span>Entrance</p>
+        <h2>One tap to <em>welcome you home</em></h2>
+        <p>The glass switch panel by the door runs a welcome scene: entrance spots and living-room lights come on together.</p></div>
+      <div class="side"><div class="mp" data-prods="switch,cob"></div></div>
+    </div></section>
+    <section class="sec beat" id="s2-off" data-room="2" data-beat="off" aria-hidden="true"></section>
+    <section class="sec beat" id="s2-on" data-room="2" data-beat="on" aria-hidden="true"></section>
+    <section class="sec" id="s3" data-room="3" data-beat="arrive"><div class="panel">
+      <div class="txt"><p class="k"><span>04</span>Living room</p>
+        <h2>Light the room <em>for the moment</em></h2>
+        <p>Curtains that open with the sun, a slim panel light for evenings, COB spots for art and a glowing strip behind the TV.</p></div>
+      <div class="side"><div class="mp" data-prods="curtain,panel,cob,strip"></div></div>
+    </div></section>
+    <section class="sec beat" id="s3-off" data-room="3" data-beat="off" aria-hidden="true"></section>
+    <section class="sec beat" id="s3-on" data-room="3" data-beat="on" aria-hidden="true"></section>
+    <section class="sec" id="s4" data-room="4" data-beat="arrive"><div class="panel">
+      <div class="txt"><p class="k"><span>05</span>Bedroom</p>
+        <h2>Wind down <em>without getting up</em></h2>
+        <p>Dim the pendant lights, draw the curtains and leave a soft glow under the bed for night-time steps.</p></div>
+      <div class="side"><div class="mp" data-prods="dimmer,curtain,panel,strip"></div></div>
+    </div></section>
+    <section class="sec beat" id="s4-off" data-room="4" data-beat="off" aria-hidden="true"></section>
+    <section class="sec beat" id="s4-on" data-room="4" data-beat="on" aria-hidden="true"></section>
+    <section class="sec" id="s5" data-room="5" data-beat="arrive"><div class="panel">
+      <div class="txt"><p class="k"><span>06</span>Washroom</p>
+        <h2>Hot water <em>before you walk in</em></h2>
+        <p>A smart switch module schedules the geyser, the mirror light comes on to your touch and shower spots stay splash-safe.</p></div>
+      <div class="side"><div class="mp" data-prods="switch,panel,cob"></div></div>
+    </div></section>
+    <section class="sec beat" id="s5-off" data-room="5" data-beat="off" aria-hidden="true"></section>
+    <section class="sec beat" id="s5-on" data-room="5" data-beat="on" aria-hidden="true"></section>
+    <section class="sec" id="s6" data-room="6" data-beat="aerial"><div class="panel">
+      <div class="txt"><p class="k"><span>07</span>Whole home</p><h2>Every room, <em>one app</em></h2>
+        <p>Every device you have just walked past works on its own over Wi‑Fi and gets smarter together through the Nivaas hub.</p></div>
+      <div class="side"><div class="mp" data-prods="hub"></div><a class="btn" href="#shop">Shop all devices</a></div>
+    </div></section>
+  </div>
+</div>
+<!-- js/tour.js keeps the tour's video clips here; they are drawn onto the canvas, not shown directly -->
+<div id="vids" aria-hidden="true"></div>
+
 <section class="band" id="shop"><div class="inn">
-  <h2 class="t">Shop the collection</h2>
-  <p class="lede">Every device works on its own over Wi‑Fi and gets smarter together through the Nivaas hub.</p>
+  <div class="head"><h2 class="t">Shop the <em>collection</em></h2>
+  <p class="lede">Every device works on its own over Wi‑Fi and gets smarter together through the Nivaas hub.</p></div>
   <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
-  <p class="note">Sample prices for this demo, shown in INR including GST.</p>
+  <p class="note">Prices in INR, including GST. Pictures show where each device sits in the illustrative house.</p>
 </div></section>
-<section class="band" id="how" style="padding-top:0"><div class="inn">
-  <h2 class="t" style="margin-bottom:22px">From order to a smarter home</h2>
+
+<section class="band" id="how"><div class="inn">
+  <div class="head"><h2 class="t">From order to <em>a smarter home</em></h2></div>
   <div class="steps">
-    <div class="step"><b>1</b><h3>Choose your devices</h3><p>Start with a lock or a few lights, or plan every room. Everything joins the same system later.</p></div>
-    <div class="step"><b>2</b><h3>We fit and set up</h3><p>Our installers wire switch modules, mount locks and cameras, and pair every device to your app.</p></div>
-    <div class="step"><b>3</b><h3>Control it your way</h3><p>Use the app, touch panels, schedules or voice assistants like Alexa and Google Home.</p></div>
+    <div class="step"><b>I</b><h3>Choose your devices</h3><p>Start with a lock or a few lights, or plan every room. Everything joins the same system later.</p></div>
+    <div class="step"><b>II</b><h3>We fit and set up</h3><p>Our installers wire switch modules, mount locks and cameras, and pair every device to your app.</p></div>
+    <div class="step"><b>III</b><h3>Control it your way</h3><p>Use the app, touch panels, schedules or voice assistants like Alexa and Google Home.</p></div>
   </div>
 </div></section>
-<section class="band" id="contact" style="padding-top:0"><div class="inn">
-  <h2 class="t">Book a free home visit</h2>
-  <p class="lede">Tell us about your home and we will suggest a setup and quote.</p>
-  <form id="form">
-    <div class="two"><label>Name<input id="fn" required autocomplete="name"></label><label>Phone<input id="fp" type="tel" required autocomplete="tel"></label></div>
-    <div class="two"><label>City<input id="fc"></label><label>Home type<select id="ft"><option>Apartment</option><option>Villa</option><option>Office</option></select></label></div>
-    <label>What would you like to automate?<textarea id="fm" rows="3"></textarea></label>
-    <div><button class="btn" type="submit">Request visit</button></div>
-    <div id="fmsg" role="status"></div>
-  </form>
-</div></section>
-<footer class="band"><div class="inn"><span>© 2026 Nivaas Smart Home</span><span>Smart locks · Cameras · Switch panels · Curtains · Lighting</span></div></footer>
-</div>
+
+<section class="contact" id="contact">
+  <figure class="cimg"><img src="assets/tour/web/photos/7-aerial-portrait.webp" alt="The illustrative villa at dusk, seen from above" loading="lazy" width="960" height="1200"><figcaption>Illustrative image</figcaption></figure>
+  <div class="cform">
+    <h2 class="t">Book a free <em>home visit</em></h2>
+    <p class="lede">Tell us about your home and we will suggest a setup and quote.</p>
+    <form id="form">
+      <div class="two"><label>Name<input id="fn" name="name" required autocomplete="name"></label><label>Phone<input id="fp" name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9 +\-]{10,18}" title="A 10-digit mobile number, with or without +91"></label></div>
+      <div class="two"><label>City<input id="fc" name="city" autocomplete="address-level2"></label><label>Home type<select id="ft" name="home_type"><option>Apartment</option><option>Villa</option><option>Office</option></select></label></div>
+      <label>What would you like to automate?<textarea id="fm" name="message" rows="3"></textarea></label>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <div><button class="btn" type="submit">Request visit</button></div>
+      <div id="fmsg" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="inn">
+  <span class="fw">Nivaas</span>
+  <span>Smart locks · Cameras · Switch panels · Curtains · Lighting</span>
+  <span>© 2026 Nivaas Smart Home</span>
+</div></footer>
 
 <div id="veil"></div>
-<aside id="cart" aria-label="Cart"><div class="ah"><h3>Your cart</h3><button class="x" id="closeCart" aria-label="Close cart">×</button></div><div id="items"></div>
-<div class="af"><div class="tot"><span>Total</span><span id="total">₹0</span></div><button class="btn" id="checkout" style="justify-content:center">Request quote</button></div></aside>
+<aside id="cart" aria-label="Cart"><div class="ah"><h3>Your cart</h3><button class="x" id="closeCart" aria-label="Close cart">Close</button></div><div id="items"></div>
+<div class="af"><div class="tot"><span>Total</span><span id="total">₹0</span></div><button class="btn" id="checkout">Request quote</button></div></aside>
 <div id="toast" role="status"></div>
 
+<!-- business settings: WhatsApp number and Web3Forms key for enquiries -->
+<script src="js/config.js?v=6"></script>
 <!-- UI, shop, cart and scroll logic -->
-<script src="js/app.js"></script>
-<!-- Three.js r165, bundled locally in js/vendor -->
-<script type="importmap">{"imports":{"three":"./js/vendor/three/build/three.module.js","three/addons/":"./js/vendor/three/addons/"}}</script>
-<!-- 3D house scene -->
-<script type="module" src="js/scene.js"></script>
+<script src="js/app.js?v=6"></script>
+<!-- house tour: the walkthrough video and photos drawn on the canvas -->
+<script src="js/tour.js?v=6"></script>
 </body>
 </html>
