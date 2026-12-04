@@ -146,7 +146,7 @@ function measure() {
   centres = secs.map(s => s.getBoundingClientRect().top + scrollY + s.offsetHeight / 2);
   // the frame ends a little below the top of where the card rests (the step centred on screen);
   // offsetTop ignores the cards' entrance animation, and both offsets are measured from .steps
-  bands = secs.map((s, k) => phone ? Math.min(H * .66, Math.max(H * .42, H / 2 - s.offsetHeight / 2 + texts[k].offsetTop - s.offsetTop + 40)) : H);
+  bands = secs.map((s, k) => phone ? Math.min(H * .86, Math.max(H * .42, H / 2 - s.offsetHeight / 2 + texts[k].offsetTop - s.offsetTop + 40)) : H);
   draw();
 }
 // scroll position as a step number: 3.5 = half way from step 3 to step 4

@@ -67,7 +67,7 @@ function measureBands() {
     // where the words sit while their section is at rest (centred on screen); offsetTop ignores
     // the panel's fade-in offset, and both offsets are measured from .story
     const top = innerHeight / 2 - s.offsetHeight / 2 + p.offsetTop - s.offsetTop;
-    return Math.min(H * .64, Math.max(H * .4, top + 48));
+    return Math.min(H * .86, Math.max(H * .4, top + 48));
   });
 }
 

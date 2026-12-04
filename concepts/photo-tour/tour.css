@@ -158,7 +158,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   .frames,.pins,.lead{transform-origin:50% calc(var(--band,600px) * .5)}
   .ctitle{top:calc(var(--band,100vh) * .5)}
   .spot{--r:80px}
-  .st{align-items:flex-end;padding:0 20px calc(6svh + env(safe-area-inset-bottom))}
+  /* svh: the height with the browser's address bar showing, so the card never ends below the screen */
+  .st{min-height:100svh;align-items:flex-end;padding:0 20px calc(6svh + env(safe-area-inset-bottom))}
   .txt{max-width:none}
   .intro h2{font-size:clamp(36px,10.6vw,46px)}
   .prod h3{font-size:clamp(30px,9vw,38px)}
