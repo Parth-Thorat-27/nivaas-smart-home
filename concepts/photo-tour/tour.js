@@ -7,27 +7,25 @@
 (() => {
 const PHOTOS = '../../assets/tour/web/photos/';
 const SHOP = '../../assets/tour/web/shop/';
-// the main site's booking form, with the product named in the message (see ?enquire in js/app.js)
-const ask = name => `../../index.html?enquire=${encodeURIComponent(name)}#contact`;
 // phones and tablets get 1920 px photos: half the memory of the full 2560 px ones
 const SMALL = matchMedia('(pointer: coarse)').matches || innerWidth < 900;
 const PHOTO = SMALL ? '-1920' : '';
 const ASPECT = 16 / 9;
 
-// Products, copied from P in js/app.js (keep them in step if this concept is adopted).
+// Products, copied from P in js/app.js (keep them in step if this concept is adopted). No prices:
+// the site shows none.
 const P = {
-  lock:    {name: 'Smart Door Lock', cat: 'Security', price: 14999, d: 'Fingerprint, PIN, RFID card, app and key — with auto-lock and tamper alarm.', s: ['5 unlock modes', 'Visitor OTP codes', '12-month battery']},
-  cam:     {name: 'Smart Camera 2K', cat: 'Security', price: 3499, d: 'Indoor and outdoor cameras with colour night vision, person detection and two-way talk.', s: ['2K video, pan-tilt', 'Person detection', 'SD + cloud storage']},
-  switch:  {name: 'Smart Switch Module Panel', cat: 'Control', price: 4299, d: 'Glass touch panels and in-wall modules in 2, 4 or 6 gangs. Fits standard Indian modular boxes.', s: ['Works with existing wiring', 'Scene buttons', 'Geyser & AC rated']},
-  curtain: {name: 'Smart Curtain', cat: 'Comfort', price: 9999, d: 'Quiet motor and track that opens to sunrise and closes at sunset.', s: ['Up to 6 m track', 'Touch-pull start', 'Schedules & voice']},
-  panel:   {name: 'Smart Panel Light', cat: 'Lighting', price: 2199, d: 'Slim ceiling and mirror panels with tunable white from warm 2700K to daylight 6500K.', s: ['18W / 24W', 'Tunable white', 'Flicker-free']},
-  strip:   {name: 'Smart Strip Light', cat: 'Lighting', price: 1899, d: '5 m RGBIC strip for coves, TV backs, wardrobes and under-bed glow.', s: ['16 million colours', 'Cuttable every 10 cm', 'Music sync']},
-  facade:  {name: 'Smart Facade Light', cat: 'Lighting', price: 5499, d: 'IP65 wall washers for elevations, gates and gardens, with colour and sunset timers.', s: ['IP65 outdoor', '24W RGBW', 'Sunset schedule']},
-  cob:     {name: 'Smart COB Light', cat: 'Lighting', price: 1299, d: 'Deep anti-glare COB spots for porches, accents and showers, dimmable in the app.', s: ['12W COB', '24° beam', 'Tunable white']},
-  dimmer:  {name: 'Smart Dimmer', cat: 'Control', price: 1999, d: 'Rotary or touch dimmer module for smooth 1–100% control of any dimmable light.', s: ['Leading & trailing edge', 'Remembers last level', 'Fits behind switch']},
-  hub:     {name: 'Nivaas Hub', cat: 'Control', price: 3999, d: 'Zigbee and Wi‑Fi hub that keeps scenes running even when the internet is down.', s: ['Up to 128 devices', 'Local scenes', 'Alexa & Google Home']},
+  lock:    {name: 'Smart Door Lock', cat: 'Security', d: 'Fingerprint, PIN, RFID card, app and key — with auto-lock and tamper alarm.', s: ['5 unlock modes', 'Visitor OTP codes', '12-month battery']},
+  cam:     {name: 'Smart Camera 2K', cat: 'Security', d: 'Indoor and outdoor cameras with colour night vision, person detection and two-way talk.', s: ['2K video, pan-tilt', 'Person detection', 'SD + cloud storage']},
+  switch:  {name: 'Smart Switch Module Panel', cat: 'Control', d: 'Glass touch panels and in-wall modules in 2, 4 or 6 gangs. Fits standard Indian modular boxes.', s: ['Works with existing wiring', 'Scene buttons', 'Geyser & AC rated']},
+  curtain: {name: 'Smart Curtain', cat: 'Comfort', d: 'Quiet motor and track that opens to sunrise and closes at sunset.', s: ['Up to 6 m track', 'Touch-pull start', 'Schedules & voice']},
+  panel:   {name: 'Smart Panel Light', cat: 'Lighting', d: 'Slim ceiling and mirror panels with tunable white from warm 2700K to daylight 6500K.', s: ['18W / 24W', 'Tunable white', 'Flicker-free']},
+  strip:   {name: 'Smart Strip Light', cat: 'Lighting', d: '5 m RGBIC strip for coves, TV backs, wardrobes and under-bed glow.', s: ['16 million colours', 'Cuttable every 10 cm', 'Music sync']},
+  facade:  {name: 'Smart Facade Light', cat: 'Lighting', d: 'IP65 wall washers for elevations, gates and gardens, with colour and sunset timers.', s: ['IP65 outdoor', '24W RGBW', 'Sunset schedule']},
+  cob:     {name: 'Smart COB Light', cat: 'Lighting', d: 'Deep anti-glare COB spots for porches, accents and showers, dimmable in the app.', s: ['12W COB', '24° beam', 'Tunable white']},
+  dimmer:  {name: 'Smart Dimmer', cat: 'Control', d: 'Rotary or touch dimmer module for smooth 1–100% control of any dimmable light.', s: ['Leading & trailing edge', 'Remembers last level', 'Fits behind switch']},
+  hub:     {name: 'Nivaas Hub', cat: 'Control', d: 'Zigbee and Wi‑Fi hub that keeps scenes running even when the internet is down.', s: ['Up to 128 devices', 'Local scenes', 'Alexa & Google Home']},
 };
-const inr = n => '₹' + n.toLocaleString('en-IN');
 
 // The walk. Room titles and text are the main site's. `exit` is the point the camera pushes
 // towards when leaving the room. Each device: its name in this house, the catalogue product that
@@ -73,6 +71,14 @@ ROOMS.forEach((room, r) => {
 });
 const LAST = STEPS.length - 1;
 
+// WhatsApp buttons (data-wa="message"), as in the main site's js/app.js: a chat with the business with
+// the message already typed. The number is in ../../js/config.js.
+const waNumber = String((window.NIVAAS || {}).whatsapp || '');
+document.querySelectorAll('[data-wa]').forEach(a => {
+  if (/^\d{10,15}$/.test(waNumber)) a.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(a.dataset.wa)}`;
+  else console.error('WhatsApp number missing or not digits only: fill in js/config.js');
+});
+
 /* ---------- page ---------- */
 
 const $ = s => document.querySelector(s);
@@ -88,15 +94,13 @@ $('#steps').innerHTML = STEPS.map((st, i) => {
       <p class="k"><span>${room.name}</span>${st.n} of ${room.devices.length}</p>
       <p class="cat">${p.cat}</p><h3>${st.dev.name}</h3><p class="where">${st.dev.where}</p>
       ${st.dev.name === p.name ? '' : `<p class="prod-name">${p.name}</p>`}
-      <p class="d">${p.d}</p><ul>${p.s.map(x => `<li>${x}</li>`).join('')}</ul>
-      <div class="buy"><span class="price">${inr(p.price)}</span><a class="btn" href="${ask(p.name)}">Ask about it</a></div></div></section>`;
+      <p class="d">${p.d}</p><ul>${p.s.map(x => `<li>${x}</li>`).join('')}</ul></div></section>`;
 }).join('');
 
-// the index of everything on offer, each linking back to where it appears in the walk
+// the index of everything on offer, each opening its page on the main site (product.html?id=...)
 $('#grid').innerHTML = Object.entries(P).map(([id, p]) => {
-  const step = STEPS.findIndex(st => st.dev && st.dev.p === id);
-  return `<a class="item" href="#step-${step}"><figure><img src="${SHOP}${id}.webp" alt="" loading="lazy" width="960" height="720"></figure>
-    <p class="cat">${p.cat}</p><h3>${p.name}</h3><span class="price">${inr(p.price)}</span></a>`;
+  return `<a class="item" href="../../product.html?id=${id}"><figure><img src="${SHOP}${id}.webp" alt="" loading="lazy" width="960" height="720"></figure>
+    <p class="cat">${p.cat}</p><h3>${p.name}</h3></a>`;
 }).join('');
 
 // one picture per room, stacked; only the current one (or two, while crossfading) is visible

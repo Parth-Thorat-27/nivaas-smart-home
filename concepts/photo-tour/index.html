@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.className = "js"</script>
-<link rel="stylesheet" href="tour.css?v=5">
+<link rel="stylesheet" href="tour.css?v=9">
 </head>
 <body>
 <a class="skip" href="#offer">Skip to all devices</a>
@@ -49,19 +49,25 @@
 
 <section class="offer" id="offer">
   <div class="head"><h2>Everything <em>we offer</em></h2>
-  <p>Ten devices that work on their own over Wi‑Fi and together through the Nivaas hub. Prices in INR, including GST.</p></div>
+  <p>Ten devices that work on their own over Wi‑Fi and together through the Nivaas hub.</p></div>
   <div class="grid" id="grid"></div>
+  <!-- the site's products page, with every device in detail -->
+  <p class="all"><a class="btn" href="../../products.html">See all products</a></p>
 </section>
 
+<!-- the same panel as the main site's: the button opens a WhatsApp chat with the business, the
+     message already typed (data-wa; the number is in the main site's js/config.js) -->
 <section class="cta">
-  <h2>See it in <em>your home</em></h2>
+  <h2>Not sure <em>where to start?</em></h2>
   <p>Tell us about your home and we will suggest a setup and quote.</p>
-  <a class="btn" href="../../index.html#contact">Book a free home visit</a>
+  <a class="btn" data-wa="Hello Nivaas, I would like to book a free home visit." target="_blank" rel="noopener">Book a free home visit</a>
 </section>
+
 </main>
 
 <footer><span class="fw">Nivaas</span><span>Concept: photo walkthrough. Pictures show an illustrative house.</span></footer>
 
-<script src="tour.js?v=5"></script>
+<script src="../../js/config.js?v=11"></script>
+<script src="tour.js?v=9"></script>
 </body>
 </html>
