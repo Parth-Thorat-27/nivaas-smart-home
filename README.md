@@ -1,50 +1,49 @@
 # Nivaas Smart Home
 
-A scroll-driven tour of a smart home, with a shop, cart and enquiry form. The tour is built from AI-generated photos and video clips of a fictional villa (labelled "Illustrative images" on the page). Plain HTML, CSS and JS: no build step and no npm install.
+A scroll-driven tour of a smart home (`index.html`), a products page (`products.html`), and a page for each product (`product.html?id=lock`). The tour is built from AI-generated photos and video clips of a fictional villa (labelled "Illustrative images" on the page). Plain HTML, CSS and JS: no build step and no npm install.
 
 ## Before the site goes live
 
-1. **Enquiries.** Fill in `js/config.js`:
-   - `whatsapp`: the number that should receive enquiries, digits only with the country code (91 and the 10-digit mobile).
-   - `web3formsKey`: sign up free at [web3forms.com](https://web3forms.com) with the email address that should receive enquiries, and paste the key they send you.
-
-   Until both are filled in, the form tells visitors their request did not go through.
-2. **Prices and products.** Check every name, price and spec in the `P` array at the top of `js/app.js`. The shop shows them as real prices ("Prices in INR, including GST").
+1. **WhatsApp number.** At the client's request (7 Dec 2026) the site is a showcase: no prices, no cart and no enquiry form. Its one way to reach the business is the "Not sure where to start? / Book a free home visit" panel at the end of the home page, the products page and the photo walkthrough. The button opens a WhatsApp chat with "Hello Nivaas, I would like to book a free home visit." already typed (the visitor still presses send). Put the number in `js/config.js` (`whatsapp`: digits only with the country code, so 91 and the 10-digit mobile). Until then the button leads nowhere and the browser console says so. Any link with `data-wa="<message>"` becomes such a button (see `js/app.js`).
+2. **Products.** Check every name and spec in the `P` array at the top of `js/app.js`. Each product's `room` and `where` say where its tour picture shows it. The photo walkthrough keeps its own copy of the list (see below).
 3. **Product photos.** See below.
 4. **Link preview.** Once the domain is known, change `og:image` in `index.html` to the full address, e.g. `https://your-domain/assets/og-image.jpg`. WhatsApp and Facebook often ignore relative paths.
 5. **Watermark on the videos.** Every Google Flow clip carries a visible ✦ sparkle in its bottom-right corner (the photos do not). Decide whether to keep it or regenerate the clips on a plan without it. The site does not hide it.
 6. **Don't upload the originals.** `assets/tour/photos/` and `assets/tour/video/` hold the full-size originals (about 205 MB). The site only loads `assets/tour/web/`.
-7. **Privacy notice.** The form collects names and phone numbers. India's Digital Personal Data Protection Act, 2023 covers that; add a privacy notice (and a link to it under the form) with your adviser's wording.
-8. **Who you are.** The page has no address, phone number, service area or About section yet. Visitors and search engines look for them.
-9. **Leave unused files out of the upload:** `js/scene.js`, `js/vendor/`, `assets/textures/`, `assets/hdri/`, `assets/CREDITS.md`, the originals in `assets/tour/photos/` and `assets/tour/video/`, `concepts/` unless the photo concept is used, and these web copies the film no longer uses: the curtain photos (`*-closed-*.webp`), the 1080p light-switch and opening clips (`lights-*-1080.mp4`, `hero-1080.mp4`).
-10. **After any change to the CSS or JS,** raise the `?v=` number on its `<link>`/`<script>` in `index.html` so returning visitors get the new file.
-11. Send a test enquiry from the live site and check it arrives on both WhatsApp and email.
+7. **Who you are.** The page has no address, phone number, service area or About section yet. Visitors and search engines look for them.
+8. **Leave unused files out of the upload:** `js/scene.js`, `js/vendor/`, `assets/textures/`, `assets/hdri/`, `assets/CREDITS.md`, the originals in `assets/tour/photos/` and `assets/tour/video/`, `concepts/` unless the photo concept is used, and these web copies the film no longer uses: the curtain photos (`*-closed-*.webp`), the aerial portrait that sat beside the removed form (`7-aerial-portrait.webp`), the 1080p light-switch and opening clips (`lights-*-1080.mp4`, `hero-1080.mp4`).
+9. **After any change to the CSS or JS,** raise the `?v=` number on its `<link>`/`<script>` in `index.html`, `products.html` and `product.html` so returning visitors get the new file.
 
-## How enquiries work
+## Products page and product pages
 
-The contact form and the cart's "Request quote" button (which copies the cart into the message) do two things at once:
+`products.html` lists every device with its picture, description and specs, in tabs by category. Clicking anywhere on a card opens that device's page.
 
-- open WhatsApp with the request already typed out to your number (the visitor still presses send), and
-- email a copy to you through [Web3Forms](https://docs.web3forms.com) (`POST https://api.web3forms.com/submit` from the browser).
+`product.html?id=lock` (one file for every device, filled in by `js/app.js`) shows:
+- the product picture, category, name, description and specs;
+- where it sits in the house: its crop from the tour (`assets/tour/web/shop/<id>.webp`) and "See it in the tour", which opens the home page at that room (`index.html#s4` and so on; `js/app.js` then moves the film to the room's resting point);
+- four more devices, from the same category first.
 
-The Web3Forms access key is public by design: their docs say it can only send email to you. A hidden `botcheck` checkbox catches simple spam bots.
+An unknown or missing `id` shows a short "couldn't find that device" page. The home page's preview row (`#shop`), the film's "In this room" lists and the photo walkthrough's index of devices all open product pages too. All three pages use the same `css/style.css` and `js/app.js`; each part of `js/app.js` runs only on the page that has its elements.
 
 ## Product photos
 
-Until real product photos exist, each shop entry shows a crop from the house tour of where that device sits, captioned "In the tour: Front door" and so on (the crops are in `assets/tour/web/shop/`, made from the tour photos). To use a real photo, put it in `assets/products/`, named after the product id (`lock`, `cam`, `switch`, `curtain`, `panel`, `strip`, `facade`, `cob`, `dimmer`, `hub`), and add `img:'assets/products/lock.webp'` to that product in the `P` array in `js/app.js`. Real photos are shown on white at 4:3, so cut-outs and studio shots both work; around 1200×900 px, WebP or JPG, under 150 KB each.
+Each product's picture is `assets/tour/products/<id>.webp`, named after the product id (`lock`, `cam`, `switch`, `curtain`, `panel`, `strip`, `facade`, `cob`, `dimmer`, `hub`). They are AI-generated studio shots (750×500), so the products and product pages caption each one "Illustrative image" and the home page's preview says "Pictures are illustrative." To use a real photo, replace the file with one of the same name: shown at 3:2 (4:3 at the top of a product page on phones) and cropped to fill, so around 1500×1000 px with the product in the middle, WebP, under 200 KB.
 
 ## Folder layout
 
 ```
 nivaas-smart-home/
-  index.html            page markup
+  index.html            home page: the house film, a preview of the products, how it works
+  products.html         products page
+  product.html          one page for every product (product.html?id=lock)
   css/style.css         all styles
-  js/config.js          business settings (WhatsApp number, Web3Forms key)
-  js/app.js             products, rooms' product lists, chapters, shop, cart, enquiries, scroll tracking
+  js/config.js          business settings: the WhatsApp number
+  js/app.js             products, rooms' product lists, chapters, products and product pages, WhatsApp button, scroll tracking
   js/tour.js            the house film: photos and clips drawn on one canvas
   assets/tour/PROMPTS.md  how the tour's photos and clips were generated
   assets/tour/web/      what the site loads: photos (WebP), clips (MP4, 1080p and 720p),
-                        shop/ (crops from the tour photos for the shop)
+                        shop/ (crops from the tour photos: where each product sits, on its page)
+  assets/tour/products/ product pictures (illustrative), one per product id
   assets/grain.png      film grain laid over the tour
   assets/tour/photos/, assets/tour/video/   full-size originals, not loaded by the site
   js/scene.js, js/vendor/three/, assets/textures/, assets/hdri/, assets/CREDITS.md
@@ -76,7 +75,7 @@ python -m http.server 5500
 ```
 Python's server sometimes refuses a request when many arrive at once. The tour retries each photo and clip once, so this is harmless, and Live Server or real hosting doesn't do it.
 
-Works offline except the fonts (Bodoni Moda and Manrope from Google Fonts; they fall back to system fonts) and sending enquiries.
+Works offline except the fonts (Bodoni Moda and Manrope from Google Fonts; they fall back to system fonts).
 
 ## How the tour works
 
@@ -108,7 +107,7 @@ Then the walk clip for that stretch carries on to the next room. After the washr
 
 ## Concept: photo walkthrough
 
-`concepts/photo-tour/` is a separate design concept, not part of the live site: the same house told with the photos alone and no light switching. Each room is introduced, then the camera glides and zooms to each device in turn with its product card, ending on the floor plan with the hub and an index of everything on offer. It reuses the site's web photos and shop crops. To view it, serve the project folder (for example `python -m http.server 5600`) and open http://localhost:5600/concepts/photo-tour/. Its links to the main site are relative (`../../index.html`), so they work once both are on the same host. "Ask about it" opens the main site's form with the product named in the message (`?enquire=<product name>`, read in `js/app.js`; only exact product names are accepted). Delete the folder, or leave it out of the upload, if it isn't used.
+`concepts/photo-tour/` is a separate design concept, not part of the live site: the same house told with the photos alone and no light switching. Each room is introduced, then the camera glides and zooms to each device in turn with its product card, ending on the floor plan with the hub and an index of everything on offer. It reuses the site's web photos and shop crops. To view it, serve the project folder (for example `python -m http.server 5600`) and open http://localhost:5600/concepts/photo-tour/. Its links to the main site are relative (`../../index.html`), so they work once both are on the same host. Like the main site it shows no prices and has no enquiry form. Each device in its index opens the main site's product page, and "See all products" under it opens the products page. Delete the folder, or leave it out of the upload, if it isn't used.
 
 How the concept moves (all in `concepts/photo-tour/tour.js` and `tour.css`):
 
@@ -121,7 +120,7 @@ Measured in Edge at 1600×900 on this laptop, frames during a room change took a
 
 ## Where to edit
 
-- Products and prices: the `P` array at the top of `js/app.js`
+- Products: the `P` array at the top of `js/app.js` (and its copy, `P` in `concepts/photo-tour/tour.js`)
 - Which products are listed in each room: `data-prods` on the room's first section in `index.html`
 - Room titles and text: each room's first section in `index.html`
 - Colours and fonts: the `:root` variables at the top of `css/style.css`
