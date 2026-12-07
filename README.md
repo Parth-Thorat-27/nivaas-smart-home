@@ -46,6 +46,7 @@ nivaas-smart-home/
   assets/tour/web/      what the site loads: photos (WebP), clips (MP4, 1080p and 720p),
                         shop/ (crops from the tour photos for the shop)
   assets/grain.png      film grain laid over the tour
+  assets/fonts/         Bodoni Moda and Manrope (WOFF2) with their licences
   assets/tour/photos/, assets/tour/video/   full-size originals, not loaded by the site
   js/scene.js, js/vendor/three/, assets/textures/, assets/hdri/, assets/CREDITS.md
                         the earlier 3D house; no longer loaded
@@ -76,7 +77,7 @@ python -m http.server 5500
 ```
 Python's server sometimes refuses a request when many arrive at once. The tour retries each photo and clip once, so this is harmless, and Live Server or real hosting doesn't do it.
 
-Works offline except the fonts (Bodoni Moda and Manrope from Google Fonts; they fall back to system fonts) and sending enquiries.
+Works offline except sending enquiries. The fonts (Bodoni Moda and Manrope, Latin only) are served from `assets/fonts/`, not Google Fonts, so the first words show sooner on a phone.
 
 ## How the tour works
 
@@ -101,6 +102,11 @@ Then the walk clip for that stretch carries on to the next room. After the washr
 - **Clips** are re-encoded without sound and with a keyframe every 6 frames, which keeps scrubbing smooth (median frame 8 ms on this laptop). Walk clips are 1080p on large screens and 720p on phones; light-switch clips and the opening shot are 720p everywhere.
 - **Loading is kept to what the visitor is about to see:** photos of the current beat and its neighbours; the clip for the stretch being scrolled, and the next one from half way, only once the visitor scrolls; the opening shot only on large screens without data saving. Measured on a local server, the first 6 seconds without scrolling download about 0.55 MB on a phone and 4.5 MB on a desktop (most of it the opening shot).
 - **Phones** (760 px wide or less): the film is a frame at the top of the screen that fades into the page, with each room's words resting below it, so 40–50% of each 16:9 frame's width shows instead of the 25–32% a full-height crop would show (measured at 360×640, 390×844 and 412×915). While a room's lights go off and on there are no words, so the frame grows to fill the screen and shrinks back when the next room's words arrive. Words fade as their section moves on, so they never sit over the picture. The frame's height comes from where each section's words rest (`measureBands()` in `js/tour.js`). Checked at 360×640, 375×667, 390×844 and 412×915.
+- **Phones held sideways** (under 500 px tall) get the full-screen film, as on a computer, with a slimmer nav, each room's words and products side by side, and the shop, steps and contact form in columns, so nothing needs more than a short scroll.
+- **A room's products on a phone** sit in one row under its words, each a small chip with its price and add button, so the words keep their room below the picture.
+- **Every link and button** on a phone has an area at least 44 px tall to tap, even where it looks smaller.
+- **Computers are unchanged:** the phone and sideways rules above apply only up to 760 px wide or under 500 px tall, and the page was checked element by element against the original at 1024, 1280 and 1440 px wide.
+- **A clip that arrives late** (slow network) fades in over 0.3 s on the frame that matches the scroll, instead of cutting in.
 - **Reduced motion:** visitors who ask for it get crossfades between the photos instead of footage, and no moving opening shot.
 - **Without video support** (some browsers lack H.264) the film falls back to the same crossfades on its own.
 

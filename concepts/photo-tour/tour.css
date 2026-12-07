@@ -1,6 +1,15 @@
 /* Nivaas concept: photo walkthrough. Same brand as the main site (Bodoni Moda titles, Manrope,
    warm white on near-black, amber accents); here amber marks the device being shown. */
 
+/* Fonts: the main site's files (assets/fonts, SIL Open Font License), served from this site
+   instead of Google Fonts, which held back the first paint by about 2.3 s on a phone connection. */
+@font-face{font-family:"Bodoni Moda";font-weight:400 500;font-display:swap;src:url(../../assets/fonts/bodoni-moda-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bodoni Moda";font-weight:400 500;font-display:swap;src:url(../../assets/fonts/bodoni-moda-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400;font-display:swap;src:url(../../assets/fonts/bodoni-moda-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400;font-display:swap;src:url(../../assets/fonts/bodoni-moda-italic-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Manrope;font-weight:400 700;font-display:swap;src:url(../../assets/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-weight:400 700;font-display:swap;src:url(../../assets/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
 :root{
   color-scheme:dark;
   --bg:#0b0a09; --bg2:#14120f; --ink:#f3eee6; --soft:#d6cfc3; --mute:#9d968a;
@@ -185,3 +194,5 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
 .still .txt>*{transform:none;filter:none}
 .still .intro h2{clip-path:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Phones only (upright, or held sideways): links at least 44 px to a thumb. Computers keep the original look. */
+@media(max-width:760px),(max-height:500px) and (orientation:landscape){.logo,.alt,.chapters a{display:inline-flex;align-items:center;min-height:44px}}

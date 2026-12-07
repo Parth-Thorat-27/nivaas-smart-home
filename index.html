@@ -16,13 +16,14 @@
 <meta property="og:description" content="Walk through a smart home, then shop the locks, lights and curtains you saw.">
 <meta property="og:image" content="assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- the fonts the first screen needs (served from assets/fonts, declared in css/style.css) -->
+<link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bodoni-moda-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <!-- "js" on <html> lets the CSS hide text that the scripts will reveal; without scripts it stays visible -->
 <script>document.documentElement.className = "js"</script>
 <!-- ?v= changes with each release so browsers fetch the new file instead of a cached one -->
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#shop">Skip the house tour</a>
@@ -152,10 +153,10 @@
 <div id="toast" role="status"></div>
 
 <!-- business settings: WhatsApp number and Web3Forms key for enquiries -->
-<script src="js/config.js?v=7"></script>
+<script defer src="js/config.js?v=7"></script>
 <!-- UI, shop, cart and scroll logic -->
-<script src="js/app.js?v=7"></script>
+<script defer src="js/app.js?v=7"></script>
 <!-- house tour: the walkthrough video and photos drawn on the canvas -->
-<script src="js/tour.js?v=8"></script>
+<script defer src="js/tour.js?v=9"></script>
 </body>
 </html>

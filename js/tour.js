@@ -57,8 +57,10 @@ let W = 0, H = 0, DPR = 1;
 // Phones held upright: the picture is a frame at the top of the screen with the words below it,
 // which shows nearly twice as much of each 16:9 frame as cropping it to the full height of a tall
 // screen. While a room's lights go off and on there are no words, so the frame grows to fill the
-// screen, then shrinks back as the next room's words arrive. Same breakpoint as css/style.css.
-const narrow = matchMedia('(max-width: 760px)');
+// screen, then shrinks back as the next room's words arrive. Same breakpoints as css/style.css:
+// phones held sideways (under 500 px tall) keep the full-screen film, as on a computer.
+const slim = matchMedia('(max-width: 760px)'), sideways = matchMedia('(max-height: 500px) and (orientation: landscape)');
+const narrow = {get matches() { return slim.matches && !sideways.matches }};
 let bands = []; // per beat: the picture's height in CSS pixels
 function measureBands() {
   bands = secs.map(s => {
@@ -92,10 +94,10 @@ function loadPhoto(name, retry) {
 // Clips are fetched whole and played from memory, so scrubbing never waits on the network and
 // works even where the web server does not support range requests (Python's test server).
 // Their web copies have a keyframe every 6 frames, which keeps seeking cheap.
-const clips = {}; // name -> {el, ready, seeking, want}
+const clips = {}; // name -> {el, ready, seeking, want, since}
 function loadClip(name) {
   if (clips[name]) return clips[name];
-  const c = clips[name] = {el: null, ready: false, seeking: false, want: null};
+  const c = clips[name] = {el: null, ready: false, seeking: false, want: null, since: null};
   // walk clips fill the screen while moving: 1080p on large screens; the rest are 720p everywhere
   const url = `${BASE}video/${name}-${name.startsWith('walk') ? SIZE : 720}.mp4`;
   const get = () => fetch(url).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob() });
@@ -108,6 +110,7 @@ function loadClip(name) {
       v.addEventListener('loadeddata', () => { c.el = v; c.ready = true; draw() }, {once: true});
       v.addEventListener('seeked', () => {
         c.seeking = false;
+        if (c.since == null) c.since = performance.now(); // the first moment asked for is on screen
         if (c.want != null) { const t = c.want; c.want = null; seek(c, t) }
         draw();
       });
@@ -215,9 +218,18 @@ function frame(now) {
   else if (clip && clip.ready) {
     // Every clip starts on one beat's photo and ends on the next one's, so it can take over from
     // the photo and hand back to it; the short fades hide small colour differences.
-    paintBeat(u < .5 ? i : i + 1, r, 1);
-    seek(clip, lerp(run.from, run.to, u) * clip.el.duration);
-    paint(clip.el, r, smooth(0, .06, u) * (1 - smooth(.94, 1, u)));
+    const want = lerp(run.from, run.to, u) * clip.el.duration;
+    seek(clip, want);
+    // A clip that arrives part way through its stretch fades in over the photo crossfade, once it
+    // shows the right moment, instead of cutting in on whatever frame it was parked on.
+    if (clip.since == null && !clip.seeking && Math.abs(clip.el.currentTime - want) < .05) clip.since = now;
+    const arrive = clip.since == null ? 0 : smooth(0, 300, now - clip.since);
+    if (arrive < 1) {
+      paintBeat(i, r, 1);
+      paintBeat(i + 1, r, smooth(.3, .7, u));
+      busy = true;
+    } else paintBeat(u < .5 ? i : i + 1, r, 1);
+    paint(clip.el, r, arrive * smooth(0, .06, u) * (1 - smooth(.94, 1, u)));
     if (clip.seeking) busy = true;
   } else {
     paintBeat(i, r, 1);
