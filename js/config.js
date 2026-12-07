@@ -3,5 +3,5 @@
 window.NIVAAS = {
   // WhatsApp number that the "Book a free home visit" button opens a chat with: country code then
   // number, digits only, no "+" or spaces (for an Indian mobile, 91 followed by the 10 digits).
-  whatsapp: '',
+  whatsapp: '919819414040',
 };
