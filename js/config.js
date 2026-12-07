@@ -1,12 +1,7 @@
-/* Nivaas Smart Home: business settings. Fill both in before the site goes live.
-   Neither is a secret: both end up in every visitor's browser, and Web3Forms documents its
-   access key as safe to publish (it can only send email to you). */
+/* Nivaas Smart Home: business settings. Fill this in before the site goes live.
+   Not a secret: it ends up in every visitor's browser, inside the WhatsApp link. */
 window.NIVAAS = {
-  // WhatsApp number that receives enquiries: country code then number, digits only,
-  // no "+" or spaces (for an Indian mobile, 91 followed by the 10 digits).
+  // WhatsApp number that the "Book a free home visit" button opens a chat with: country code then
+  // number, digits only, no "+" or spaces (for an Indian mobile, 91 followed by the 10 digits).
   whatsapp: '',
-
-  // Web3Forms access key. Sign up free at https://web3forms.com with the email address that
-  // should receive enquiries; they email you the key.
-  web3formsKey: '',
 };

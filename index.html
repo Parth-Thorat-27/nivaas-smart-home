@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nivaas Smart Home: smart locks, lighting, curtains and switches</title>
-<meta name="description" content="Walk through a smart home room by room and switch its lights yourself. Shop smart locks, cameras, switch panels, curtains and lighting, and book a free home visit.">
+<meta name="description" content="Walk through a smart home room by room and watch its lights switch off and on. Explore smart locks, cameras, switch panels, curtains and lighting.">
 <meta name="theme-color" content="#0b0a09">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Nivaas Smart Home">
 <meta property="og:title" content="Nivaas Smart Home">
-<meta property="og:description" content="Walk through a smart home, then shop the locks, lights and curtains you saw.">
+<meta property="og:description" content="Walk through a smart home, then explore the locks, lights and curtains you saw.">
 <meta property="og:image" content="assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,15 +22,14 @@
 <!-- "js" on <html> lets the CSS hide text that the scripts will reveal; without scripts it stays visible -->
 <script>document.documentElement.className = "js"</script>
 <!-- ?v= changes with each release so browsers fetch the new file instead of a cached one -->
-<link rel="stylesheet" href="css/style.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 <a class="skip" href="#shop">Skip the house tour</a>
 <nav id="nav"><div class="in">
   <a class="logo" href="#s0">Nivaas</a>
   <div class="chapters" id="chapters" aria-label="Rooms in the tour"></div>
-  <div class="links" id="links"><a href="#s0">Home tour</a><a href="#shop">Shop</a><a href="#how">How it works</a><a href="#contact">Contact</a></div>
-  <button class="cartb" id="openCart" aria-controls="cart" aria-expanded="false">Cart <b id="count">0</b><span class="sr"> items</span></button>
+  <div class="links" id="links"><a href="#s0">Home tour</a><a href="products.html">Products</a><a href="#how">How it works</a></div>
   <button class="menub" id="menuBtn" aria-controls="links" aria-expanded="false">Menu</button>
 </div><i class="prog" id="prog" aria-hidden="true"></i></nav>
 
@@ -99,19 +98,19 @@
     <section class="sec" id="s6" data-room="6" data-beat="aerial"><div class="panel">
       <div class="txt"><p class="k"><span>07</span>Whole home</p><h2>Every room, <em>one app</em></h2>
         <p>Every device you have just walked past works on its own over Wi‑Fi and gets smarter together through the Nivaas hub.</p></div>
-      <div class="side"><div class="mp" data-prods="hub"></div><a class="btn" href="#shop">Shop all devices</a></div>
+      <div class="side"><div class="mp" data-prods="hub"></div><a class="btn" href="products.html">See all products</a></div>
     </div></section>
   </div>
 </div>
 <!-- js/tour.js keeps the tour's video clips here; they are drawn onto the canvas, not shown directly -->
 <div id="vids" aria-hidden="true"></div>
 
+<!-- A preview of the devices: each opens its own page (product.html?id=...) -->
 <section class="band" id="shop"><div class="inn">
-  <div class="head"><h2 class="t">Shop the <em>collection</em></h2>
+  <div class="head"><h2 class="t">Explore the <em>collection</em></h2>
   <p class="lede">Every device works on its own over Wi‑Fi and gets smarter together through the Nivaas hub.</p></div>
-  <div class="tabs" id="tabs"></div>
-  <div class="grid" id="grid"></div>
-  <p class="note">Prices in INR, including GST. Pictures show where each device sits in the illustrative house.</p>
+  <div class="picks" id="picks"></div>
+  <div class="more"><a class="btn" href="products.html">See all products</a><p class="note">Pictures are illustrative.</p></div>
 </div></section>
 
 <section class="band" id="how"><div class="inn">
@@ -123,21 +122,14 @@
   </div>
 </div></section>
 
-<section class="contact" id="contact">
-  <figure class="cimg"><img src="assets/tour/web/photos/7-aerial-portrait.webp" alt="The illustrative villa at dusk, seen from above" loading="lazy" width="960" height="1200"><figcaption>Illustrative image</figcaption></figure>
-  <div class="cform">
-    <h2 class="t">Book a free <em>home visit</em></h2>
-    <p class="lede">Tell us about your home and we will suggest a setup and quote.</p>
-    <form id="form">
-      <div class="two"><label>Name<input id="fn" name="name" required autocomplete="name"></label><label>Phone<input id="fp" name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9 +\-]{10,18}" title="A 10-digit mobile number, with or without +91"></label></div>
-      <div class="two"><label>City<input id="fc" name="city" autocomplete="address-level2"></label><label>Home type<select id="ft" name="home_type"><option>Apartment</option><option>Villa</option><option>Office</option></select></label></div>
-      <label>What would you like to automate?<textarea id="fm" name="message" rows="3"></textarea></label>
-      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-      <div><button class="btn" type="submit">Request visit</button></div>
-      <div id="fmsg" role="status"></div>
-    </form>
-  </div>
-</section>
+<!-- the button opens a WhatsApp chat with the business, the message already typed (data-wa; the
+     number is in js/config.js) -->
+<section class="band cta"><div class="inn">
+  <h2 class="t">Not sure <em>where to start?</em></h2>
+  <p class="lede">Tell us about your home and we will suggest a setup and quote.</p>
+  <a class="btn" data-wa="Hello Nivaas, I would like to book a free home visit." target="_blank" rel="noopener">Book a free home visit</a>
+</div></section>
+
 </main>
 
 <footer><div class="inn">
@@ -146,15 +138,10 @@
   <span>© 2026 Nivaas Smart Home</span>
 </div></footer>
 
-<div id="veil"></div>
-<aside id="cart" aria-label="Cart"><div class="ah"><h3>Your cart</h3><button class="x" id="closeCart" aria-label="Close cart">Close</button></div><div id="items"></div>
-<div class="af"><div class="tot"><span>Total</span><span id="total">₹0</span></div><button class="btn" id="checkout">Request quote</button></div></aside>
-<div id="toast" role="status"></div>
-
-<!-- business settings: WhatsApp number and Web3Forms key for enquiries -->
-<script src="js/config.js?v=7"></script>
-<!-- UI, shop, cart and scroll logic -->
-<script src="js/app.js?v=7"></script>
+<!-- business settings: the WhatsApp number -->
+<script src="js/config.js?v=11"></script>
+<!-- products, menu, WhatsApp button and scroll logic -->
+<script src="js/app.js?v=11"></script>
 <!-- house tour: the walkthrough video and photos drawn on the canvas -->
 <script src="js/tour.js?v=8"></script>
 </body>
