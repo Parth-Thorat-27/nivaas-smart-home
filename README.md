@@ -12,20 +12,34 @@ A scroll-driven tour of a smart home (`index.html`), a products page (`products.
 6. **Don't upload the originals.** `assets/tour/photos/` and `assets/tour/video/` hold the full-size originals (about 205 MB). The site only loads `assets/tour/web/`.
 7. **Who you are.** The page has no address, phone number, service area or About section yet. Visitors and search engines look for them.
 8. **The app's name.** The app page doesn't name the app or link to the App Store or Google Play, because we don't know which app the client's devices use. Its app screens are drawn in the site's own style and labelled "Illustrative screen and house". Once the client names the app, add its name and store links to `app.html`, and consider a real screenshot.
-9. **Leave unused files out of the upload:** `js/scene.js`, `js/vendor/`, `assets/textures/`, `assets/hdri/`, `assets/CREDITS.md`, the originals in `assets/tour/photos/` and `assets/tour/video/`, `concepts/` unless the photo concept is used, and these web copies of the curtain photos, which the film doesn't use: `3-living-closed-off.webp`, `3-living-closed-on.webp`, `4-bedroom-closed-off.webp`, `4-bedroom-closed-on.webp` (the app page uses only their `-1920` copies), the 1080p light-switch and opening clips (`lights-*-1080.mp4`, `hero-1080.mp4`).
+9. **Leave unused files out of the upload:** `js/scene.js`, `js/vendor/`, `assets/textures/`, `assets/hdri/`, `assets/CREDITS.md`, the originals in `assets/tour/photos/` and `assets/tour/video/`, `concepts/` unless the photo concept is used, `assets/tour/web/photos/7-aerial-portrait.webp` (no longer used since the phone home became the photo walkthrough), and these web copies of the curtain photos, which the film doesn't use: `3-living-closed-off.webp`, `3-living-closed-on.webp`, `4-bedroom-closed-off.webp`, `4-bedroom-closed-on.webp` (the app page uses only their `-1920` copies), the 1080p light-switch and opening clips (`lights-*-1080.mp4`, `hero-1080.mp4`).
 10. **After any change to the CSS or JS,** raise the `?v=` number on its `<link>`/`<script>` in `index.html`, `products.html`, `product.html` and `app.html` so returning visitors get the new file.
 
 ## Two interfaces: laptops and phones
 
-At the client's request (8 Dec 2026) every page has a laptop interface and a different phone interface, not one layout that shrinks. Each page holds both: `.lap` for laptops and `.mob` for phones, and `css/style.css` shows one of them. Phones get the phone interface below 900 px wide. So do upright tablets, and landscape screens under 520 px tall, which are too short for the laptop layouts. `js/app.js` and `js/tour.js` use the same sizes (`LAPTOP`). The pictures in the hidden interface are lazy-loaded, so they are never downloaded.
+At the client's request (8 Dec 2026) every page has a laptop interface and a different phone interface, not one layout that shrinks. Each page holds both: `.lap` for laptops and `.mob` for phones, and `css/style.css` shows one of them. Phones get the phone interface below 900 px wide. So do upright tablets, and landscape screens under 520 px tall, which are too short for the laptop layouts. `js/app.js`, `js/tour.js` and `js/walk.js` use the same sizes (`LAPTOP`). The pictures in the hidden interface are lazy-loaded, so they are never downloaded.
 
 - **On phones, every page:** the top bar shows only the name, and a tab bar along the bottom has Tour, Products, App (the current page is marked with an amber line) and an amber "Book a visit" button that opens WhatsApp. It replaces the old Menu button and the app page's WhatsApp bar.
-- **Home page.** Laptop: the house film (see [How the tour works](#how-the-tour-works)). Phone: no film and no video. The page opens on the house from above at dusk (`7-aerial-portrait.webp`). Then each room is a 4:5 photo that pans slowly across the room while it is on screen, with a Lights switch on it. A room starts dark and its lights come on by themselves the first time most of it is on screen, as they do in the film; after that the switch is the visitor's, and the lit photo fades in and out over the dark one. Under each photo are the room's words (the film's own, except the garden's, which describes its facade light and camera) and its devices as small plates that open their product pages. It ends on the floor plan and the hub. Held sideways, the rooms are shown whole at 16:9 without panning. The products, the app band, how it works and the WhatsApp panel after the tour are shared by both interfaces.
+- **Home page.** Laptop: the house film (see [How the tour works](#how-the-tour-works)). Phone: the photo walkthrough (see [The phone tour](#the-phone-tour-the-photo-walkthrough)), with no film and no video. The products, the app band, how it works and the WhatsApp panel after the tour are shared by both interfaces.
 - **Products page.** Laptop: category tabs over a grid of cards. Phone: every product in one list of rows (picture, name, a line about it and two specs), grouped by category. A bar of the categories stays under the top bar, each jumping to its group, and the group on screen is outlined in it.
 - **Product page.** Laptop: the picture beside the details, then where it sits in the house, then more devices. Phone: the device's picture and its crop from the tour as two pictures you swipe, with dashes that follow, then the details, a card that opens the tour at its room, and more devices in a row that scrolls sideways.
 - **App page.** See [App page](#app-page).
 
 The phone tour's room words are written in `index.html` beside the film's, so a change to a room's words goes in both places.
+
+## The phone tour: the photo walkthrough
+
+At the client's request (8 Dec 2026) phones get the photo walkthrough as the home page's tour, the design first built as `concepts/photo-tour/` and approved on a phone on 7 Dec. Laptops keep the film. The separate photo walkthrough link (`concepts/photo-tour/`) is unchanged.
+
+- **What it shows.** The room photos stay pinned between the top bar and the tab bar while the steps scroll over them: 21 steps, one per room and one per device in it. A room's step shows the whole room with its title. Each device step glides and zooms the camera to where the device is fitted, dims the rest of the photo around it, draws an amber ring on it, and shows its card. The card gives the device's name in this house, where it sits, its category, the product's name (which opens its product page) and what it does. Between rooms the camera pushes towards the room's way out, the screen dips to dark, and the next room's name passes large in the middle. The amber hairline under the top bar shows progress through the walk.
+- **Upright,** the photo is a frame at the top of the stage that fades into the page, and the card rests below it. The frame's height is set per step (`--band`) so the card always fits. **Held sideways,** the photo fills the stage and the card sits on its dark side, with a line from the device to the card's title.
+- **Where it is.** The steps are written in `index.html` (`.mwalk`): each room's step gives its photo (`data-photo`) and the point the camera leaves towards (`data-exit`). Each device step gives where the device sits in the photo (`data-at`, fractions of its width and height) and how far to zoom (`data-z`). `js/app.js` adds the product's details to each card from the `P` array (`data-p`), and `js/walk.js` moves the camera. The device positions are the concept's.
+- **Loading.** Only the lit photo of each room is used, in its 1920 px copy, fetched as the walk nears that room. Measured on a local server on 8 Dec 2026, a phone (390 px wide) downloads about 0.6 MB in the first 6 seconds without scrolling: the garden's and the door's photos.
+- **Rings left off.** There is no ring for the hub, which has no one place in the house, or where the card would cover the device. On short phones that happens to the bed's strip light, which sits at the foot of its photo.
+- **Reduced motion** keeps the dip to dark and the room names, with no camera moves or drift.
+- **Links into it.** A product page's "See it in the tour" (`index.html#s1`) opens that room's step (`#w1`), and the logo goes back to the start.
+
+`NV.walk` in the browser console shows its steps, rooms and position.
 
 ## Products page and product pages
 
@@ -33,7 +47,7 @@ The phone tour's room words are written in `index.html` beside the film's, so a 
 
 `product.html?id=lock` (one file for every device, filled in by `js/app.js` for both interfaces) shows:
 - the product picture, category, name, description and specs;
-- where it sits in the house: its crop from the tour (`assets/tour/web/shop/<id>.webp`) and "See it in the tour", which opens the home page at that room (`index.html#s4` and so on). On laptops `js/app.js` then moves the film to the room's resting point; on phones it opens the same room in the phone tour (`#r4`);
+- where it sits in the house: its crop from the tour (`assets/tour/web/shop/<id>.webp`) and "See it in the tour", which opens the home page at that room (`index.html#s4` and so on). On laptops `js/app.js` then moves the film to the room's resting point; on phones it opens the same room in the photo walkthrough (`#w4`);
 - four more devices, from the same category first.
 
 An unknown or missing `id` shows a short "couldn't find that device" page. The home page's preview row (`#shop`), the film's "In this room" lists and the photo walkthrough's index of devices all open product pages too. All three pages use the same `css/style.css` and `js/app.js`; each part of `js/app.js` runs only on the page that has its elements.
@@ -60,7 +74,7 @@ Each product's picture is `assets/tour/products/<id>.webp`, named after the prod
 
 ```
 nivaas-smart-home/
-  index.html            home page: the house film (laptops) or the rooms with light switches (phones), a preview of the products, how it works
+  index.html            home page: the house film (laptops) or the photo walkthrough (phones), a preview of the products, how it works
   products.html         products page (laptops: tabs and a grid; phones: one grouped list)
   product.html          one page for every product (product.html?id=lock), both interfaces
   app.html              the app page: control the house from anywhere (one interface for laptops, one for phones)
@@ -68,6 +82,7 @@ nivaas-smart-home/
   js/config.js          business settings: the WhatsApp number
   js/app.js             products, rooms' product lists, chapters, both interfaces of every page (the home page's film is js/tour.js), WhatsApp button, scroll tracking
   js/tour.js            the house film: photos and clips drawn on one canvas (laptops only)
+  js/walk.js            the photo walkthrough: the home page's tour on phones
   assets/tour/PROMPTS.md  how the tour's photos and clips were generated
   assets/tour/web/      what the site loads: photos (WebP), clips (MP4, 1080p and 720p),
                         shop/ (crops from the tour photos: where each product sits, on its page)
@@ -127,8 +142,8 @@ Then the walk clip for that stretch carries on to the next room. After the washr
 
 - **Photos** are cropped to 16:9 exactly as Flow framed the clips, so photo and clip line up, at 2560×1440 (phones get 1920×1080 copies, `*-1920.webp`).
 - **Clips** are re-encoded without sound and with a keyframe every 6 frames, which keeps scrubbing smooth (median frame 8 ms on this laptop). Walk clips are 1080p on large screens and 720p on phones; light-switch clips and the opening shot are 720p everywhere.
-- **Loading is kept to what the visitor is about to see:** photos of the current beat and its neighbours; the clip for the stretch being scrolled, and the next one from half way, only once the visitor scrolls; the opening shot only on large screens without data saving. Measured on a local server on 8 Dec 2026, the first 6 seconds without scrolling download about 4.5 MB on a desktop (most of it the opening shot). On a phone (390 px wide), which gets its own interface without the film, they download about 1.0 MB: the hero photo plus the off and on photos of the garden and the door, which the browser's lazy loading fetches ahead of the scroll.
-- **Phones** don't get the film since 8 Dec 2026: they have their own interface (see [Two interfaces](#two-interfaces-laptops-and-phones)), and `js/tour.js` starts only once the window is laptop-sized. Before that, phones (760 px wide or less) saw the film as a frame at the top of the screen with each room's words below it, growing to fill the screen while a room's lights went off and on. That code is still in `js/tour.js` (`narrow`, `measureBands()`) and in the 760 px rules of `css/style.css`, but nothing reaches it now. Remove it if the client keeps the phone tour, or use it again if the client wants the film back on phones.
+- **Loading is kept to what the visitor is about to see:** photos of the current beat and its neighbours; the clip for the stretch being scrolled, and the next one from half way, only once the visitor scrolls; the opening shot only on large screens without data saving. Measured on a local server on 8 Dec 2026, the first 6 seconds without scrolling download about 4.5 MB on a desktop (most of it the opening shot). Phones get the photo walkthrough instead (about 0.6 MB, see [The phone tour](#the-phone-tour-the-photo-walkthrough)).
+- **Phones** don't get the film since 8 Dec 2026: they have their own interface (see [Two interfaces](#two-interfaces-laptops-and-phones)), and `js/tour.js` starts only once the window is laptop-sized. Before that, phones (760 px wide or less) saw the film as a frame at the top of the screen with each room's words below it, growing to fill the screen while a room's lights went off and on. That code is still in `js/tour.js` (`narrow`, `measureBands()`) and in the 760 px rules of `css/style.css`, but nothing reaches it now. Remove it if the client keeps the photo walkthrough on phones, or use it again if the client wants the film back on phones.
 - **Reduced motion:** visitors who ask for it get crossfades between the photos instead of footage, and no moving opening shot.
 - **Without video support** (some browsers lack H.264) the film falls back to the same crossfades on its own.
 
@@ -136,7 +151,7 @@ Then the walk clip for that stretch carries on to the next room. After the washr
 
 ## Concept: photo walkthrough
 
-`concepts/photo-tour/` is a separate design concept, not part of the live site: the same house told with the photos alone and no light switching. Each room is introduced, then the camera glides and zooms to each device in turn with its product card, ending on the floor plan with the hub and an index of everything on offer. It reuses the site's web photos and shop crops. To view it, serve the project folder (for example `python -m http.server 5600`) and open http://localhost:5600/concepts/photo-tour/. Its links to the main site are relative (`../../index.html`), so they work once both are on the same host. Like the main site it shows no prices and has no enquiry form. Each device in its index opens the main site's product page, and "See all products" under it opens the products page. A band after it leads to the main site's app page. Delete the folder, or leave it out of the upload, if it isn't used.
+`concepts/photo-tour/` is a separate design concept, the second client link. Since 8 Dec 2026 its design is also the home page's tour on phones (see [The phone tour](#the-phone-tour-the-photo-walkthrough)); this folder is the full-screen version on its own page. It is the same house told with the photos alone and no light switching. Each room is introduced, then the camera glides and zooms to each device in turn with its product card, ending on the floor plan with the hub and an index of everything on offer. It reuses the site's web photos and shop crops. To view it, serve the project folder (for example `python -m http.server 5600`) and open http://localhost:5600/concepts/photo-tour/. Its links to the main site are relative (`../../index.html`), so they work once both are on the same host. Like the main site it shows no prices and has no enquiry form. Each device in its index opens the main site's product page, and "See all products" under it opens the products page. A band after it leads to the main site's app page. Delete the folder, or leave it out of the upload, if it isn't used.
 
 How the concept moves (all in `concepts/photo-tour/tour.js` and `tour.css`):
 
@@ -151,6 +166,7 @@ Measured in Edge at 1600×900 on this laptop, frames during a room change took a
 
 - Products: the `P` array at the top of `js/app.js` (and its copy, `P` in `concepts/photo-tour/tour.js`)
 - Which products are listed in each room: `data-prods` on the room's first section in `index.html`
-- Room titles and text: each room's first section in `index.html`
+- Room titles and text: each room's first section in `index.html` (the film), and its `.wi` step in `.mwalk` (the phone walkthrough)
+- The phone walkthrough's devices and where each sits in its photo: the `.wd` steps in `.mwalk` in `index.html`
 - Colours and fonts: the `:root` variables at the top of `css/style.css`
-- Rooms, their photos, and what stays in view on phones: `ROOMS` at the top of `js/tour.js`
+- The film's rooms and photos: `ROOMS` at the top of `js/tour.js`
