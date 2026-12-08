@@ -71,7 +71,6 @@ h2 em,h3 em{font-style:italic}
   radial-gradient(130% 100% at 60% 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,.35) 100%)}
 .grain{position:absolute;inset:-60px;z-index:1;pointer-events:none;background:url(../../assets/grain.png);opacity:.075;mix-blend-mode:overlay;animation:grain .7s steps(5) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-22px,14px)}40%{transform:translate(18px,-26px)}60%{transform:translate(-12px,-8px)}80%{transform:translate(26px,20px)}100%{transform:translate(0,0)}}
-.credit{position:absolute;right:var(--pad);bottom:18px;z-index:2;margin:0;font-size:11px;letter-spacing:.1em;color:rgba(243,238,230,.5)}
 
 /* the ring on the device being shown */
 .pins{z-index:2;pointer-events:none}
@@ -147,7 +146,6 @@ h2 em,h3 em{font-style:italic}
 .away .in{width:100%;max-width:1320px;margin:0 auto}
 .away h2{font-size:clamp(48px,6.4vw,104px);max-width:12ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .away .d{margin:28px 0 36px;max-width:46ch;font-size:17px;color:var(--soft)}
-.away .credit{bottom:20px}
 
 /* "Not sure where to start?": the WhatsApp button, centred */
 .cta{padding:clamp(96px,12vw,170px) var(--pad);border-top:1px solid var(--line);text-align:center}
@@ -177,7 +175,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   .where{font-size:18px;margin-top:8px}
   .d{font-size:15px;margin-top:12px}
   .prod ul{display:none}
-  .credit{bottom:auto;top:66px}
 }
 /* phones: everything on offer in two columns, and tighter spacing after the walk */
 @media(max-width:600px){
@@ -193,7 +190,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   .away h2{font-size:clamp(40px,11.4vw,54px)}
   .away .d{margin:18px 0 28px;font-size:16px}
   .away .btn{width:100%}
-  .away .credit{top:20px;bottom:auto;right:20px}
   footer{padding:36px 20px calc(36px + env(safe-area-inset-bottom))}
 }
 .still .frames,.still .pins,.still .lead,.still .grain,.still .pin::after{animation:none}

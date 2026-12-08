@@ -62,7 +62,6 @@ nav .in{display:flex;align-items:center;gap:28px;height:66px;padding:0 var(--pad
   radial-gradient(130% 100% at 50% 45%,rgba(0,0,0,0) 60%,rgba(0,0,0,.4) 100%)}
 .grain{position:absolute;inset:-60px;z-index:1;pointer-events:none;background:url(../assets/grain.png);opacity:.075;mix-blend-mode:overlay;animation:grain .7s steps(5) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-22px,14px)}40%{transform:translate(18px,-26px)}60%{transform:translate(-12px,-8px)}80%{transform:translate(26px,20px)}100%{transform:translate(0,0)}}
-.credit{position:absolute;right:var(--pad);bottom:18px;z-index:2;margin:0;font-size:11px;letter-spacing:.1em;color:rgba(243,238,230,.5)}
 #load{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:var(--bg);transition:opacity .9s}
 #load.gone{opacity:0;pointer-events:none}
 .lw{font-family:var(--display);font-size:22px;letter-spacing:.32em;text-transform:uppercase}
@@ -123,7 +122,6 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .picks a:hover{color:var(--ink)}
 .picks a:hover .ph img{transform:scale(1.045)}
 .more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px;margin-top:64px}
-.more .note{margin:0}
 
 /* ---------- products page ---------- */
 /* no film chapters in this page's nav, so the links move to the right on their own */
@@ -138,7 +136,6 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .phead .inn{width:100%}
 .phead h1{font-size:clamp(56px,9vw,150px);max-width:10ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .phead .lede{margin-top:28px;max-width:46ch;color:var(--soft)}
-.phead .credit{bottom:20px}
 .page #shop{border-top:0;padding-top:0}
 /* "Not sure where to start?": the WhatsApp button, centred */
 .cta{text-align:center}
@@ -155,7 +152,6 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .ph{position:relative;margin:0 0 14px;aspect-ratio:3/2;overflow:hidden;background:var(--bg2)}
 .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
 .card:hover .ph img{transform:scale(1.045)}
-.ph figcaption{position:absolute;left:12px;bottom:10px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,230,.85);text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .card .cat{margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
 .card h3{font-size:32px;line-height:1.08}
 /* the title's link covers the whole card, so the picture and text open the product page too */
@@ -275,7 +271,6 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 /* panes that are not showing are hidden from the keyboard and screen readers too (visibility) */
 .pane{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;padding:52px 14px 30px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .45s,transform .45s,visibility 0s .45s}
 .pane.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .12s,transform .5s .12s}
-.ill{margin:14px 0 0;text-align:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,230,.6)}
 
 /* ---- the app's parts, in the site's own look (amber = on), shared by both interfaces ---- */
 .ah{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 2px}
@@ -372,7 +367,6 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .mapp .mosaic{aspect-ratio:4/3;border-radius:10px;overflow:hidden}
 .tiles.six{grid-template-columns:repeat(3,minmax(0,1fr))}
 .tiles.six .tile{min-height:86px;padding:10px;gap:10px}
-.mapp .ill{margin-top:0}
 .mrooms{padding:56px 0;border-top:1px solid var(--line)}
 .mh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px;padding:0 20px}
 .mh h2,.mdev h2{font-size:clamp(36px,10vw,46px)}
@@ -396,17 +390,19 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .dlist span{font-size:13px;line-height:1.4;color:var(--mute)}
 .dlist b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
 .dlist i{font-style:normal;color:var(--mute)}
-.mdev .note{margin-top:20px}
 
 /* ---------- phones: the tab bar, on every page ---------- */
-/* the pages as words, the current one marked by an amber line, and the WhatsApp button in amber.
-   It is a <nav> like the top bar, so it undoes the top bar's top edge and border. */
-.tabbar{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:40;border-bottom:0;gap:4px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
-.tabbar a{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--mute);transition:color .25s}
+/* The pages in small spaced capitals; the current one is lit by a small amber dot under its name,
+   like the light on a switch. The WhatsApp button is a hairline amber frame with its words in the
+   titles' italic serif. The bar is 61 px tall (6 + 48 + 6 + the 1 px edge), which the page's bottom
+   padding and the home page's walkthrough (--S) allow for. It is a <nav> like the top bar, so it
+   undoes the top bar's top edge and border. */
+.tabbar{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:40;border-bottom:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom)) 4px;background:var(--bg);border-top:1px solid var(--line)}
+.tabbar a{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:rgba(243,238,230,.5);transition:color .25s}
 .tabbar a:hover,.tabbar a[aria-current=page]{color:var(--ink)}
-.tabbar a[aria-current=page]::before{content:"";position:absolute;top:-7px;left:20%;right:20%;height:2px;background:var(--amber)}
-.tabbar .visit{flex:1.6;margin-left:4px;border-radius:2px;background:var(--amber);color:var(--bg);letter-spacing:.06em}
-.tabbar .visit:hover{color:var(--bg)}
+.tabbar a[aria-current=page]::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px 1px rgba(242,180,106,.7)}
+.tabbar .visit{flex:1.45;align-self:center;min-height:40px;margin-left:10px;border:1px solid rgba(242,180,106,.55);border-radius:2px;color:var(--amber);font-family:var(--display);font-style:italic;font-size:17px;font-weight:400;letter-spacing:.01em;text-transform:none;transition:background .25s,border-color .25s}
+.tabbar .visit:hover,.tabbar .visit:active{color:var(--amber);border-color:var(--amber);background:rgba(242,180,106,.1)}
 
 /* ---------- home page, phones: the photo walkthrough (js/walk.js) ---------- */
 /* The room photos stay pinned between the top bar and the tab bar (--S tall) while the steps scroll
@@ -427,7 +423,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .wspot{--x:50%;--y:50%;--r:80px;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;
   background:radial-gradient(circle at var(--x) var(--y),rgba(8,7,6,0) 0,rgba(8,7,6,0) var(--r),rgba(8,7,6,.6) calc(var(--r) * 3.4))}
 .wspot.on{opacity:1}
-/* the photo fades into the page at the foot of its frame; a little shade at the top for the credit */
+/* the photo fades into the page at the foot of its frame, with a little shade at the top under the bar */
 .wstage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(8,7,6,.45) 0,rgba(8,7,6,0) 60px,rgba(8,7,6,0) calc(var(--band,100%) - 170px),rgba(8,7,6,.72) calc(var(--band,100%) - 70px),var(--bg) var(--band,100%))}
 /* the next room's name, between rooms */
 .wct{position:absolute;left:50%;top:calc(var(--band,100%) * .5);z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none;opacity:0;white-space:nowrap;transform:translate(-50%,-50%)}
@@ -455,7 +451,6 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .wlead:not(.on) line,.wlead:not(.on) circle{transition-delay:0s;transition-duration:.2s}
 .wscrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(8,7,6,.88) 0%,rgba(8,7,6,.62) 26%,rgba(8,7,6,.12) 50%,rgba(8,7,6,0) 62%)}
 .wscrim.r{opacity:0;background:linear-gradient(to left,rgba(8,7,6,.88) 0%,rgba(8,7,6,.62) 26%,rgba(8,7,6,.12) 50%,rgba(8,7,6,0) 62%)}
-.mwalk .credit{top:12px;bottom:auto;right:20px}
 /* the steps: each as tall as the stage, its card resting at the foot. A step's top lands right
    under the 58 px bar when a room is opened from a link (the page otherwise keeps 70 px clear). */
 .wsteps{position:relative;z-index:1;margin-top:calc(var(--S) * -1)}
@@ -505,7 +500,6 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .prow span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:13px;line-height:1.45;color:var(--mute)}
 .prow em{display:block;margin-top:8px;font-style:normal;font-size:12px;color:var(--amber)}
 .prow em i{font-style:normal;white-space:nowrap}
-.mshop .note{margin-top:22px}
 
 /* ---------- product page, phones: pictures to swipe, then the device ---------- */
 .mpd{padding-bottom:16px}
@@ -594,7 +588,6 @@ footer .inn{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
   .cue{margin-top:18px!important}
   .cue i{height:30px}
   .panel{gap:0}
-  .credit{bottom:auto;top:66px}
   /* after the film: tighter spacing for a phone */
   .band{padding:72px 20px}
   .head{margin-bottom:32px}
@@ -607,7 +600,6 @@ footer .inn{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
   .phead{min-height:72svh;padding:120px 20px 48px}
   .phead h1{font-size:clamp(48px,14vw,64px)}
   .phead .lede{margin-top:18px}
-  .phead .credit{top:66px;bottom:auto;right:20px}
   .away .btn{width:100%}
   .cta .lede{margin:16px auto 32px}
   .lbl{margin-top:30px}

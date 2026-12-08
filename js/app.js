@@ -9,7 +9,7 @@
    The site is a showcase: no prices, no cart and no enquiry form (the client's choice). Its one
    way to reach the business is a WhatsApp button (data-wa, below). */
 {
-// Each product's picture is assets/tour/products/<id>.webp (illustrative, AI-generated, 3:2), and
+// Each product's picture is assets/tour/products/<id>.webp (AI-generated, 3:2), and
 // its crop from the house tour is assets/tour/web/shop/<id>.webp (4:3).
 // room: the film's room (chapter number) whose crop shows it, so the product page's "See it in the
 // tour" opens that room; where: where it sits in that picture.
@@ -28,9 +28,11 @@ const P=[
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const byId=id=>P.find(p=>p.id===id);
 const page=p=>`product.html?id=${p.id}`;
-// card: a large picture, labelled as illustrative. In the small tiles the product's name is printed
+// card: a large picture, which the product's name describes. In the small tiles the name is printed
 // under its picture, so there the picture has no alt text of its own.
-const pic=(p,card)=>`<figure class="ph"><img src="assets/tour/products/${p.id}.webp" alt="${card?p.name:''}" loading="lazy" width="750" height="500">${card?'<figcaption>Illustrative image</figcaption>':''}</figure>`;
+const pic=(p,card)=>`<figure class="ph"><img src="assets/tour/products/${p.id}.webp" alt="${card?p.name:''}" loading="lazy" width="750" height="500"></figure>`;
+// the product in its place in the house, described for screen readers ("The Smart Door Lock, on the front door")
+const inPlace=p=>`The ${p.name}, ${p.where[0].toLowerCase()+p.where.slice(1)}`;
 const tiles=list=>list.map(p=>`<a href="${page(p)}">${pic(p)}<span>${p.name}</span></a>`).join('');
 // the film's rooms, in order; a room's arrival section on the home page is #s<number>
 const CHAPTERS=['Garden','Front door','Entrance','Living room','Bedroom','Washroom','Whole home'];
@@ -126,7 +128,7 @@ if(pd){
     const room=CHAPTERS[p.room];
     // Laptops: the picture beside the details, then where it sits in the house, then more devices.
     pd.innerHTML=`<div class="lap"><article class="pd">
-      <figure class="ph"><img src="assets/tour/products/${p.id}.webp" alt="${p.name}" width="750" height="500" loading="lazy"><figcaption>Illustrative image</figcaption></figure>
+      <figure class="ph"><img src="assets/tour/products/${p.id}.webp" alt="${p.name}" width="750" height="500" loading="lazy"></figure>
       <div class="pdt">
         <p class="crumbs"><a href="products.html">Products</a><span aria-hidden="true">/</span>${p.cat}</p>
         <h1>${p.name}</h1>
@@ -136,7 +138,7 @@ if(pd){
       </div>
     </article>
     <section class="band where"><div class="inn">
-      <figure class="ph"><img src="assets/tour/web/shop/${p.id}.webp" alt="The ${p.name} in the ${room.toLowerCase()} of the illustrative house" loading="lazy" width="960" height="720"><figcaption>Illustrative image</figcaption></figure>
+      <figure class="ph"><img src="assets/tour/web/shop/${p.id}.webp" alt="${inPlace(p)}" loading="lazy" width="960" height="720"></figure>
       <div><p class="k"><span>${pad(p.room+1)}</span>${room}</p>
         <h2>${p.where}</h2>
         <p class="lede">See it in place in our walk through the house, with the rest of the room's devices.</p>
@@ -148,8 +150,8 @@ if(pd){
     </div></section></div>
     <div class="mob mpd">
       <div class="gal" role="region" aria-label="Pictures of the ${p.name}" tabindex="0">
-        <figure><img src="assets/tour/products/${p.id}.webp" alt="${p.name}" loading="lazy" width="750" height="500"><figcaption><span>The device</span><span>Illustrative image</span></figcaption></figure>
-        <figure><img src="assets/tour/web/shop/${p.id}.webp" alt="The ${p.name} in the ${room.toLowerCase()} of the illustrative house" loading="lazy" width="960" height="720"><figcaption><span>In the house</span><span>Illustrative image</span></figcaption></figure>
+        <figure><img src="assets/tour/products/${p.id}.webp" alt="${p.name}" loading="lazy" width="750" height="500"><figcaption>The device</figcaption></figure>
+        <figure><img src="assets/tour/web/shop/${p.id}.webp" alt="${inPlace(p)}" loading="lazy" width="960" height="720"><figcaption>In the house</figcaption></figure>
       </div>
       <p class="dots" aria-hidden="true"><i class="on"></i><i></i></p>
       <div class="mpt">
@@ -169,7 +171,7 @@ if(pd){
   }
 }
 
-/* ---------- app page (app.html): two interfaces for one illustrative house ---------- */
+/* ---------- app page (app.html): two interfaces for one house ---------- */
 // Laptops get .lap: a drawn phone pinned beside the rooms, turning to a new screen at each scroll
 // step. Phones get .mob: the page works like the app. css/style.css shows one or the other; both run
 // on the one set of switches below, so the house is the same whichever is on screen.
