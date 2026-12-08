@@ -216,6 +216,8 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
   body{padding-bottom:calc(61px + env(safe-area-inset-bottom))}
   /* the products page's category bar sits under the top bar: a category's heading lands below both */
   html:has(#chipbar){scroll-padding-top:132px}
+  /* the home page's walkthrough keeps the hairline along the bar's foot as its progress */
+  html:has(.mwalk) .prog{display:block}
   /* rows of products scroll sideways, a little over two at a time */
   .picks,.picks.four{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(44%,240px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 8px;scrollbar-width:none}
   .picks::-webkit-scrollbar{display:none}
@@ -406,51 +408,85 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .tabbar .visit{flex:1.6;margin-left:4px;border-radius:2px;background:var(--amber);color:var(--bg);letter-spacing:.06em}
 .tabbar .visit:hover{color:var(--bg)}
 
-/* ---------- home page, phones: the house room by room, each room's lights on a switch ---------- */
-.mhome{max-width:none;padding-top:0}
-/* the house from above at dusk, filling the first screen under the bar */
-.hh{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - 61px - env(safe-area-inset-bottom));padding:100px 20px 30px;overflow:hidden}
-.hh>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-.hh::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(to top,var(--bg) 0%,rgba(11,10,9,.8) 30%,rgba(11,10,9,0) 62%),
-  linear-gradient(to bottom,rgba(11,10,9,.6) 0%,rgba(11,10,9,0) 24%)}
-.hh h1{font-size:clamp(40px,11.4vw,64px);max-width:10ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
-.hh .ld{margin:16px 0 0;max-width:34ch;font-size:16px;color:var(--soft)}
-.hh .cue{margin-top:22px}
-.hh .credit{top:70px;bottom:auto;right:20px}
-.rooms{max-width:640px;margin:0 auto}
-.room{padding-bottom:56px}
-/* A room's photo, 4:5. The photo is wider than the frame, so it pans slowly from one side of the
-   room to the other while it is on screen (--f: where it rests, 0 = left edge, 1 = right edge). The
-   lit photo lies over the dark one and fades in when the switch is on. */
-.rv{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
-.strip{position:absolute;top:0;left:0;height:100%;aspect-ratio:16/9;transform:translateX(calc(var(--f,.5) * -55%));animation:pan 28s ease-in-out calc(var(--f,.5) * -28s) infinite alternate paused}
-.rv.near .strip{animation-play-state:running}
-@keyframes pan{from{transform:translateX(0)}to{transform:translateX(-55%)}}
-.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.js .rv:not(.lit) .strip .on{opacity:0}
-.strip .on{transition:opacity 1.3s ease}
-.rv::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(rgba(11,10,9,0),rgba(11,10,9,.7));pointer-events:none}
-.rv .il{position:absolute;z-index:1;left:14px;top:12px;margin:0;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,230,.78);text-shadow:0 1px 8px rgba(0,0,0,.7)}
-/* the room's light switch: a black plate on the photo, its knob glowing amber when on */
-.lsw{position:absolute;z-index:2;right:14px;bottom:14px;display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 10px 8px 16px;border:1px solid rgba(243,238,230,.26);border-radius:8px;background:rgba(11,10,9,.86);font-size:13px;font-weight:600;transition:border-color .3s,transform .15s}
-.lsw[aria-checked=true]{border-color:rgba(242,180,106,.55)}
-.lsw:active{transform:scale(.97)}
-.rt{padding:24px 20px 0}
-.rt h2{font-size:clamp(32px,9vw,44px);max-width:13ch}
-.rt>p:not(.k):not(.chl){margin:12px 0 0;max-width:44ch;font-size:15px;color:var(--soft)}
-.chl{margin:24px 0 10px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-/* the room's devices: small plates that scroll sideways, each opening its product page */
-.chips{display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips a{flex:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 16px 6px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);font-size:13px;font-weight:600;text-decoration:none;scroll-snap-align:start;transition:border-color .25s}
-.chips a:hover{border-color:rgba(243,238,230,.45)}
-.chips img{width:60px;height:40px;object-fit:cover;border-radius:3px}
-/* the whole home: the floor plan, shown whole */
-.rv.plan{aspect-ratio:16/9}
-.rv.plan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.rv.plan .il{top:auto;bottom:12px}
-.rt .btn{width:100%;margin-top:26px}
+/* ---------- home page, phones: the photo walkthrough (js/walk.js) ---------- */
+/* The room photos stay pinned between the top bar and the tab bar (--S tall) while the steps scroll
+   over them, one step per --S of scrolling. Upright, the photo is a frame at the top of the stage
+   (--band, which js/walk.js sets per step) that fades into the page, and each step's card rests
+   below it. Held sideways, the photo fills the stage and the card sits on its dark side. Amber marks
+   the device being shown. */
+.mwalk{--S:calc(100svh - 58px - 61px - env(safe-area-inset-bottom));max-width:none}
+.wstage{position:sticky;top:58px;height:var(--S);overflow:hidden;background:#000}
+.wframes,.wpins{position:absolute;inset:0}
+/* a very slow drift keeps the still photos alive; the ring and the line drift with them */
+.wframes,.wpins,.wlead{animation:wdrift 22s ease-in-out infinite alternate;transform-origin:50% calc(var(--band,600px) * .5)}
+@keyframes wdrift{to{transform:scale(1.035)}}
+.wframes img{position:absolute;left:0;top:0;max-width:none;opacity:0;will-change:transform,opacity}
+/* a brief dip into darkness between rooms */
+.wdip{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+/* a pool of light on the device being shown: everything else dims */
+.wspot{--x:50%;--y:50%;--r:80px;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;
+  background:radial-gradient(circle at var(--x) var(--y),rgba(8,7,6,0) 0,rgba(8,7,6,0) var(--r),rgba(8,7,6,.6) calc(var(--r) * 3.4))}
+.wspot.on{opacity:1}
+/* the photo fades into the page at the foot of its frame; a little shade at the top for the credit */
+.wstage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(8,7,6,.45) 0,rgba(8,7,6,0) 60px,rgba(8,7,6,0) calc(var(--band,100%) - 170px),rgba(8,7,6,.72) calc(var(--band,100%) - 70px),var(--bg) var(--band,100%))}
+/* the next room's name, between rooms */
+.wct{position:absolute;left:50%;top:calc(var(--band,100%) * .5);z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none;opacity:0;white-space:nowrap;transform:translate(-50%,-50%)}
+.wct .n{font-size:12px;letter-spacing:.3em;color:var(--amber)}
+.wct .nm{font-family:var(--display);font-style:italic;font-size:clamp(56px,10vw,120px);line-height:1;letter-spacing:inherit}
+/* the ring on the device being shown draws itself, then pulses */
+.wpins{z-index:2;pointer-events:none}
+.wpin{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .2s}
+.wpin.on{opacity:1;transition-duration:.4s}
+.wpin svg{position:absolute;left:-20px;top:-20px;width:40px;height:40px;overflow:visible}
+.wpin .ring{fill:none;stroke:var(--amber);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 6px rgba(242,180,106,.6));transition:stroke-dashoffset .9s cubic-bezier(.6,0,.2,1) .1s}
+.wpin.on .ring{stroke-dashoffset:0}
+.wpin .dot{fill:var(--amber);opacity:0;transition:opacity .4s .6s}
+.wpin.on .dot{opacity:1}
+.wpin::after{content:"";position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:1px solid var(--amber);opacity:0}
+.wpin.on::after{animation:ping 2.4s cubic-bezier(.2,.7,.2,1) 1s infinite}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
+/* held sideways only: the line from the device to its card, and the dark side the card sits on */
+.wlead,.wscrim{display:none}
+.wlead{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wlead line{stroke:var(--amber);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;opacity:.75;transition:stroke-dashoffset .8s cubic-bezier(.6,0,.2,1) .45s}
+.wlead circle{fill:var(--amber);opacity:0;transition:opacity .3s 1.1s}
+.wlead.on line{stroke-dashoffset:0}
+.wlead.on circle{opacity:1}
+.wlead:not(.on) line,.wlead:not(.on) circle{transition-delay:0s;transition-duration:.2s}
+.wscrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(8,7,6,.88) 0%,rgba(8,7,6,.62) 26%,rgba(8,7,6,.12) 50%,rgba(8,7,6,0) 62%)}
+.wscrim.r{opacity:0;background:linear-gradient(to left,rgba(8,7,6,.88) 0%,rgba(8,7,6,.62) 26%,rgba(8,7,6,.12) 50%,rgba(8,7,6,0) 62%)}
+.mwalk .credit{top:12px;bottom:auto;right:20px}
+/* the steps: each as tall as the stage, its card resting at the foot. A step's top lands right
+   under the 58 px bar when a room is opened from a link (the page otherwise keeps 70 px clear). */
+.wsteps{position:relative;z-index:1;margin-top:calc(var(--S) * -1)}
+.ws{min-height:var(--S);display:flex;align-items:flex-end;padding:0 var(--pad) calc(var(--S) * .05);pointer-events:none;scroll-margin-top:-12px}
+.wt{width:100%;max-width:560px;pointer-events:auto}
+.mwalk .k{margin-bottom:14px}
+.wi :is(h1,h2){font-size:clamp(36px,10.6vw,52px);max-width:11ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.wi p{margin:16px 0 0;max-width:40ch;font-size:15px;color:var(--soft)}
+.wi .count{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,230,.6)}
+.wd .cat{margin:0 0 10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+.wd h2{font-size:clamp(30px,9vw,42px);max-width:12ch}
+.wd .loc{margin:8px 0 0;font-family:var(--display);font-style:italic;font-size:18px;line-height:1.35;color:var(--soft)}
+/* the catalogue product behind the device, opening its page */
+.wd .pl{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;margin:14px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.wd .pl i{font-style:normal;color:var(--amber);transition:transform .25s}
+.wd .pl:hover i{transform:translateX(4px)}
+.wd .d{margin:12px 0 0;max-width:40ch;font-size:15px;color:var(--soft)}
+/* a card's lines rise into place one after another while its step is at the stage (.on, js/walk.js) */
+.js .wt>*{opacity:0;transform:translateY(16px);filter:blur(4px);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1),filter .7s}
+.ws.on .wt>*{opacity:1;transform:none;filter:none}
+.ws.on .wt>:nth-child(2){transition-delay:.06s}
+.ws.on .wt>:nth-child(3){transition-delay:.12s}
+.ws.on .wt>:nth-child(4){transition-delay:.18s}
+.ws.on .wt>:nth-child(5){transition-delay:.24s}
+.ws.on .wt>:nth-child(6){transition-delay:.3s}
+/* a room's title wipes up into view */
+.js .wi :is(h1,h2){clip-path:inset(100% -6% 0 -6%);transition:clip-path 1.1s cubic-bezier(.6,0,.2,1) .1s,opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1),filter .7s}
+.ws.on.wi :is(h1,h2){clip-path:inset(-10% -6% -20% -6%)}
+.mwalk.still :is(.wframes,.wpins,.wlead,.grain),.mwalk.still .wpin::after{animation:none}
+.mwalk.still .wt>*{transform:none;filter:none}
+.mwalk.still .wi :is(h1,h2){clip-path:none}
 
 /* ---------- products page, phones: one list, grouped, with the categories in a bar ---------- */
 .mshop{padding-top:0}
@@ -597,11 +633,23 @@ footer .inn{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
   .txt p{margin-top:12px}
   .k{margin-bottom:10px}
 }
-/* phones held sideways: a 4:5 room would be taller than the screen, so the rooms are shown whole */
+/* phones held sideways: the walkthrough's photo fills the stage, and each card sits on the dark side
+   of it, with a line from the device to the card's title, as in the laptop layout of the concept */
 @media(max-height:519px){
-  .rv{aspect-ratio:16/9}
-  .strip{transform:none;animation:none}
-  /* narrow enough that a 16:9 room fits between the top bar and the tab bar */
-  .rooms{max-width:calc((100svh - 130px) * 16 / 9)}
+  .wlead,.wscrim{display:block}
+  .wstage::after{background:linear-gradient(to bottom,rgba(8,7,6,.45) 0,rgba(8,7,6,0) 60px),radial-gradient(130% 100% at 60% 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,.35) 100%)}
+  .wframes,.wpins,.wlead{transform-origin:64% 50%}
+  .wct .nm{font-size:56px}
+  .wspot{--r:64px}
+  .ws{align-items:center;padding:10px var(--pad)}
+  .ws.right{justify-content:flex-end}
+  .wt{max-width:min(44%,400px)}
+  .mwalk .k{margin-bottom:8px}
+  .wi :is(h1,h2){font-size:30px}
+  .wi p{margin-top:10px;font-size:14px}
+  .wd .cat{margin-bottom:6px}
+  .wd h2{font-size:28px}
+  .wd .loc{font-size:16px;margin-top:4px}
+  .wi .count,.wd .d{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

@@ -2,7 +2,8 @@
    the app page and scroll tracking. Shared by the home page (index.html, with the house film), the
    products page (products.html), the product page (product.html?id=lock) and the app page
    (app.html): each part runs only on the page that has its elements. The house film itself is
-   js/tour.js; it reads the scroll position through window.NV.
+   js/tour.js; it reads the scroll position through window.NV. The photo walkthrough that phones
+   get in its place is js/walk.js.
    Every page has two interfaces, one for laptops (.lap) and one for phones (.mob), and
    css/style.css shows one of them. This file fills in and runs both.
    The site is a showcase: no prices, no cart and no enquiry form (the client's choice). Its one
@@ -39,8 +40,14 @@ const LAPTOP=matchMedia('(min-width: 900px) and (min-height: 520px)');
 
 // each room's products, listed beside its title in the film, each opening its product page
 $$('[data-prods]').forEach(c=>c.innerHTML='<p class="mph">In this room</p>'+c.dataset.prods.split(',').map(id=>{const p=byId(id);return `<a href="${page(p)}"><b>${p.name}</b><span aria-hidden="true">→</span></a>`}).join(''));
-// the same on phones, as small plates with the product's picture
-$$('[data-chips]').forEach(c=>c.innerHTML=c.dataset.chips.split(',').map(id=>{const p=byId(id);return `<a href="${page(p)}"><img src="assets/tour/products/${p.id}.webp" alt="" loading="lazy" width="750" height="500">${p.name}</a>`}).join(''));
+// Phones' photo walkthrough: each device card (data-p) gets its product's category above its name,
+// then the product's name, opening its page, and what it does. The card already says what the device
+// is called in this house and where it sits.
+$$('[data-p]').forEach(c=>{
+  const p=byId(c.dataset.p);
+  c.querySelector('.k').insertAdjacentHTML('afterend',`<p class="cat">${p.cat}</p>`);
+  c.insertAdjacentHTML('beforeend',`<a class="pl" href="${page(p)}">${p.name}<i aria-hidden="true">→</i></a><p class="d">${p.d}</p>`);
+});
 
 /* ---------- the film (home page) ---------- */
 const secs=$$('.sec');
@@ -59,32 +66,16 @@ if(chapters){
 // Arriving from a product page's "See it in the tour" link (index.html#s3). On laptops the browser
 // puts the section's top under the nav, which is part-way into the walk from the room before, so
 // move it to the point where the room is at rest. On phones the film is hidden, so open the same
-// room in the phone interface (#r3). Once now and again when the page has loaded (the browser may
-// scroll to the anchor again at that point).
-const hashRoom=(location.hash.match(/^#s(\d)$/)||[])[1];
-if(secs.length&&hashRoom!==undefined){
-  const open=()=>LAPTOP.matches?go(arrival(+hashRoom),true):$('#r'+hashRoom).scrollIntoView();
+// room's introduction in the walkthrough (#w3). Once now and again when the page has loaded (the
+// browser may scroll to the anchor again at that point). On phones the logo links to #s0 as well,
+// and the browser can't scroll to a hidden section, so a change to #s<number> opens the room too.
+const hashRoom=()=>(location.hash.match(/^#s(\d)$/)||[])[1];
+const openRoom=n=>LAPTOP.matches?go(arrival(+n),true):$('#w'+n).scrollIntoView();
+if(secs.length&&hashRoom()!==undefined){
+  const open=()=>openRoom(hashRoom());
   open();addEventListener('load',open);
 }
-
-/* ---------- home page, phones: each room's light switch ---------- */
-// A room starts dark, and its lights come on by themselves the first time most of it is on screen,
-// as they do in the film; after that the switch is the visitor's. Its photo pans across the room
-// only while the room is on screen.
-$$('.room .rv').forEach(rv=>{
-  const sw=rv.querySelector('.lsw');
-  if(!sw)return;   // the whole-home floor plan has no switch
-  let touched=false;
-  const set=on=>{rv.classList.toggle('lit',on);sw.setAttribute('aria-checked',on)};
-  sw.addEventListener('click',()=>{touched=true;set(sw.getAttribute('aria-checked')!=='true')});
-  const io=new IntersectionObserver(([e])=>{
-    if(!e.isIntersecting)return;
-    io.disconnect();
-    setTimeout(()=>{if(!touched)set(true)},500);
-  },{threshold:.6});
-  io.observe(rv);
-});
-{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('near',e.isIntersecting)));$$('.rv').forEach(v=>io.observe(v))}
+if(secs.length)addEventListener('hashchange',()=>{if(!LAPTOP.matches&&hashRoom()!==undefined)openRoom(hashRoom())});
 
 // home page: every product in a row, each opening its product page
 const picks=$('#picks');

@@ -22,7 +22,7 @@
 <!-- "js" on <html> lets the CSS hide text that the scripts will reveal; without scripts it stays visible -->
 <script>document.documentElement.className = "js"</script>
 <!-- ?v= changes with each release so browsers fetch the new file instead of a cached one -->
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
 <a class="skip" href="#shop">Skip the house tour</a>
@@ -34,8 +34,8 @@
 
 <main id="main">
 <!-- Two interfaces for the house tour (css/style.css shows one). Laptops get the film (.lap); phones
-     get the rooms one under another, each with its own light switch (.mob). The products, the app
-     band, how it works and the WhatsApp panel after them are shared. -->
+     get the photo walkthrough (.mob), which shows each room's devices one at a time. The products,
+     the app band, how it works and the WhatsApp panel after them are shared. -->
 
 <!-- The film: the walkthrough (drawn by js/tour.js) stays pinned full-screen while the sections
      scroll over it. Each room has three beats: arrive (lights on), lights off, lights back on. The off and on
@@ -110,115 +110,98 @@
 <div id="vids" aria-hidden="true"></div>
 </div>
 
-<!-- Phones: the house from above, then each room as a photo that pans slowly across it, with a switch
-     for its lights. A room's lights come on by themselves the first time it is on screen; after
-     that the switch is the visitor's (js/app.js). Each photo is stacked dark, then lit; --f is
-     where the photo rests (0 = its left edge, 1 = its right edge). No video is loaded on phones. -->
-<div class="mob mhome">
-  <header class="hh">
-    <img src="assets/tour/web/photos/7-aerial-portrait.webp" alt="" width="960" height="1200" loading="lazy">
-    <p class="k">The house tour</p>
-    <h1>Step inside a home <em>that answers to you</em></h1>
-    <p class="ld">Walk from the garden through every room, and switch each room's lights yourself.</p>
-    <p class="cue"><i></i>Scroll to walk in</p>
+<!-- Phones: the photo walkthrough (js/walk.js), first shown as concepts/photo-tour/. The room photos
+     stay pinned between the top bar and the tab bar while the steps scroll over them. A room's
+     introduction (.wi) gives its lit photo (data-photo) and the point the camera pushes towards when
+     leaving it (data-exit). Each device step (.wd) after it says where the device sits in that photo
+     (data-at, fractions of its width and height) and how far to zoom in (data-z); js/app.js adds the
+     product (data-p) to its card. No video is loaded on phones. -->
+<div class="mob mwalk">
+  <div class="wstage" aria-hidden="true">
+    <div class="wframes"></div>
+    <!-- a pool of light on the device being shown -->
+    <div class="wspot"></div>
+    <div class="wdip"></div>
+    <!-- the next room's name, set large between rooms -->
+    <div class="wct"><span class="n"></span><span class="nm"></span></div>
+    <div class="wpins"><div class="wpin"><svg viewBox="-20 -20 40 40"><circle class="ring" r="15" pathLength="1"/><circle class="dot" r="3"/></svg></div></div>
+    <div class="wscrim l"></div><div class="wscrim r"></div>
+    <!-- held sideways: a line from the device to its card -->
+    <svg class="wlead"><line pathLength="1"/><circle r="2.5"/></svg>
+    <div class="grain"></div>
     <p class="credit">Illustrative images</p>
-  </header>
-  <div class="rooms">
-    <section class="room" id="r0" aria-labelledby="r0-h">
-      <div class="rv" style="--f:.58">
-        <div class="strip"><img src="assets/tour/web/photos/0-garden-off-1920.webp" srcset="assets/tour/web/photos/0-garden-off-1920.webp 1920w, assets/tour/web/photos/0-garden-off.webp 2560w" sizes="(max-width: 640px) 222vw, 1422px" alt="" loading="lazy"><img class="on" src="assets/tour/web/photos/0-garden-on-1920.webp" srcset="assets/tour/web/photos/0-garden-on-1920.webp 1920w, assets/tour/web/photos/0-garden-on.webp 2560w" sizes="(max-width: 640px) 222vw, 1422px" alt="" loading="lazy"></div>
-        <p class="il">Illustrative image</p>
-        <button class="lsw" role="switch" aria-checked="false" aria-label="Garden lights">Lights<i class="knob"></i></button>
-      </div>
-      <div class="rt">
-        <p class="k"><span>01</span>Garden</p>
-        <h2 id="r0-h">Light the way <em>home</em></h2>
-        <p>Facade lights wash the front wall from sunset, and a camera keeps watch over the corner of the house.</p>
-        <p class="chl">In this room</p>
-        <div class="chips" data-chips="facade,cam"></div>
-      </div>
-    </section>
-    <section class="room" id="r1" aria-labelledby="r1-h">
-      <div class="rv" style="--f:.55">
-        <div class="strip"><img src="assets/tour/web/photos/1-door-off-1920.webp" srcset="assets/tour/web/photos/1-door-off-1920.webp 1920w, assets/tour/web/photos/1-door-off.webp 2560w" sizes="(max-width: 640px) 222vw, 1422px" alt="" loading="lazy"><img class="on" src="assets/tour/web/photos/1-door-on-1920.webp" srcset="assets/tour/web/photos/1-door-on-1920.webp 1920w, assets/tour/web/photos/1-door-on.webp 2560w" sizes="(max-width: 640px) 222vw, 1422px" alt="" loading="lazy"></div>
-        <p class="il">Illustrative image</p>
-        <button class="lsw" role="switch" aria-checked="false" aria-label="Front door lights">Lights<i class="knob"></i></button>
-      </div>
-      <div class="rt">
-        <p class="k"><span>02</span>Front door</p>
-        <h2 id="r1-h">Your door <em>knows you</em></h2>
-        <p>Fingerprint, PIN, card or phone, and it locks itself behind you.</p>
-        <p class="chl">In this room</p>
-        <div class="chips" data-chips="lock,cob"></div>
-      </div>
-    </section>
-    <section class="room" id="r2" aria-labelledby="r2-h">
-      <div class="rv" style="--f:.3">
-        <div class="strip"><img src="assets/tour/web/photos/2-entrance-off-1920.webp" srcset="assets/tour/web/photos/2-entrance-off-1920.webp 1920w, assets/tour/web/photos/2-entrance-off.webp 2560w" sizes="(max-width: 640px) 222vw, 1422px" alt="" loading="lazy"><img class="on" src="assets/tour/web/photos/2-entrance-on-1920.webp" srcset="assets/tour/web/photos/2-entrance-on-1920.webp 1920w, assets/tour/web/photos/2-entrance-on.webp 2560w" sizes="(max-width: 640px) 222vw, 1422px" alt="" loading="lazy"></div>
-        <p class="il">Illustrative image</p>
-        <button class="lsw" role="switch" aria-checked="false" aria-label="Entrance lights">Lights<i class="knob"></i></button>
-      </div>
-      <div class="rt">
-        <p class="k"><span>03</span>Entrance</p>
-        <h2 id="r2-h">One tap to <em>welcome you home</em></h2>
-        <p>The glass switch panel by the door runs a welcome scene: entrance spots and living-room lights come on together.</p>
-        <p class="chl">In this room</p>
-        <div class="chips" data-chips="switch,cob"></div>
-      </div>
-    </section>
-    <section class="room" id="r3" aria-labelledby="r3-h">
-      <div class="rv" style="--f:.68">
-        <div class="strip"><img src="assets/tour/web/photos/3-living-off-1920.webp" srcset="assets/tour/web/photos/3-living-off-1920.webp 1920w, assets/tour/web/photos/3-living-off.webp 2560w" sizes="(max-width: 640px) 222vw, 1422px" alt="" loading="lazy"><img class="on" src="assets/tour/web/photos/3-living-on-1920.webp" srcset="assets/tour/web/photos/3-living-on-1920.webp 1920w, assets/tour/web/photos/3-living-on.webp 2560w" sizes="(max-width: 640px) 222vw, 1422px" alt="" loading="lazy"></div>
-        <p class="il">Illustrative image</p>
-        <button class="lsw" role="switch" aria-checked="false" aria-label="Living room lights">Lights<i class="knob"></i></button>
-      </div>
-      <div class="rt">
-        <p class="k"><span>04</span>Living room</p>
-        <h2 id="r3-h">Light the room <em>for the moment</em></h2>
-        <p>Curtains that open with the sun, a slim panel light for evenings, COB spots for art and a glowing strip behind the TV.</p>
-        <p class="chl">In this room</p>
-        <div class="chips" data-chips="curtain,panel,cob,strip"></div>
-      </div>
-    </section>
-    <section class="room" id="r4" aria-labelledby="r4-h">
-      <div class="rv" style="--f:.5">
-        <div class="strip"><img src="assets/tour/web/photos/4-bedroom-off-1920.webp" srcset="assets/tour/web/photos/4-bedroom-off-1920.webp 1920w, assets/tour/web/photos/4-bedroom-off.webp 2560w" sizes="(max-width: 640px) 222vw, 1422px" alt="" loading="lazy"><img class="on" src="assets/tour/web/photos/4-bedroom-on-1920.webp" srcset="assets/tour/web/photos/4-bedroom-on-1920.webp 1920w, assets/tour/web/photos/4-bedroom-on.webp 2560w" sizes="(max-width: 640px) 222vw, 1422px" alt="" loading="lazy"></div>
-        <p class="il">Illustrative image</p>
-        <button class="lsw" role="switch" aria-checked="false" aria-label="Bedroom lights">Lights<i class="knob"></i></button>
-      </div>
-      <div class="rt">
-        <p class="k"><span>05</span>Bedroom</p>
-        <h2 id="r4-h">Wind down <em>without getting up</em></h2>
-        <p>Dim the pendant lights, draw the curtains and leave a soft glow under the bed for night-time steps.</p>
-        <p class="chl">In this room</p>
-        <div class="chips" data-chips="dimmer,curtain,panel,strip"></div>
-      </div>
-    </section>
-    <section class="room" id="r5" aria-labelledby="r5-h">
-      <div class="rv" style="--f:.45">
-        <div class="strip"><img src="assets/tour/web/photos/5-washroom-off-1920.webp" srcset="assets/tour/web/photos/5-washroom-off-1920.webp 1920w, assets/tour/web/photos/5-washroom-off.webp 2560w" sizes="(max-width: 640px) 222vw, 1422px" alt="" loading="lazy"><img class="on" src="assets/tour/web/photos/5-washroom-on-1920.webp" srcset="assets/tour/web/photos/5-washroom-on-1920.webp 1920w, assets/tour/web/photos/5-washroom-on.webp 2560w" sizes="(max-width: 640px) 222vw, 1422px" alt="" loading="lazy"></div>
-        <p class="il">Illustrative image</p>
-        <button class="lsw" role="switch" aria-checked="false" aria-label="Washroom lights">Lights<i class="knob"></i></button>
-      </div>
-      <div class="rt">
-        <p class="k"><span>06</span>Washroom</p>
-        <h2 id="r5-h">Hot water <em>before you walk in</em></h2>
-        <p>A smart switch module schedules the geyser, the mirror light comes on to your touch and shower spots stay splash-safe.</p>
-        <p class="chl">In this room</p>
-        <div class="chips" data-chips="switch,panel,cob"></div>
-      </div>
-    </section>
-    <section class="room" id="r6" aria-labelledby="r6-h">
-      <div class="rv plan"><img src="assets/tour/web/photos/6-aerial-1920.webp" alt="" width="1920" height="1080" loading="lazy"><p class="il">Illustrative image</p></div>
-      <div class="rt">
-        <p class="k"><span>07</span>Whole home</p>
-        <h2 id="r6-h">Every room, <em>one app</em></h2>
-        <p>Every device you have just walked past works on its own over Wi‑Fi and gets smarter together through the Nivaas hub.</p>
-        <p class="chl">Behind it all</p>
-        <div class="chips" data-chips="hub"></div>
-        <a class="btn" href="products.html">See all products</a>
-      </div>
-    </section>
+  </div>
+  <div class="wsteps">
+    <section class="ws wi" id="w0" data-photo="0-garden-on" data-exit=".285,.55"><div class="wt">
+      <p class="k"><span>01</span>Garden</p>
+      <h1>Step inside a home <em>that answers to you</em></h1>
+      <p>Scroll to walk from the garden through every room, and see what we fit in each.</p>
+      <p class="count">2 devices in this room ↓</p></div></section>
+    <section class="ws wd" data-at=".586,.632" data-z="1.9"><div class="wt" data-p="facade">
+      <p class="k"><span>Garden</span>1 of 2</p><h2>Facade lights</h2><p class="loc">Washing the front wall</p></div></section>
+    <section class="ws wd" data-at=".842,.405" data-z="2.2"><div class="wt" data-p="cam">
+      <p class="k"><span>Garden</span>2 of 2</p><h2>Outdoor camera</h2><p class="loc">On the corner of the house</p></div></section>
+
+    <section class="ws wi" id="w1" data-photo="1-door-on" data-exit=".5,.55"><div class="wt">
+      <p class="k"><span>02</span>Front door</p>
+      <h2>Your door <em>knows you</em></h2>
+      <p>Fingerprint, PIN, card or phone.</p>
+      <p class="count">2 devices in this room ↓</p></div></section>
+    <section class="ws wd" data-at=".574,.52" data-z="1.9"><div class="wt" data-p="lock">
+      <p class="k"><span>Front door</span>1 of 2</p><h2>Smart lock</h2><p class="loc">On the front door</p></div></section>
+    <section class="ws wd" data-at=".5,.17" data-z="1.7"><div class="wt" data-p="cob">
+      <p class="k"><span>Front door</span>2 of 2</p><h2>Porch light</h2><p class="loc">In the porch canopy</p></div></section>
+
+    <section class="ws wi" id="w2" data-photo="2-entrance-on" data-exit=".81,.47"><div class="wt">
+      <p class="k"><span>03</span>Entrance</p>
+      <h2>One tap to <em>welcome you home</em></h2>
+      <p>The glass switch panel by the door runs a welcome scene: entrance spots and living-room lights come on together.</p>
+      <p class="count">One device in this room ↓</p></div></section>
+    <section class="ws wd" data-at=".11,.5" data-z="2.1"><div class="wt" data-p="switch">
+      <p class="k"><span>Entrance</span>1 of 1</p><h2>Welcome panel</h2><p class="loc">Beside the front door</p></div></section>
+
+    <section class="ws wi" id="w3" data-photo="3-living-on" data-exit=".92,.55"><div class="wt">
+      <p class="k"><span>04</span>Living room</p>
+      <h2>Light the room <em>for the moment</em></h2>
+      <p>Curtains that open with the sun, a slim panel light for evenings, COB spots for art and a glowing strip behind the TV.</p>
+      <p class="count">3 devices in this room ↓</p></div></section>
+    <section class="ws wd" data-at=".3,.45" data-z="1.45"><div class="wt" data-p="curtain">
+      <p class="k"><span>Living room</span>1 of 3</p><h2>Garden curtains</h2><p class="loc">Across the garden window</p></div></section>
+    <section class="ws wd" data-at=".31,.15" data-z="1.8"><div class="wt" data-p="panel">
+      <p class="k"><span>Living room</span>2 of 3</p><h2>Ceiling panel light</h2><p class="loc">Set into the ceiling</p></div></section>
+    <section class="ws wd" data-at=".785,.5" data-z="1.7"><div class="wt" data-p="strip">
+      <p class="k"><span>Living room</span>3 of 3</p><h2>TV back strip</h2><p class="loc">Glowing behind the TV</p></div></section>
+
+    <section class="ws wi" id="w4" data-photo="4-bedroom-on" data-exit=".08,.55"><div class="wt">
+      <p class="k"><span>05</span>Bedroom</p>
+      <h2>Wind down <em>without getting up</em></h2>
+      <p>Dim the pendant lights, draw the curtains and leave a soft glow under the bed for night-time steps.</p>
+      <p class="count">2 devices in this room ↓</p></div></section>
+    <section class="ws wd" data-at=".3,.48" data-z="1.9"><div class="wt" data-p="dimmer">
+      <p class="k"><span>Bedroom</span>1 of 2</p><h2>Head lamps</h2><p class="loc">The bedside pendants, on a dimmer</p></div></section>
+    <section class="ws wd" data-at=".51,.89" data-z="1.6"><div class="wt" data-p="strip">
+      <p class="k"><span>Bedroom</span>2 of 2</p><h2>Bed strip lights</h2><p class="loc">A soft glow under the bed for night-time steps</p></div></section>
+
+    <section class="ws wi" id="w5" data-photo="5-washroom-on" data-exit=".5,.02"><div class="wt">
+      <p class="k"><span>06</span>Washroom</p>
+      <h2>Hot water <em>before you walk in</em></h2>
+      <p>A smart switch module schedules the geyser, the mirror light comes on to your touch and shower spots stay splash-safe.</p>
+      <p class="count">3 devices in this room ↓</p></div></section>
+    <section class="ws wd" data-at=".385,.3" data-z="1.7"><div class="wt" data-p="panel">
+      <p class="k"><span>Washroom</span>1 of 3</p><h2>Mirror light</h2><p class="loc">The glowing ring behind the mirror</p></div></section>
+    <section class="ws wd" data-at=".84,.19" data-z="1.9"><div class="wt" data-p="switch">
+      <p class="k"><span>Washroom</span>2 of 3</p><h2>Smart geyser</h2><p class="loc">The water heater on a switch module, so it runs to a schedule</p></div></section>
+    <section class="ws wd" data-at=".59,.104" data-z="2"><div class="wt" data-p="cob">
+      <p class="k"><span>Washroom</span>3 of 3</p><h2>Shower head lamp</h2><p class="loc">A splash-safe spot above the shower head</p></div></section>
+
+    <!-- the hub has no one place in the house, so its step shows the whole plan with no ring -->
+    <section class="ws wi" id="w6" data-photo="6-aerial"><div class="wt">
+      <p class="k"><span>07</span>Whole home</p>
+      <h2>Every room, <em>one app</em></h2>
+      <p>One hub ties the house together, and keeps it running when the internet is down.</p>
+      <p class="count">Behind it all ↓</p></div></section>
+    <section class="ws wd" data-at=".5,.45" data-z="1.05" data-ring="no"><div class="wt" data-p="hub">
+      <p class="k"><span>Whole home</span>1 of 1</p><h2>Nivaas Hub</h2><p class="loc">Running every room</p></div></section>
   </div>
 </div>
 
@@ -273,8 +256,10 @@
 <!-- business settings: the WhatsApp number -->
 <script src="js/config.js?v=12"></script>
 <!-- products, menu, WhatsApp button and scroll logic -->
-<script src="js/app.js?v=14"></script>
-<!-- house tour: the walkthrough video and photos drawn on the canvas -->
+<script src="js/app.js?v=15"></script>
+<!-- house tour on laptops: the walkthrough video and photos drawn on the canvas -->
 <script src="js/tour.js?v=9"></script>
+<!-- house tour on phones: the photo walkthrough -->
+<script src="js/walk.js?v=1"></script>
 </body>
 </html>
