@@ -22,14 +22,14 @@
 <!-- "js" on <html> lets the CSS hide text that the scripts will reveal; without scripts it stays visible -->
 <script>document.documentElement.className = "js"</script>
 <!-- ?v= changes with each release so browsers fetch the new file instead of a cached one -->
-<link rel="stylesheet" href="css/style.css?v=11">
+<link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
 <a class="skip" href="#shop">Skip the house tour</a>
 <nav id="nav"><div class="in">
   <a class="logo" href="#s0">Nivaas</a>
   <div class="chapters" id="chapters" aria-label="Rooms in the tour"></div>
-  <div class="links" id="links"><a href="#s0">Home tour</a><a href="products.html">Products</a><a href="#how">How it works</a></div>
+  <div class="links" id="links"><a href="#s0">Home tour</a><a href="products.html">Products</a><a href="app.html">Mobile app</a><a href="#how">How it works</a></div>
   <button class="menub" id="menuBtn" aria-controls="links" aria-expanded="false">Menu</button>
 </div><i class="prog" id="prog" aria-hidden="true"></i></nav>
 
@@ -113,6 +113,18 @@
   <div class="more"><a class="btn" href="products.html">See all products</a><p class="note">Pictures are illustrative.</p></div>
 </div></section>
 
+<!-- the app page in brief -->
+<section class="phead away" aria-labelledby="away-h">
+  <img src="assets/tour/web/photos/0-garden-on-1920.webp" srcset="assets/tour/web/photos/0-garden-on-1920.webp 1920w, assets/tour/web/photos/0-garden-on.webp 2560w" sizes="100vw" alt="" width="1920" height="1080" loading="lazy">
+  <div class="inn">
+    <p class="k">The app</p>
+    <h2 class="t" id="away-h">Your whole home, <em>wherever you are</em></h2>
+    <p class="lede">Lock the door, watch the cameras and switch the lights from one app on your phone, in the next room or another country.</p>
+    <a class="btn" href="app.html">See what the app can do</a>
+  </div>
+  <p class="credit">Illustrative image</p>
+</section>
+
 <section class="band" id="how"><div class="inn">
   <div class="head"><h2 class="t">From order to <em>a smarter home</em></h2></div>
   <div class="steps">
@@ -141,7 +153,7 @@
 <!-- business settings: the WhatsApp number -->
 <script src="js/config.js?v=12"></script>
 <!-- products, menu, WhatsApp button and scroll logic -->
-<script src="js/app.js?v=11"></script>
+<script src="js/app.js?v=12"></script>
 <!-- house tour: the walkthrough video and photos drawn on the canvas -->
 <script src="js/tour.js?v=8"></script>
 </body>

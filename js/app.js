@@ -1,8 +1,8 @@
-/* Nivaas Smart Home: products, the rooms' product lists, chapters, products page, product page
-   and scroll tracking. Shared by the home page (index.html, with the house film), the
-   products page (products.html) and the product page (product.html?id=lock): each part runs only
-   on the page that has its elements. The house film itself is js/tour.js; it reads the scroll
-   position through window.NV.
+/* Nivaas Smart Home: products, the rooms' product lists, chapters, products page, product page,
+   the app page's phone demo and scroll tracking. Shared by the home page (index.html, with the
+   house film), the products page (products.html), the product page (product.html?id=lock) and the
+   app page (app.html): each part runs only on the page that has its elements. The house film
+   itself is js/tour.js; it reads the scroll position through window.NV.
    The site is a showcase: no prices, no cart and no enquiry form (the client's choice). Its one
    way to reach the business is a WhatsApp button (data-wa, below). */
 {
@@ -104,6 +104,50 @@ if(pd){
       <div class="picks four">${tiles(more)}</div>
     </div></section>`;
   }
+}
+
+/* ---------- app page (app.html): the drawn phone ---------- */
+// Its switches change the pictures: the living room behind the phone (lights, curtains) and the
+// porch light in its front-door camera. The lock only changes its own label. Scenes set several at
+// once; "Good night" leaves the lock alone, because nothing on the site says a scene can lock it.
+const demo=$('#demo');
+if(demo){
+  const st={porch:false,living:false,curtains:true,lock:true};
+  const SCENES={home:{porch:true,living:true,curtains:true},night:{porch:false,living:false,curtains:false}};
+  const show=()=>{
+    $$('[data-sw]').forEach(b=>{
+      const on=st[b.dataset.sw];
+      b.setAttribute('aria-checked',on);
+      b.querySelector('span').textContent=on?b.dataset.on:b.dataset.off;
+    });
+    // the room has four pictures: curtains open or closed, lights on or off
+    const room=`${st.curtains?'open':'closed'}-${st.living?'on':'off'}`;
+    $$('[data-bg]').forEach(i=>i.classList.toggle('show',i.dataset.bg===room));
+    $$('[data-cam]').forEach(i=>i.classList.toggle('show',i.dataset.cam===(st.porch?'on':'off')));
+  };
+  let touched=false;
+  demo.addEventListener('click',e=>{
+    const b=e.target.closest('[data-sw],[data-scene]');
+    if(!b)return;
+    touched=true;
+    if(b.dataset.sw)st[b.dataset.sw]=!st[b.dataset.sw];
+    else Object.assign(st,SCENES[b.dataset.scene]);
+    show();
+  });
+  // The room starts dark. The first time the phone is in view, it runs "Welcome home" by itself
+  // after a moment, so the visitor sees the lights come on from the phone before touching anything.
+  const welcome=$('[data-scene=home]');
+  const io=new IntersectionObserver(([e])=>{
+    if(!e.isIntersecting)return;
+    io.disconnect();
+    setTimeout(()=>{
+      if(touched)return;
+      welcome.classList.add('tap');
+      Object.assign(st,SCENES.home);show();
+      setTimeout(()=>welcome.classList.remove('tap'),900);
+    },1400);
+  },{threshold:.6});
+  io.observe(demo);
 }
 
 /* WhatsApp buttons: <a data-wa="message"> opens a chat with the business with the message already

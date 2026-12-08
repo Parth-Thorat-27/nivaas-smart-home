@@ -46,7 +46,7 @@ nav .in{display:flex;align-items:center;gap:28px;height:66px;padding:0 var(--pad
 .chapters button{border:0;background:none;padding:6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,230,.5);transition:color .3s}
 .chapters button:hover,.chapters button[aria-current=true]{color:var(--ink)}
 .links{display:flex;gap:26px}
-.links a{text-decoration:none;font-size:13px;letter-spacing:.06em;color:rgba(243,238,230,.75)}
+.links a{text-decoration:none;font-size:13px;letter-spacing:.06em;color:rgba(243,238,230,.75);white-space:nowrap}
 .links a:hover{color:var(--ink)}
 .menub{display:none;border:1px solid rgba(243,238,230,.3);border-radius:2px;background:none;padding:7px 14px;min-height:38px;font-size:13px;letter-spacing:.06em}
 /* progress through the film: a hairline along the bottom of the nav */
@@ -192,12 +192,98 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .where .lede{margin:22px 0 34px}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--bg)}
-.head .all{display:inline-flex;gap:10px;align-items:center;min-height:44px;font-size:14px;letter-spacing:.04em;text-decoration:none;color:var(--soft)}
-.head .all:hover{color:var(--ink)}
+.head .all,.duo .all{display:inline-flex;gap:10px;align-items:center;min-height:44px;font-size:14px;letter-spacing:.04em;text-decoration:none;color:var(--soft)}
+.head .all:hover,.duo .all:hover{color:var(--ink)}
+.duo .all i{font-style:normal;transition:transform .25s,color .25s}
+.duo .all:hover i{transform:translateX(4px);color:var(--amber)}
 .picks.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 /* an unknown or missing ?id= */
 .none{display:grid;justify-items:start;gap:26px;min-height:70vh;align-content:center;padding:140px var(--pad) 96px;max-width:1480px;margin:0 auto}
 .none h1{font-size:clamp(44px,6vw,96px);max-width:14ch}
+
+/* ---------- app page (app.html) ---------- */
+/* the header: the living room, behind a drawn phone whose switches change it (js/app.js) */
+.ahero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(40px,6vw,120px);min-height:100vh;min-height:100svh;padding:120px var(--pad) 88px;overflow:hidden}
+.abg{position:absolute;inset:0;z-index:-2;background:#000}
+.abg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.abg img.show{opacity:1}
+.ahero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(to top,var(--bg) 0%,rgba(11,10,9,.35) 20%,rgba(11,10,9,0) 40%),
+  linear-gradient(to right,rgba(11,10,9,.88) 0%,rgba(11,10,9,.6) 38%,rgba(11,10,9,.12) 72%)}
+.ahero h1{font-size:clamp(52px,7.2vw,124px);max-width:9ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.ahero .lede{margin-top:28px;max-width:44ch;color:var(--soft)}
+.hint{display:flex;align-items:center;gap:14px;margin:44px 0 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,230,.72)}
+.hint::after{content:"";width:64px;height:1px;background:var(--amber)}
+.no-js .hint{display:none}
+.ahero .credit{bottom:20px}
+
+/* the phone: a black handset with the app drawn on its screen, in the site's own look (amber = on) */
+.demo{justify-self:end}
+.phone{width:300px;padding:11px;border-radius:46px;background:#060605;border:1px solid rgba(243,238,230,.2);box-shadow:0 50px 120px -20px rgba(0,0,0,.85),inset 0 0 0 1px #000}
+.scr{position:relative;display:flex;flex-direction:column;gap:14px;padding:50px 15px 12px;border-radius:36px;background:linear-gradient(#15130f,#0b0a09)}
+/* the camera cut-out at the top of the screen, and the home bar at the bottom */
+.scr::before{content:"";position:absolute;top:13px;left:50%;width:86px;height:25px;margin-left:-43px;border-radius:13px;background:#000}
+.scr::after{content:"";width:104px;height:4px;margin:2px auto 0;border-radius:2px;background:rgba(243,238,230,.32)}
+.ah{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 2px}
+.ah b{font:400 28px/1 var(--display)}
+.ah span{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--mute)}
+.ah span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.cam{position:relative;margin:0;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#000}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.cam img.show{opacity:1}
+.cam figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:24px 10px 8px;font-size:12px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72))}
+.cam b{font-weight:600}
+.live{display:flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+.live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);animation:live 1.6s ease-in-out infinite}
+@keyframes live{50%{opacity:.25}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* each switch is a small black plate whose LED glows amber when it is on */
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:92px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#16140f;text-align:left;transition:border-color .3s,background .3s,transform .15s}
+.tile b{font-size:13px;font-weight:600;line-height:1.25}
+.tile span{margin-top:auto;font-size:12px;color:var(--mute);transition:color .3s}
+.led{width:7px;height:7px;border-radius:50%;background:rgba(243,238,230,.22);transition:background .3s,box-shadow .3s}
+.tile[aria-checked=true]{border-color:rgba(242,180,106,.5);background:#1e1912}
+.tile[aria-checked=true] .led{background:var(--amber);box-shadow:0 0 10px 1px var(--amber)}
+.tile[aria-checked=true] span{color:var(--amber)}
+.scn p{margin:0 0 8px;padding:0 2px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.scn div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scn button{min-height:44px;padding:8px;border:1px solid rgba(243,238,230,.28);border-radius:8px;background:none;font-size:13px;font-weight:600;transition:border-color .25s,transform .15s}
+.scn button:hover,.tile:hover{border-color:rgba(243,238,230,.6)}
+.tile:active,.scn button:active,.scn button.tap{transform:scale(.96)}
+/* the "Welcome home" press the page makes by itself the first time (js/app.js) */
+.scn button.tap{border-color:var(--amber);animation:tap .9s ease-out}
+@keyframes tap{from{box-shadow:0 0 0 0 rgba(242,180,106,.55)}to{box-shadow:0 0 0 16px rgba(242,180,106,0)}}
+.ill{margin:14px 0 0;text-align:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,230,.6)}
+
+/* what the app does: six cards, each naming the device that does it */
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+a.go{text-decoration:none}
+.card a.go::after{content:"";position:absolute;inset:0;z-index:1}
+.card a.go:focus-visible{outline:none}
+
+/* how a tap reaches the house: three stops on a line, with a point of light running along it */
+.path{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin:0;padding:0;list-style:none}
+.path::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:rgba(243,238,230,.22)}
+.path::after{content:"";position:absolute;top:2px;left:0;width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px 3px rgba(242,180,106,.8);animation:signal 4.5s cubic-bezier(.55,0,.45,1) infinite}
+@keyframes signal{0%{left:0;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
+@keyframes signal-down{0%{top:0;opacity:0}8%{opacity:1}88%{opacity:1}100%{top:calc(100% - 7px);opacity:0}}
+.path li{position:relative;padding-top:44px}
+.path li::before{content:"";position:absolute;top:0;left:0;width:11px;height:11px;border:1px solid rgba(243,238,230,.55);border-radius:50%;background:var(--bg)}
+.path b{display:block;font:400 34px/1.08 var(--display)}
+.path span{display:block;margin-top:12px;max-width:32ch;color:var(--mute)}
+
+/* no internet, and voice: two columns */
+.duo .inn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(56px,8vw,140px)}
+.duo h2{font-size:clamp(38px,4.4vw,68px);max-width:12ch}
+.duo .lede{margin:22px 0 26px}
+
+/* home page: the app page in brief, over the garden at dusk */
+.away{border-top:1px solid var(--line)}
+.away::before{background:
+  linear-gradient(to top,var(--bg) 0%,rgba(11,10,9,.82) 30%,rgba(11,10,9,.2) 66%,rgba(11,10,9,.6) 100%),
+  linear-gradient(to right,rgba(11,10,9,.6) 0%,rgba(11,10,9,0) 62%)}
+.away h2.t{text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.away .lede{margin-bottom:36px}
 
 /* how it works */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:56px}
@@ -212,13 +298,22 @@ footer .inn{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
 
 
 /* ---------- narrower screens ---------- */
-@media(min-width:1181px){.links a[href="#s0"]{display:none}}
-@media(max-width:1180px){.chapters{display:none}}
+/* the film's chapters need about 1220 px beside the logo and the four links; below that the nav
+   shows a "Home tour" link instead */
+@media(min-width:1241px){.links a[href="#s0"]{display:none}}
+@media(max-width:1240px){.chapters{display:none}.links{margin-left:auto}}
 @media(max-width:960px){
   .panel{grid-template-columns:1fr;gap:28px}
   .mp{display:none}
   .pd,.where .inn{grid-template-columns:1fr}
   .side{max-width:440px}
+  /* app page: the words above, the phone below them in the middle */
+  .ahero{grid-template-columns:1fr;justify-items:center;align-content:start;padding-top:130px}
+  .atxt{justify-self:stretch}
+  .ahero::before{background:linear-gradient(to top,var(--bg) 0%,rgba(11,10,9,.5) 30%,rgba(11,10,9,.72) 100%)}
+  .demo{justify-self:center}
+  .grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo .inn{grid-template-columns:1fr}
 }
 @media(max-width:760px){
   nav .in{gap:10px;height:58px}
@@ -261,6 +356,7 @@ footer .inn{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
   .phead h1{font-size:clamp(48px,14vw,64px)}
   .phead .lede{margin-top:18px}
   .phead .credit{top:66px;bottom:auto;right:20px}
+  .away .btn{width:100%}
   .cta .lede{margin:16px auto 32px}
   /* product page: the picture runs edge to edge under the bar, the words below it */
   .pd{gap:28px;padding:58px 0 56px}
@@ -276,6 +372,23 @@ footer .inn{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
   .where .lede{margin:14px 0 26px}
   .head .all{order:3}
   .none{padding:110px 20px 72px}
+  /* app page */
+  .ahero{gap:40px;padding:104px 20px 64px}
+  .ahero h1{font-size:clamp(44px,12.6vw,60px)}
+  .ahero .lede{margin-top:18px}
+  .hint{margin-top:28px}
+  .ahero .credit{top:66px;bottom:auto;right:20px}
+  .phone{width:min(300px,calc(100vw - 48px))}
+  .grid.three{grid-template-columns:1fr}
+  /* the line runs down the left, the point of light travelling from the phone to the house */
+  .path{grid-template-columns:1fr;gap:36px;padding-left:34px}
+  .path::before{left:5px;right:auto;top:6px;bottom:6px;width:1px;height:auto}
+  .path::after{left:2px;animation-name:signal-down}
+  .path li{padding-top:0}
+  .path li::before{top:6px;left:-34px}
+  .path b{font-size:28px}
+  .duo h2{font-size:clamp(32px,9vw,42px)}
+  .duo .lede{margin:14px 0 18px}
   .steps{gap:36px}
   .step b{font-size:34px}
   .step h3{margin:16px 0 8px;font-size:26px}

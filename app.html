@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The app: control your home from anywhere | Nivaas Smart Home</title>
+<meta name="description" content="Lock and unlock the door, watch the cameras, switch the lights and draw the curtains from one app on your phone, wherever you are in the world.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nivaas Smart Home">
+<meta property="og:title" content="Nivaas Smart Home: your whole home, wherever you are">
+<meta property="og:description" content="Lock the door, watch the cameras and switch the lights from one app, in the next room or another country.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className = "js"</script>
+<!-- the same stylesheet and script as the other pages; raise ?v= on all four together -->
+<link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to the page</a>
+<nav id="nav" class="solid"><div class="in">
+  <a class="logo" href="index.html">Nivaas</a>
+  <div class="links" id="links"><a href="index.html">Home tour</a><a href="products.html">Products</a><a href="app.html" aria-current="page">Mobile app</a><a href="index.html#how">How it works</a></div>
+  <button class="menub" id="menuBtn" aria-controls="links" aria-expanded="false">Menu</button>
+</div></nav>
+
+<main id="main">
+<!-- The living room behind a drawn phone. The phone's switches change the pictures (js/app.js):
+     the room's lights and curtains, and the porch light in its front-door camera. It shows the idea,
+     not the real app's screens, so it is labelled as an illustration. -->
+<header class="ahero">
+  <div class="abg" aria-hidden="true">
+    <img data-bg="open-off" class="show" src="assets/tour/web/photos/3-living-off-1920.webp" alt="" width="1920" height="1080" fetchpriority="high">
+    <img data-bg="open-on" src="assets/tour/web/photos/3-living-on-1920.webp" alt="" width="1920" height="1080">
+    <img data-bg="closed-off" src="assets/tour/web/photos/3-living-closed-off-1920.webp" alt="" width="1920" height="1080">
+    <img data-bg="closed-on" src="assets/tour/web/photos/3-living-closed-on-1920.webp" alt="" width="1920" height="1080">
+  </div>
+  <div class="atxt">
+    <p class="k">The app</p>
+    <h1>Your whole home, <em>wherever you are</em></h1>
+    <p class="lede">Lock and unlock the door, watch the cameras, switch the lights and draw the curtains from one app on your phone, whether you are in the next room or another country.</p>
+    <p class="hint">Try it: tap a switch</p>
+  </div>
+  <div class="demo" id="demo" role="group" aria-label="A drawn phone with the app. Its switches change the pictures.">
+    <div class="phone"><div class="scr">
+      <div class="ah"><b>Home</b><span>Online · you are away</span></div>
+      <figure class="cam">
+        <img data-cam="off" class="show" src="assets/app/door-off.webp" alt="" width="720" height="405">
+        <img data-cam="on" src="assets/app/door-on.webp" alt="" width="720" height="405">
+        <figcaption><b>Front door</b><span class="live">Live</span></figcaption>
+      </figure>
+      <div class="tiles">
+        <button class="tile" role="switch" aria-checked="false" data-sw="porch" data-on="On" data-off="Off"><i class="led" aria-hidden="true"></i><b>Porch light</b><span aria-hidden="true">Off</span></button>
+        <button class="tile" role="switch" aria-checked="false" data-sw="living" data-on="On" data-off="Off"><i class="led" aria-hidden="true"></i><b>Living room lights</b><span aria-hidden="true">Off</span></button>
+        <button class="tile" role="switch" aria-checked="true" data-sw="curtains" data-on="Open" data-off="Closed" aria-label="Curtains open"><i class="led" aria-hidden="true"></i><b>Curtains</b><span aria-hidden="true">Open</span></button>
+        <button class="tile" role="switch" aria-checked="true" data-sw="lock" data-on="Locked" data-off="Unlocked" aria-label="Front door locked"><i class="led" aria-hidden="true"></i><b>Front door</b><span aria-hidden="true">Locked</span></button>
+      </div>
+      <div class="scn"><p>Scenes</p><div>
+        <button data-scene="home">Welcome home</button>
+        <button data-scene="night">Good night</button>
+      </div></div>
+    </div></div>
+    <p class="ill">Illustrative screen</p>
+  </div>
+  <p class="credit">Illustrative images</p>
+</header>
+
+<!-- what the app does, device by device; only what each device's own page says it can do -->
+<section class="band" id="do" aria-labelledby="do-h"><div class="inn">
+  <div class="head"><h2 class="t" id="do-h">From the next room <em>or another country</em></h2>
+  <p class="lede">Every device we fit is paired to the same app, so one phone runs the whole house.</p></div>
+  <div class="grid three">
+    <article class="card"><figure class="ph"><img src="assets/tour/products/lock.webp" alt="" loading="lazy" width="750" height="500"><figcaption>Illustrative image</figcaption></figure>
+      <p class="cat">Front door</p><h3>Let someone in</h3>
+      <p>Unlock the door from the app for family or a delivery, or send a visitor a one-time code.</p>
+      <a class="go" href="product.html?id=lock">Smart Door Lock <i aria-hidden="true">→</i></a></article>
+    <article class="card"><figure class="ph"><img src="assets/tour/products/cam.webp" alt="" loading="lazy" width="750" height="500"><figcaption>Illustrative image</figcaption></figure>
+      <p class="cat">Outside</p><h3>See who is there</h3>
+      <p>Watch the cameras live and talk through them, with colour night vision after dark.</p>
+      <a class="go" href="product.html?id=cam">Smart Camera 2K <i aria-hidden="true">→</i></a></article>
+    <article class="card"><figure class="ph"><img src="assets/tour/products/cob.webp" alt="" loading="lazy" width="750" height="500"><figcaption>Illustrative image</figcaption></figure>
+      <p class="cat">Every room</p><h3>Set the lights</h3>
+      <p>Switch any light on or off, dim it, or take it from warm white to daylight.</p>
+      <a class="go" href="product.html?id=cob">Smart COB Light <i aria-hidden="true">→</i></a></article>
+    <article class="card"><figure class="ph"><img src="assets/tour/products/curtain.webp" alt="" loading="lazy" width="750" height="500"><figcaption>Illustrative image</figcaption></figure>
+      <p class="cat">Bedroom</p><h3>Open the curtains</h3>
+      <p>Open or close them from the app, or let them open at sunrise and close at sunset.</p>
+      <a class="go" href="product.html?id=curtain">Smart Curtain <i aria-hidden="true">→</i></a></article>
+    <article class="card"><figure class="ph"><img src="assets/tour/products/switch.webp" alt="" loading="lazy" width="750" height="500"><figcaption>Illustrative image</figcaption></figure>
+      <p class="cat">Geyser and AC</p><h3>Ready when you arrive</h3>
+      <p>Switch the geyser on from the app on your way home, or the AC before you walk in.</p>
+      <a class="go" href="product.html?id=switch">Smart Switch Module Panel <i aria-hidden="true">→</i></a></article>
+    <article class="card"><figure class="ph"><img src="assets/tour/products/hub.webp" alt="" loading="lazy" width="750" height="500"><figcaption>Illustrative image</figcaption></figure>
+      <p class="cat">Whole home</p><h3>One tap for everything</h3>
+      <p>Scenes set many devices at once: every light off and the curtains closed for the night, or the house lit up for your arrival.</p>
+      <a class="go" href="product.html?id=hub">Nivaas Hub <i aria-hidden="true">→</i></a></article>
+  </div>
+</div></section>
+
+<!-- how a tap in another city reaches the house: a point of light runs along the line -->
+<section class="band" id="reach" aria-labelledby="reach-h"><div class="inn">
+  <div class="head"><h2 class="t" id="reach-h">How it reaches <em>home</em></h2>
+  <p class="lede">The app talks to your house over the internet. As long as the house is online and your phone has a signal or Wi‑Fi, every device is a tap away, in the same city or on another continent.</p></div>
+  <ol class="path">
+    <li><b>Your phone</b><span>On mobile data or any Wi‑Fi, anywhere in the world.</span></li>
+    <li><b>The internet</b><span>Carries each tap from wherever you are to your house.</span></li>
+    <li><b>Your home</b><span>Its Wi‑Fi and the Nivaas hub pass it on to the lock, the lights or the curtains.</span></li>
+  </ol>
+</div></section>
+
+<section class="band duo"><div class="inn">
+  <div><p class="k">When the internet drops</p>
+    <h2>Your scenes <em>keep running</em></h2>
+    <p class="lede">The Nivaas hub runs your scenes inside the house, so they carry on when the internet is down. The app reaches home again once the connection is back.</p>
+    <a class="all" href="product.html?id=hub">Nivaas Hub <i aria-hidden="true">→</i></a></div>
+  <div><p class="k">At home</p>
+    <h2>Or simply <em>say it</em></h2>
+    <p class="lede">The hub works with Alexa and Google Home, and the glass touch panels on the wall still work as switches, with scene buttons of their own.</p>
+    <a class="all" href="product.html?id=switch">Smart Switch Module Panel <i aria-hidden="true">→</i></a></div>
+</div></section>
+
+<!-- the button opens a WhatsApp chat with the business, the message already typed (data-wa; the
+     number is in js/config.js) -->
+<section class="band cta"><div class="inn">
+  <h2 class="t">Not sure <em>where to start?</em></h2>
+  <p class="lede">Tell us about your home and we will suggest a setup and quote.</p>
+  <a class="btn" data-wa="Hello Nivaas, I would like to book a free home visit." target="_blank" rel="noopener">Book a free home visit</a>
+</div></section>
+
+</main>
+
+<footer><div class="inn">
+  <span class="fw">Nivaas</span>
+  <span>Smart locks · Cameras · Switch panels · Curtains · Lighting</span>
+  <span>© 2026 Nivaas Smart Home</span>
+</div></footer>
+
+<!-- business settings: the WhatsApp number -->
+<script src="js/config.js?v=12"></script>
+<!-- the phone demo and menu (the same script as the other pages) -->
+<script src="js/app.js?v=12"></script>
+</body>
+</html>
