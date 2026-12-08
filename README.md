@@ -11,8 +11,8 @@ A scroll-driven tour of a smart home (`index.html`), a products page (`products.
 5. **Watermark on the videos.** Every Google Flow clip carries a visible ✦ sparkle in its bottom-right corner (the photos do not). Decide whether to keep it or regenerate the clips on a plan without it. The site does not hide it.
 6. **Don't upload the originals.** `assets/tour/photos/` and `assets/tour/video/` hold the full-size originals (about 205 MB). The site only loads `assets/tour/web/`.
 7. **Who you are.** The page has no address, phone number, service area or About section yet. Visitors and search engines look for them.
-8. **The app's name.** The app page doesn't name the app or link to the App Store or Google Play, because we don't know which app the client's devices use. Its phone is a drawing in the site's own style, labelled "Illustrative screen". Once the client names the app, add its name and store links to `app.html`, and consider a real screenshot.
-9. **Leave unused files out of the upload:** `js/scene.js`, `js/vendor/`, `assets/textures/`, `assets/hdri/`, `assets/CREDITS.md`, the originals in `assets/tour/photos/` and `assets/tour/video/`, `concepts/` unless the photo concept is used, and these web copies the film no longer uses: the bedroom's curtain photos (`4-bedroom-closed-*.webp`) and the full-size living-room ones (`3-living-closed-off.webp`, `3-living-closed-on.webp`; the app page uses only their `-1920` copies), the aerial portrait that sat beside the removed form (`7-aerial-portrait.webp`), the 1080p light-switch and opening clips (`lights-*-1080.mp4`, `hero-1080.mp4`).
+8. **The app's name.** The app page doesn't name the app or link to the App Store or Google Play, because we don't know which app the client's devices use. Its app screens are drawn in the site's own style and labelled "Illustrative screen and house". Once the client names the app, add its name and store links to `app.html`, and consider a real screenshot.
+9. **Leave unused files out of the upload:** `js/scene.js`, `js/vendor/`, `assets/textures/`, `assets/hdri/`, `assets/CREDITS.md`, the originals in `assets/tour/photos/` and `assets/tour/video/`, `concepts/` unless the photo concept is used, and these web copies of the curtain photos, which the film doesn't use: `3-living-closed-off.webp`, `3-living-closed-on.webp`, `4-bedroom-closed-off.webp`, `4-bedroom-closed-on.webp` (the app page uses only their `-1920` copies), the aerial portrait that sat beside the removed form (`7-aerial-portrait.webp`), the 1080p light-switch and opening clips (`lights-*-1080.mp4`, `hero-1080.mp4`).
 10. **After any change to the CSS or JS,** raise the `?v=` number on its `<link>`/`<script>` in `index.html`, `products.html`, `product.html` and `app.html` so returning visitors get the new file.
 
 ## Products page and product pages
@@ -30,8 +30,12 @@ An unknown or missing `id` shows a short "couldn't find that device" page. The h
 
 `app.html` was added at the client's request (7 Dec 2026): you can control the whole system from a phone app, from anywhere in the world. It says only what the products' own descriptions already say: the lock opens from the app and gives visitors one-time codes, the camera has two-way talk and colour night vision, lights dim and change from warm to daylight, curtains follow sunrise and sunset, the switch modules run the geyser and AC, and the hub keeps scenes running without the internet and works with Alexa and Google Home. It makes no claims about the app's name, stores or security.
 
-- **The phone you can tap.** The header shows the living room behind a drawn phone. Its switches change the pictures: Living room lights and Curtains swap between the room's four photos (`3-living-{off,on,closed-off,closed-on}-1920.webp`), and Porch light switches the light in its front-door camera (`assets/app/door-{off,on}.webp`, 720 px copies of the tour's door photos). Front door only changes its label. The room starts dark; the first time the phone is in view, the page presses "Welcome home" by itself after 1.4 s so the lights are seen coming on, unless the visitor has already touched a switch. The logic is the `#demo` part of `js/app.js`.
-- **Below it:** six things you can do from anywhere, each card opening its device's page; how a tap reaches the house (phone, internet, home, with a point of light running along the line); what still works without the internet, and voice; then the WhatsApp panel.
+At the client's request (8 Dec 2026) the page has **two different interfaces**, one for laptops and one for phones. Both are in `app.html`; CSS shows one and hides the other. Phones get the phone interface below 900 px wide, and so do landscape screens under 520 px tall, which are too short for the pinned phone.
+
+- **Laptop (`.lap`): a phone pinned beside the story.** A drawn phone stays on the right while seven short chapters scroll past on the left: the app's home screen, the front door, the outside camera, the living room, the bedroom, getting the house ready before you arrive, and one-tap scenes. Each chapter turns the phone to its screen and changes the full-screen room behind it. The rooms use the tour's 1920 px photos. On screens too short for the phone, `js/app.js` scales it down to fit.
+- **Phone (`.mob`): the page is the app.** There is no drawn phone. The page opens on the app's home screen: the four rooms in one view, six switches and the two scenes. Below that are room cards you swipe sideways (living room, front door, outside camera, bedroom, washroom with geyser and AC) and the devices behind it, each row opening its product page. Once the visitor has scrolled past the home screen, a "Book a free home visit" bar stays at the bottom of the screen. It hides again at the WhatsApp panel. The phone's pictures are the 960 px copies in `assets/app/`.
+- **One set of switches.** Both interfaces read and write the same state in `js/app.js` (the `#lap` part). Every switch, slider and label says in its `data-` attributes which setting it shows or changes. Each room's picture is a stack of its photos (`VIEWS`), and each photo's opacity follows the switches. For example, the living room's lit photo shows at the dimmer's level. The house starts dark. The first time either interface's home screen is in view, the page presses "Welcome home" by itself after 1.4 s so the lights are seen coming on, unless the visitor has already touched a control. "Good night" turns off every light and closes the curtains. It leaves the lock alone. "Share a one-time code" only shows a message and never shows a code.
+- **Both, after that:** how a tap reaches the house (phone, internet, home, with a point of light running along the line); what still works without the internet, and voice; then the WhatsApp panel.
 - **Links to it:** "Mobile app" in the nav of every page, and a band over the garden photo on the home page (before "How it works") and in the photo walkthrough (after its index of devices).
 
 The home page's nav shows the film's room names only from 1241 px wide; below that there isn't room beside the four links, so it shows a "Home tour" link instead.
@@ -47,16 +51,16 @@ nivaas-smart-home/
   index.html            home page: the house film, a preview of the products, how it works
   products.html         products page
   product.html          one page for every product (product.html?id=lock)
-  app.html              the app page: control the house from anywhere, with a phone you can tap
+  app.html              the app page: control the house from anywhere (one interface for laptops, one for phones)
   css/style.css         all styles
   js/config.js          business settings: the WhatsApp number
-  js/app.js             products, rooms' product lists, chapters, products and product pages, the app page's phone, WhatsApp button, scroll tracking
+  js/app.js             products, rooms' product lists, chapters, products and product pages, the app page's two interfaces, WhatsApp button, scroll tracking
   js/tour.js            the house film: photos and clips drawn on one canvas
   assets/tour/PROMPTS.md  how the tour's photos and clips were generated
   assets/tour/web/      what the site loads: photos (WebP), clips (MP4, 1080p and 720p),
                         shop/ (crops from the tour photos: where each product sits, on its page)
   assets/tour/products/ product pictures (illustrative), one per product id
-  assets/app/           the front door, porch light off and on, for the app page's phone
+  assets/app/           960 px copies of the tour's room photos, for the app page's screens and phone interface
   assets/grain.png      film grain laid over the tour
   assets/tour/photos/, assets/tour/video/   full-size originals, not loaded by the site
   js/scene.js, js/vendor/three/, assets/textures/, assets/hdri/, assets/CREDITS.md
