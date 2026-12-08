@@ -1,6 +1,6 @@
 # Nivaas Smart Home
 
-A scroll-driven tour of a smart home (`index.html`), a products page (`products.html`), a page for each product (`product.html?id=lock`), and a page about controlling the house from the phone app from anywhere (`app.html`). The tour is built from AI-generated photos and video clips of a fictional villa (labelled "Illustrative images" on the page). Every page has two interfaces, one for laptops and one for phones (see [Two interfaces](#two-interfaces-laptops-and-phones)). Plain HTML, CSS and JS: no build step and no npm install.
+A scroll-driven tour of a smart home (`index.html`), a products page (`products.html`), a page for each product (`product.html?id=lock`), and a page about controlling the house from the phone app from anywhere (`app.html`). The tour is built from AI-generated photos and video clips of a fictional villa. Until 8 Dec 2026 the pictures were labelled "Illustrative image(s)" on the pages; Parth then asked for every such label to be removed (see [Product photos](#product-photos)). Every page has two interfaces, one for laptops and one for phones (see [Two interfaces](#two-interfaces-laptops-and-phones)). Plain HTML, CSS and JS: no build step and no npm install.
 
 ## Before the site goes live
 
@@ -11,7 +11,7 @@ A scroll-driven tour of a smart home (`index.html`), a products page (`products.
 5. **Watermark on the videos.** Every Google Flow clip carries a visible ✦ sparkle in its bottom-right corner (the photos do not). Decide whether to keep it or regenerate the clips on a plan without it. The site does not hide it.
 6. **Don't upload the originals.** `assets/tour/photos/` and `assets/tour/video/` hold the full-size originals (about 205 MB). The site only loads `assets/tour/web/`.
 7. **Who you are.** The page has no address, phone number, service area or About section yet. Visitors and search engines look for them.
-8. **The app's name.** The app page doesn't name the app or link to the App Store or Google Play, because we don't know which app the client's devices use. Its app screens are drawn in the site's own style and labelled "Illustrative screen and house". Once the client names the app, add its name and store links to `app.html`, and consider a real screenshot.
+8. **The app's name.** The app page doesn't name the app or link to the App Store or Google Play, because we don't know which app the client's devices use. Its app screens are drawn in the site's own style, not taken from a real app, and since 8 Dec 2026 they carry no label saying so. Once the client names the app, add its name and store links to `app.html`, and consider a real screenshot.
 9. **Leave unused files out of the upload:** `js/scene.js`, `js/vendor/`, `assets/textures/`, `assets/hdri/`, `assets/CREDITS.md`, the originals in `assets/tour/photos/` and `assets/tour/video/`, `concepts/` unless the photo concept is used, `assets/tour/web/photos/7-aerial-portrait.webp` (no longer used since the phone home became the photo walkthrough), and these web copies of the curtain photos, which the film doesn't use: `3-living-closed-off.webp`, `3-living-closed-on.webp`, `4-bedroom-closed-off.webp`, `4-bedroom-closed-on.webp` (the app page uses only their `-1920` copies), the 1080p light-switch and opening clips (`lights-*-1080.mp4`, `hero-1080.mp4`).
 10. **After any change to the CSS or JS,** raise the `?v=` number on its `<link>`/`<script>` in `index.html`, `products.html`, `product.html` and `app.html` so returning visitors get the new file.
 
@@ -19,7 +19,7 @@ A scroll-driven tour of a smart home (`index.html`), a products page (`products.
 
 At the client's request (8 Dec 2026) every page has a laptop interface and a different phone interface, not one layout that shrinks. Each page holds both: `.lap` for laptops and `.mob` for phones, and `css/style.css` shows one of them. Phones get the phone interface below 900 px wide. So do upright tablets, and landscape screens under 520 px tall, which are too short for the laptop layouts. `js/app.js`, `js/tour.js` and `js/walk.js` use the same sizes (`LAPTOP`). The pictures in the hidden interface are lazy-loaded, so they are never downloaded.
 
-- **On phones, every page:** the top bar shows only the name, and a tab bar along the bottom has Tour, Products, App (the current page is marked with an amber line) and an amber "Book a visit" button that opens WhatsApp. It replaces the old Menu button and the app page's WhatsApp bar.
+- **On phones, every page:** the top bar shows only the name, and a tab bar along the bottom has Tour, Products, App and a "Book a visit" button that opens WhatsApp. It replaces the old Menu button and the app page's WhatsApp bar. Since 8 Dec 2026 it is drawn to match the site rather than as a block of amber: the pages in small spaced capitals with the current one lit by a small glowing amber dot, like the light on a switch, and the button as a hairline amber frame with its words in the titles' italic serif. It is 61 px tall; the page's bottom padding and the phone walkthrough's height allow for that, so a change in its height goes in `css/style.css` in those places too.
 - **Home page.** Laptop: the house film (see [How the tour works](#how-the-tour-works)). Phone: the photo walkthrough (see [The phone tour](#the-phone-tour-the-photo-walkthrough)), with no film and no video. The products, the app band, how it works and the WhatsApp panel after the tour are shared by both interfaces.
 - **Products page.** Laptop: category tabs over a grid of cards. Phone: every product in one list of rows (picture, name, a line about it and two specs), grouped by category. A bar of the categories stays under the top bar, each jumping to its group, and the group on screen is outlined in it.
 - **Product page.** Laptop: the picture beside the details, then where it sits in the house, then more devices. Phone: the device's picture and its crop from the tour as two pictures you swipe, with dashes that follow, then the details, a card that opens the tour at its room, and more devices in a row that scrolls sideways.
@@ -68,7 +68,7 @@ The home page's nav shows the film's room names only from 1241 px wide; below th
 
 ## Product photos
 
-Each product's picture is `assets/tour/products/<id>.webp`, named after the product id (`lock`, `cam`, `switch`, `curtain`, `panel`, `strip`, `facade`, `cob`, `dimmer`, `hub`). They are AI-generated studio shots (750×500), so the products and product pages caption each one "Illustrative image" and the home page's preview says "Pictures are illustrative." To use a real photo, replace the file with one of the same name: shown at 3:2 (4:3 at the top of a product page on phones) and cropped to fill, so around 1500×1000 px with the product in the middle, WebP, under 200 KB.
+Each product's picture is `assets/tour/products/<id>.webp`, named after the product id (`lock`, `cam`, `switch`, `curtain`, `panel`, `strip`, `facade`, `cob`, `dimmer`, `hub`). They are AI-generated studio shots (750×500), not photos of the devices the client sells. Until 8 Dec 2026 the site captioned them "Illustrative image" and said "Pictures are illustrative." under the product rows; at Parth's request those labels were removed from every page, the photo walkthrough included, so nothing on the site now says the pictures are AI-made. Replacing them with real photos of the actual devices before launch matters more now. To use a real photo, replace the file with one of the same name: shown at 3:2 (4:3 at the top of a product page on phones) and cropped to fill, so around 1500×1000 px with the product in the middle, WebP, under 200 KB.
 
 ## Folder layout
 
@@ -86,7 +86,7 @@ nivaas-smart-home/
   assets/tour/PROMPTS.md  how the tour's photos and clips were generated
   assets/tour/web/      what the site loads: photos (WebP), clips (MP4, 1080p and 720p),
                         shop/ (crops from the tour photos: where each product sits, on its page)
-  assets/tour/products/ product pictures (illustrative), one per product id
+  assets/tour/products/ product pictures (AI-generated), one per product id
   assets/app/           960 px copies of the tour's room photos, for the app page's screens and phone interface
   assets/grain.png      film grain laid over the tour
   assets/tour/photos/, assets/tour/video/   full-size originals, not loaded by the site

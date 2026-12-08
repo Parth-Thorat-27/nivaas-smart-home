@@ -5,8 +5,9 @@ Flow** from those photos (Part 3). Save everything with the file names in the la
 Once they are in this folder, the site gets both versions (photo tour and video walkthrough)
 so you can choose one.
 
-The house is fictional, so the site will show a small "Illustrative images" note on the
-tour. That keeps customers from taking it for a home you have fitted.
+The house is fictional. The site showed a small "Illustrative images" note on the tour so
+customers would not take it for a home you have fitted; that note was removed on 8 Dec 2026
+at Parth's request.
 
 The plan limits and model names here come from Google's own pages, checked on
 3 December 2026 (links at the end). Google says limits change often, so check the settings
