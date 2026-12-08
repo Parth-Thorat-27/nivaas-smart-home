@@ -138,6 +138,17 @@ h2 em,h3 em{font-style:italic}
 .item h3{font-size:24px;line-height:1.1}
 .all{margin:64px 0 0;text-align:center}
 
+/* the main site's app page, in brief, over the garden at dusk */
+.away{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:min(80vh,820px);padding:150px var(--pad) clamp(56px,7vw,104px);border-top:1px solid var(--line);overflow:hidden}
+.away>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.away::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(to top,var(--bg) 0%,rgba(11,10,9,.82) 30%,rgba(11,10,9,.2) 66%,rgba(11,10,9,.6) 100%),
+  linear-gradient(to right,rgba(11,10,9,.6) 0%,rgba(11,10,9,0) 62%)}
+.away .in{width:100%;max-width:1320px;margin:0 auto}
+.away h2{font-size:clamp(48px,6.4vw,104px);max-width:12ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.away .d{margin:28px 0 36px;max-width:46ch;font-size:17px;color:var(--soft)}
+.away .credit{bottom:20px}
+
 /* "Not sure where to start?": the WhatsApp button, centred */
 .cta{padding:clamp(96px,12vw,170px) var(--pad);border-top:1px solid var(--line);text-align:center}
 .cta h2{font-size:clamp(48px,6.4vw,104px);max-width:14ch;margin:0 auto}
@@ -178,6 +189,11 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;paddin
   .item figure{margin-bottom:6px}
   .item h3{font-size:19px}
   .all{margin-top:40px}
+  .away{min-height:72svh;padding:120px 20px 56px}
+  .away h2{font-size:clamp(40px,11.4vw,54px)}
+  .away .d{margin:18px 0 28px;font-size:16px}
+  .away .btn{width:100%}
+  .away .credit{top:20px;bottom:auto;right:20px}
   footer{padding:36px 20px calc(36px + env(safe-area-inset-bottom))}
 }
 .still .frames,.still .pins,.still .lead,.still .grain,.still .pin::after{animation:none}
