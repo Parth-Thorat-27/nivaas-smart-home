@@ -1,8 +1,10 @@
 /* Nivaas Smart Home: products, the rooms' product lists, chapters, products page, product page,
-   the app page's two interfaces and scroll tracking. Shared by the home page (index.html, with the
-   house film), the products page (products.html), the product page (product.html?id=lock) and the
-   app page (app.html): each part runs only on the page that has its elements. The house film
-   itself is js/tour.js; it reads the scroll position through window.NV.
+   the app page and scroll tracking. Shared by the home page (index.html, with the house film), the
+   products page (products.html), the product page (product.html?id=lock) and the app page
+   (app.html): each part runs only on the page that has its elements. The house film itself is
+   js/tour.js; it reads the scroll position through window.NV.
+   Every page has two interfaces, one for laptops (.lap) and one for phones (.mob), and
+   css/style.css shows one of them. This file fills in and runs both.
    The site is a showcase: no prices, no cart and no enquiry form (the client's choice). Its one
    way to reach the business is a WhatsApp button (data-wa, below). */
 {
@@ -32,9 +34,13 @@ const tiles=list=>list.map(p=>`<a href="${page(p)}">${pic(p)}<span>${p.name}</sp
 // the film's rooms, in order; a room's arrival section on the home page is #s<number>
 const CHAPTERS=['Garden','Front door','Entrance','Living room','Bedroom','Washroom','Whole home'];
 const pad=n=>String(n).padStart(2,'0');
+// true when the laptop interface is the one on screen (the same sizes as css/style.css)
+const LAPTOP=matchMedia('(min-width: 900px) and (min-height: 520px)');
 
 // each room's products, listed beside its title in the film, each opening its product page
 $$('[data-prods]').forEach(c=>c.innerHTML='<p class="mph">In this room</p>'+c.dataset.prods.split(',').map(id=>{const p=byId(id);return `<a href="${page(p)}"><b>${p.name}</b><span aria-hidden="true">→</span></a>`}).join(''));
+// the same on phones, as small plates with the product's picture
+$$('[data-chips]').forEach(c=>c.innerHTML=c.dataset.chips.split(',').map(id=>{const p=byId(id);return `<a href="${page(p)}"><img src="assets/tour/products/${p.id}.webp" alt="" loading="lazy" width="750" height="500">${p.name}</a>`}).join(''));
 
 /* ---------- the film (home page) ---------- */
 const secs=$$('.sec');
@@ -50,12 +56,35 @@ if(chapters){
   chapters.innerHTML=CHAPTERS.map((c,i)=>`<button data-go="${i}">${c}</button>`).join('');
   chapters.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(arrival(+b.dataset.go))});
 }
-// Arriving from a product page's "See it in the tour" link (index.html#s3): the browser puts the
-// section's top under the nav, which is part-way into the walk from the room before. Move it to the
-// point where the room is at rest, once now and again when the page has loaded (the browser may
+// Arriving from a product page's "See it in the tour" link (index.html#s3). On laptops the browser
+// puts the section's top under the nav, which is part-way into the walk from the room before, so
+// move it to the point where the room is at rest. On phones the film is hidden, so open the same
+// room in the phone interface (#r3). Once now and again when the page has loaded (the browser may
 // scroll to the anchor again at that point).
-const linked=secs.findIndex(s=>'#'+s.id===location.hash);
-if(linked>=0){go(linked,true);addEventListener('load',()=>go(linked,true))}
+const hashRoom=(location.hash.match(/^#s(\d)$/)||[])[1];
+if(secs.length&&hashRoom!==undefined){
+  const open=()=>LAPTOP.matches?go(arrival(+hashRoom),true):$('#r'+hashRoom).scrollIntoView();
+  open();addEventListener('load',open);
+}
+
+/* ---------- home page, phones: each room's light switch ---------- */
+// A room starts dark, and its lights come on by themselves the first time most of it is on screen,
+// as they do in the film; after that the switch is the visitor's. Its photo pans across the room
+// only while the room is on screen.
+$$('.room .rv').forEach(rv=>{
+  const sw=rv.querySelector('.lsw');
+  if(!sw)return;   // the whole-home floor plan has no switch
+  let touched=false;
+  const set=on=>{rv.classList.toggle('lit',on);sw.setAttribute('aria-checked',on)};
+  sw.addEventListener('click',()=>{touched=true;set(sw.getAttribute('aria-checked')!=='true')});
+  const io=new IntersectionObserver(([e])=>{
+    if(!e.isIntersecting)return;
+    io.disconnect();
+    setTimeout(()=>{if(!touched)set(true)},500);
+  },{threshold:.6});
+  io.observe(rv);
+});
+{const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('near',e.isIntersecting)));$$('.rv').forEach(v=>io.observe(v))}
 
 // home page: every product in a row, each opening its product page
 const picks=$('#picks');
@@ -72,6 +101,27 @@ function renderShop(){
 }
 if(grid){tabs.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;renderShop()}});renderShop()}
 
+// Phones: every product in one list, grouped by category, as rows of picture, name, a line about it
+// and two of its specs. The bar of categories stays at the top; each jumps to its group, and the
+// group on screen is outlined in the bar.
+const mlist=$('#mlist');
+if(mlist){
+  const groups=cats.slice(1).map(c=>({c,id:'m-'+c.toLowerCase(),list:P.filter(p=>p.cat===c)}));
+  $('#chipbar').innerHTML=groups.map(g=>`<a href="#${g.id}">${g.c}<span>${g.list.length}</span></a>`).join('');
+  mlist.innerHTML=groups.map(g=>`<section class="cgroup" id="${g.id}" aria-labelledby="${g.id}-h"><h3 id="${g.id}-h">${g.c}</h3>`+
+    g.list.map(p=>`<a class="prow" href="${page(p)}"><img src="assets/tour/products/${p.id}.webp" alt="" loading="lazy" width="750" height="500"><div><b>${p.name}</b><span>${p.d}</span><em>${p.s.slice(0,2).map(x=>`<i>${x}</i>`).join(' · ')}</em></div></a>`).join('')+
+    '</section>').join('');
+  const marks=$$('#chipbar a'),bar=$('#chipbar');
+  // "on screen": crossing a line a little below the bars
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    marks.forEach(a=>a.classList.toggle('cur',a.hash==='#'+e.target.id));
+    const a=marks.find(a=>a.hash==='#'+e.target.id);
+    bar.scrollTo({left:a.offsetLeft-20,behavior:'smooth'});
+  }),{rootMargin:'-140px 0px -60% 0px'});
+  $$('.cgroup').forEach(g=>io.observe(g));
+}
+
 /* ---------- product page (product.html?id=lock) ---------- */
 const pd=$('#pd');
 if(pd){
@@ -82,8 +132,10 @@ if(pd){
     $('meta[name=description]').content=p.d;
     // more devices: others in the same category first, then the rest, four in all
     const more=[...P.filter(x=>x.cat===p.cat&&x!==p),...P.filter(x=>x.cat!==p.cat)].slice(0,4);
-    pd.innerHTML=`<article class="pd">
-      <figure class="ph"><img src="assets/tour/products/${p.id}.webp" alt="${p.name}" width="750" height="500"><figcaption>Illustrative image</figcaption></figure>
+    const room=CHAPTERS[p.room];
+    // Laptops: the picture beside the details, then where it sits in the house, then more devices.
+    pd.innerHTML=`<div class="lap"><article class="pd">
+      <figure class="ph"><img src="assets/tour/products/${p.id}.webp" alt="${p.name}" width="750" height="500" loading="lazy"><figcaption>Illustrative image</figcaption></figure>
       <div class="pdt">
         <p class="crumbs"><a href="products.html">Products</a><span aria-hidden="true">/</span>${p.cat}</p>
         <h1>${p.name}</h1>
@@ -93,8 +145,8 @@ if(pd){
       </div>
     </article>
     <section class="band where"><div class="inn">
-      <figure class="ph"><img src="assets/tour/web/shop/${p.id}.webp" alt="The ${p.name} in the ${CHAPTERS[p.room].toLowerCase()} of the illustrative house" loading="lazy" width="960" height="720"><figcaption>Illustrative image</figcaption></figure>
-      <div><p class="k"><span>${pad(p.room+1)}</span>${CHAPTERS[p.room]}</p>
+      <figure class="ph"><img src="assets/tour/web/shop/${p.id}.webp" alt="The ${p.name} in the ${room.toLowerCase()} of the illustrative house" loading="lazy" width="960" height="720"><figcaption>Illustrative image</figcaption></figure>
+      <div><p class="k"><span>${pad(p.room+1)}</span>${room}</p>
         <h2>${p.where}</h2>
         <p class="lede">See it in place in our walk through the house, with the rest of the room's devices.</p>
         <a class="btn ghost" href="index.html#s${p.room}">See it in the tour</a></div>
@@ -102,7 +154,27 @@ if(pd){
     <section class="band"><div class="inn">
       <div class="head"><h2 class="t">More <em>devices</em></h2><a class="all" href="products.html">All products <i aria-hidden="true">→</i></a></div>
       <div class="picks four">${tiles(more)}</div>
-    </div></section>`;
+    </div></section></div>
+    <div class="mob mpd">
+      <div class="gal" role="region" aria-label="Pictures of the ${p.name}" tabindex="0">
+        <figure><img src="assets/tour/products/${p.id}.webp" alt="${p.name}" loading="lazy" width="750" height="500"><figcaption><span>The device</span><span>Illustrative image</span></figcaption></figure>
+        <figure><img src="assets/tour/web/shop/${p.id}.webp" alt="The ${p.name} in the ${room.toLowerCase()} of the illustrative house" loading="lazy" width="960" height="720"><figcaption><span>In the house</span><span>Illustrative image</span></figcaption></figure>
+      </div>
+      <p class="dots" aria-hidden="true"><i class="on"></i><i></i></p>
+      <div class="mpt">
+        <p class="crumbs"><a href="products.html">Products</a><span aria-hidden="true">/</span>${p.cat}</p>
+        <h1>${p.name}</h1>
+        <p class="lede">${p.d}</p>
+        <h2 class="lbl">At a glance</h2>
+        <ul class="specs">${p.s.map(x=>`<li>${x}</li>`).join('')}</ul>
+        <a class="inh" href="index.html#s${p.room}"><p class="k"><span>${pad(p.room+1)}</span>${room}</p><b>${p.where}</b><span>See it in the tour <i aria-hidden="true">→</i></span></a>
+      </div>
+      <section class="mmore" aria-labelledby="mm-h"><div class="mh"><h2 id="mm-h">More <em>devices</em></h2><a class="all" href="products.html">All products <i aria-hidden="true">→</i></a></div>
+        <div class="picks">${tiles(more)}</div></section>
+    </div>`;
+    // phones: the dashes under the pictures follow the swipe
+    const gal=$('.gal'),dots=$$('.dots i');
+    gal.addEventListener('scroll',()=>{const i=Math.round(gal.scrollLeft/gal.clientWidth);dots.forEach((d,j)=>d.classList.toggle('on',i===j))},{passive:true});
   }
 }
 
@@ -210,13 +282,6 @@ if(lap){
   const pw=$('.pw');
   const fit=()=>pw.style.setProperty('--k',Math.min(1,(innerHeight-96)/pw.offsetHeight||1));
   addEventListener('resize',fit);fit();
-
-  // phones: the WhatsApp bar shows once the app part has scrolled away, and hides at the panel
-  const bar=$('#wabar');
-  let past=false,atPanel=false;
-  const bt=()=>bar.classList.toggle('show',past&&!atPanel);
-  new IntersectionObserver(([e])=>{past=!e.isIntersecting&&e.boundingClientRect.top<0;bt()}).observe($('#mdemo'));
-  new IntersectionObserver(([e])=>{atPanel=e.isIntersecting;bt()}).observe($('.cta'));
 }
 
 /* WhatsApp buttons: <a data-wa="message"> opens a chat with the business with the message already
@@ -227,13 +292,6 @@ $$('[data-wa]').forEach(a=>{
   if(/^\d{10,15}$/.test(waNumber))a.href=`https://wa.me/${waNumber}?text=${encodeURIComponent(a.dataset.wa)}`;
   else console.error('WhatsApp number missing or not digits only: fill in js/config.js');
 });
-
-/* phone menu: below 760 px the nav links fold into this button */
-const menuBtn=$('#menuBtn'),links=$('#links');
-const closeMenu=()=>{links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')};
-menuBtn.addEventListener('click',()=>menuBtn.setAttribute('aria-expanded',links.classList.toggle('open')));
-links.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 
 
 /* scroll progress through the film, as a section number: 3.5 = half way from section 3 to section 4 */

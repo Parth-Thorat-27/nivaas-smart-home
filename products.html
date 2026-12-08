@@ -19,14 +19,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.className = "js"</script>
 <!-- the same stylesheet and script as the other pages; raise ?v= on all four together -->
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body class="page">
 <a class="skip" href="#shop">Skip to the products</a>
 <nav id="nav" class="solid"><div class="in">
   <a class="logo" href="index.html">Nivaas</a>
   <div class="links" id="links"><a href="index.html">Home tour</a><a href="products.html" aria-current="page">Products</a><a href="app.html">Mobile app</a><a href="index.html#how">How it works</a></div>
-  <button class="menub" id="menuBtn" aria-controls="links" aria-expanded="false">Menu</button>
 </div></nav>
 
 <main id="main">
@@ -40,11 +39,20 @@
   <p class="credit">Illustrative image</p>
 </header>
 
-<!-- tabs and cards are filled in by js/app.js from its product list -->
+<!-- Two interfaces for the products (css/style.css shows one), both filled in by js/app.js from its
+     product list. Laptops: category tabs over a grid of cards. Phones: every product in one list of
+     rows, grouped by category, with a bar of the categories that stays at the top and jumps to each. -->
 <section class="band" id="shop" aria-labelledby="shop-h"><div class="inn">
   <h2 class="sr" id="shop-h">All products</h2>
-  <div class="tabs" id="tabs"></div>
-  <div class="grid" id="grid"></div>
+  <div class="lap">
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="mob mshop">
+    <nav class="chipbar" id="chipbar" aria-label="Categories"></nav>
+    <div id="mlist"></div>
+    <p class="note">Pictures are illustrative.</p>
+  </div>
   <noscript><p class="note">The product list needs JavaScript.</p></noscript>
 </div></section>
 
@@ -58,6 +66,9 @@
 
 </main>
 
+<!-- phones: the pages along the bottom of the screen, and the WhatsApp button -->
+<nav class="tabbar" aria-label="Pages"><a href="index.html">Tour</a><a href="products.html" aria-current="page">Products</a><a href="app.html">App</a><a class="visit" data-wa="Hello Nivaas, I would like to book a free home visit." target="_blank" rel="noopener">Book a visit</a></nav>
+
 <footer><div class="inn">
   <span class="fw">Nivaas</span>
   <span>Smart locks · Cameras · Switch panels · Curtains · Lighting</span>
@@ -67,6 +78,6 @@
 <!-- business settings: the WhatsApp number -->
 <script src="js/config.js?v=12"></script>
 <!-- products and menu (the same script as the home page; the film's parts stay idle here) -->
-<script src="js/app.js?v=13"></script>
+<script src="js/app.js?v=14"></script>
 </body>
 </html>

@@ -48,7 +48,6 @@ nav .in{display:flex;align-items:center;gap:28px;height:66px;padding:0 var(--pad
 .links{display:flex;gap:26px}
 .links a{text-decoration:none;font-size:13px;letter-spacing:.06em;color:rgba(243,238,230,.75);white-space:nowrap}
 .links a:hover{color:var(--ink)}
-.menub{display:none;border:1px solid rgba(243,238,230,.3);border-radius:2px;background:none;padding:7px 14px;min-height:38px;font-size:13px;letter-spacing:.06em}
 /* progress through the film: a hairline along the bottom of the nav */
 .prog{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--amber);transform-origin:left;transform:scaleX(0)}
 
@@ -192,23 +191,38 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .where .lede{margin:22px 0 34px}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--bg)}
-.head .all,.duo .all,.ch .all,.rc .all{display:inline-flex;gap:10px;align-items:center;min-height:44px;font-size:14px;letter-spacing:.04em;text-decoration:none;color:var(--soft)}
-.head .all:hover,.duo .all:hover,.ch .all:hover,.rc .all:hover{color:var(--ink)}
-.duo .all i,.ch .all i,.rc .all i{font-style:normal;transition:transform .25s,color .25s}
-.duo .all:hover i,.ch .all:hover i,.rc .all:hover i{transform:translateX(4px);color:var(--amber)}
+.head .all,.duo .all,.ch .all,.rc .all,.mh .all{display:inline-flex;gap:10px;align-items:center;min-height:44px;font-size:14px;letter-spacing:.04em;text-decoration:none;color:var(--soft)}
+.head .all:hover,.duo .all:hover,.ch .all:hover,.rc .all:hover,.mh .all:hover{color:var(--ink)}
+.duo .all i,.ch .all i,.rc .all i,.mh .all i{font-style:normal;transition:transform .25s,color .25s}
+.duo .all:hover i,.ch .all:hover i,.rc .all:hover i,.mh .all:hover i{transform:translateX(4px);color:var(--amber)}
 .picks.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 /* an unknown or missing ?id= */
 .none{display:grid;justify-items:start;gap:26px;min-height:70vh;align-content:center;padding:140px var(--pad) 96px;max-width:1480px;margin:0 auto}
 .none h1{font-size:clamp(44px,6vw,96px);max-width:14ch}
 
-/* ---------- app page (app.html): two interfaces for one house ---------- */
-/* Laptops get .lap; phones, and landscape screens too short for the pinned phone, get .mob and the
-   WhatsApp bar. */
-.mob,.wabar{display:none}
+/* ---------- two interfaces on every page: laptops and phones ---------- */
+/* Each page has a laptop interface (.lap) and a phone one (.mob), and the CSS shows one of them.
+   Phones, and landscape screens too short for the laptop layouts, get .mob, a top bar with just the
+   name, and the tab bar along the bottom in place of the links. js/app.js and js/tour.js use the
+   same sizes. */
+.mob,.tabbar{display:none}
 @media(max-width:899px),(max-height:519px){
   .lap{display:none}
-  .mob,.wabar{display:block}
+  .mob{display:block}
+  nav,nav.solid{background:var(--bg);border-bottom-color:var(--line)}
+  nav .in{height:58px;padding:0 20px}
+  .links,.chapters,.prog{display:none}
+  .tabbar{display:flex}
+  body{padding-bottom:calc(61px + env(safe-area-inset-bottom))}
+  /* the products page's category bar sits under the top bar: a category's heading lands below both */
+  html:has(#chipbar){scroll-padding-top:132px}
+  /* rows of products scroll sideways, a little over two at a time */
+  .picks,.picks.four{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(44%,240px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 8px;scrollbar-width:none}
+  .picks::-webkit-scrollbar{display:none}
+  .picks a{scroll-snap-align:start;font-size:13px}
 }
+
+/* ---------- app page (app.html): two interfaces for one house ---------- */
 
 /* a room's pictures, stacked; js/app.js fills them in and sets each layer's opacity from the switches */
 .view{position:absolute;inset:0;overflow:hidden;background:#000}
@@ -308,8 +322,8 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:46px;padding:8px 2px;border:0;border-top:1px solid var(--line);background:none;font-size:14px;text-align:left}
 .knob{position:relative;flex:none;width:46px;height:26px;border:1px solid rgba(243,238,230,.3);border-radius:5px;transition:border-color .3s}
 .knob::after{content:"";position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:3px;background:rgba(243,238,230,.45);transition:transform .3s,background .3s,box-shadow .3s}
-.row[aria-checked=true] .knob{border-color:rgba(242,180,106,.6)}
-.row[aria-checked=true] .knob::after{transform:translateX(20px);background:var(--amber);box-shadow:0 0 10px var(--amber)}
+[role=switch][aria-checked=true] .knob{border-color:rgba(242,180,106,.6)}
+[role=switch][aria-checked=true] .knob::after{transform:translateX(20px);background:var(--amber);box-shadow:0 0 10px var(--amber)}
 /* the front door: a padlock that glows when locked and lifts its shackle when unlocked */
 .lockv{position:relative;flex:none;width:128px;height:128px;margin:6px auto 0;border:1px solid var(--line);border-radius:50%;color:rgba(243,238,230,.7);transition:border-color .4s,box-shadow .4s,color .4s}
 .lockv.locked{border-color:rgba(242,180,106,.55);box-shadow:0 0 50px -10px rgba(242,180,106,.5);color:var(--amber)}
@@ -347,7 +361,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .stat b{font-weight:600}
 
 /* ---- phones: the page works like the app, with no drawn phone around it ---- */
-.mob{max-width:640px;margin:0 auto;padding-top:66px}
+.mob{max-width:640px;margin:0 auto;padding-top:58px}
 .mhead{padding:44px 20px 32px}
 .mhead h1{font-size:clamp(42px,12vw,58px);max-width:9ch}
 .mhead .lede{margin-top:16px;font-size:16px;color:var(--soft)}
@@ -381,10 +395,107 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .dlist b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
 .dlist i{font-style:normal;color:var(--mute)}
 .mdev .note{margin-top:20px}
-/* the WhatsApp button, kept at the bottom of the screen while the page scrolls (js/app.js) */
-.wabar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(11,10,9,0),rgba(11,10,9,.94) 35%);transform:translateY(110%);visibility:hidden;transition:transform .35s,visibility 0s .35s}
-.wabar.show{transform:none;visibility:visible;transition:transform .35s}
-.wabar .btn{width:100%}
+
+/* ---------- phones: the tab bar, on every page ---------- */
+/* the pages as words, the current one marked by an amber line, and the WhatsApp button in amber.
+   It is a <nav> like the top bar, so it undoes the top bar's top edge and border. */
+.tabbar{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:40;border-bottom:0;gap:4px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.tabbar a{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--mute);transition:color .25s}
+.tabbar a:hover,.tabbar a[aria-current=page]{color:var(--ink)}
+.tabbar a[aria-current=page]::before{content:"";position:absolute;top:-7px;left:20%;right:20%;height:2px;background:var(--amber)}
+.tabbar .visit{flex:1.6;margin-left:4px;border-radius:2px;background:var(--amber);color:var(--bg);letter-spacing:.06em}
+.tabbar .visit:hover{color:var(--bg)}
+
+/* ---------- home page, phones: the house room by room, each room's lights on a switch ---------- */
+.mhome{max-width:none;padding-top:0}
+/* the house from above at dusk, filling the first screen under the bar */
+.hh{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - 61px - env(safe-area-inset-bottom));padding:100px 20px 30px;overflow:hidden}
+.hh>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hh::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(to top,var(--bg) 0%,rgba(11,10,9,.8) 30%,rgba(11,10,9,0) 62%),
+  linear-gradient(to bottom,rgba(11,10,9,.6) 0%,rgba(11,10,9,0) 24%)}
+.hh h1{font-size:clamp(40px,11.4vw,64px);max-width:10ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hh .ld{margin:16px 0 0;max-width:34ch;font-size:16px;color:var(--soft)}
+.hh .cue{margin-top:22px}
+.hh .credit{top:70px;bottom:auto;right:20px}
+.rooms{max-width:640px;margin:0 auto}
+.room{padding-bottom:56px}
+/* A room's photo, 4:5. The photo is wider than the frame, so it pans slowly from one side of the
+   room to the other while it is on screen (--f: where it rests, 0 = left edge, 1 = right edge). The
+   lit photo lies over the dark one and fades in when the switch is on. */
+.rv{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
+.strip{position:absolute;top:0;left:0;height:100%;aspect-ratio:16/9;transform:translateX(calc(var(--f,.5) * -55%));animation:pan 28s ease-in-out calc(var(--f,.5) * -28s) infinite alternate paused}
+.rv.near .strip{animation-play-state:running}
+@keyframes pan{from{transform:translateX(0)}to{transform:translateX(-55%)}}
+.strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.js .rv:not(.lit) .strip .on{opacity:0}
+.strip .on{transition:opacity 1.3s ease}
+.rv::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(rgba(11,10,9,0),rgba(11,10,9,.7));pointer-events:none}
+.rv .il{position:absolute;z-index:1;left:14px;top:12px;margin:0;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,230,.78);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+/* the room's light switch: a black plate on the photo, its knob glowing amber when on */
+.lsw{position:absolute;z-index:2;right:14px;bottom:14px;display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 10px 8px 16px;border:1px solid rgba(243,238,230,.26);border-radius:8px;background:rgba(11,10,9,.86);font-size:13px;font-weight:600;transition:border-color .3s,transform .15s}
+.lsw[aria-checked=true]{border-color:rgba(242,180,106,.55)}
+.lsw:active{transform:scale(.97)}
+.rt{padding:24px 20px 0}
+.rt h2{font-size:clamp(32px,9vw,44px);max-width:13ch}
+.rt>p:not(.k):not(.chl){margin:12px 0 0;max-width:44ch;font-size:15px;color:var(--soft)}
+.chl{margin:24px 0 10px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+/* the room's devices: small plates that scroll sideways, each opening its product page */
+.chips{display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 16px 6px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg2);font-size:13px;font-weight:600;text-decoration:none;scroll-snap-align:start;transition:border-color .25s}
+.chips a:hover{border-color:rgba(243,238,230,.45)}
+.chips img{width:60px;height:40px;object-fit:cover;border-radius:3px}
+/* the whole home: the floor plan, shown whole */
+.rv.plan{aspect-ratio:16/9}
+.rv.plan img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv.plan .il{top:auto;bottom:12px}
+.rt .btn{width:100%;margin-top:26px}
+
+/* ---------- products page, phones: one list, grouped, with the categories in a bar ---------- */
+.mshop{padding-top:0}
+/* the categories stay under the top bar and jump to their group; the one on screen is outlined */
+.chipbar{position:sticky;top:58px;z-index:5;display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.chipbar::-webkit-scrollbar{display:none}
+.chipbar a{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid rgba(243,238,230,.2);border-radius:4px;font-size:13px;font-weight:600;text-decoration:none;color:var(--soft);transition:border-color .25s,color .25s}
+.chipbar a span{font-weight:500;color:var(--mute)}
+.chipbar a.cur{border-color:var(--amber);color:var(--ink)}
+.cgroup{padding-top:36px}
+.cgroup h3{margin-bottom:8px;font-size:clamp(32px,9vw,40px)}
+/* each product as a row: its picture, name, a line about it and two of its specs */
+.prow{display:grid;grid-template-columns:min(36%,180px) minmax(0,1fr);gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.prow img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.prow b{display:block;font:400 22px/1.1 var(--display)}
+.prow span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:13px;line-height:1.45;color:var(--mute)}
+.prow em{display:block;margin-top:8px;font-style:normal;font-size:12px;color:var(--amber)}
+.prow em i{font-style:normal;white-space:nowrap}
+.mshop .note{margin-top:22px}
+
+/* ---------- product page, phones: pictures to swipe, then the device ---------- */
+.mpd{padding-bottom:16px}
+/* the device, then where it sits in the house: one picture at a time, swiped sideways */
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{position:relative;margin:0;aspect-ratio:4/3;scroll-snap-align:start;background:var(--bg2)}
+.gal img{display:block;width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:14px;right:14px;bottom:12px;display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,230,.88);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.dots{display:flex;justify-content:center;gap:8px;margin:14px 0 0}
+.dots i{width:20px;height:2px;background:rgba(243,238,230,.25);transition:background .3s}
+.dots i.on{background:var(--amber)}
+.mpt{padding:18px 20px 0}
+.mpt h1{font-size:clamp(40px,11vw,54px);max-width:11ch}
+.mpt .lede{margin-top:14px;font-size:16px;color:var(--soft)}
+/* where it sits in the house, as one card that opens the tour at that room */
+.inh{display:block;margin-top:30px;padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);text-decoration:none;transition:border-color .25s}
+.inh:hover{border-color:rgba(243,238,230,.45)}
+.inh .k{margin-bottom:10px}
+.inh b{display:block;font:400 28px/1.1 var(--display)}
+.inh>span{display:flex;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
+.inh>span i{font-style:normal;color:var(--amber)}
+.mmore{padding:56px 0 8px}
+.mmore .mh{margin-bottom:20px}
+.mmore h2{font-size:clamp(34px,9.4vw,44px)}
+.mob .picks{margin:0;padding:0 20px 8px;scroll-padding:0 20px}
 
 /* how a tap reaches the house: three stops on a line, with a point of light running along it */
 .path{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin:0;padding:0;list-style:none}
@@ -435,14 +546,6 @@ footer .inn{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
   .duo .inn{grid-template-columns:1fr}
 }
 @media(max-width:760px){
-  nav .in{gap:10px;height:58px}
-  nav.solid,nav:has(.links.open){background:var(--bg)}
-  .logo{margin-right:auto}
-  .menub{display:block}
-  /* the menu fills the screen below the bar */
-  .links{display:none;position:fixed;top:58px;left:0;right:0;bottom:0;flex-direction:column;gap:0;padding:8px 20px calc(24px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);overflow:auto}
-  .links.open{display:flex}
-  .links a{padding:18px 0;font-family:var(--display);font-size:32px;line-height:1.1;letter-spacing:0;color:var(--ink);border-bottom:1px solid var(--line)}
   /* Phones: js/tour.js draws the picture as a frame at the top of the screen that fades into the
      page, and each section's words rest below it, fully on screen. The scrim only darkens the top
      of the picture under the bar. */
@@ -461,14 +564,8 @@ footer .inn{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
   .head{margin-bottom:32px}
   h2.t{font-size:clamp(40px,11.4vw,54px)}
   .lede{font-size:16px}
-  .tabs{gap:0 8px;justify-content:space-between;margin-bottom:36px}
-  .tab{letter-spacing:.1em}
-  .grid{gap:56px}
-  .card h3{font-size:28px}
-  /* the preview row scrolls sideways on a phone, a little over two products at a time */
-  .picks,.picks.four{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
-  .picks::-webkit-scrollbar{display:none}
-  .picks a{scroll-snap-align:start;font-size:13px}
+  /* the page's sides are 20 px here, so the product row reaches the edges by exactly that */
+  .picks,.picks.four{margin:0 -20px;padding:0 20px 8px;scroll-padding:0 20px}
   .more{margin-top:40px}
   .more .btn{width:100%}
   .phead{min-height:72svh;padding:120px 20px 48px}
@@ -477,22 +574,10 @@ footer .inn{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
   .phead .credit{top:66px;bottom:auto;right:20px}
   .away .btn{width:100%}
   .cta .lede{margin:16px auto 32px}
-  /* product page: the picture runs edge to edge under the bar, the words below it */
-  .pd{gap:28px;padding:58px 0 56px}
-  .pd .ph{aspect-ratio:4/3}
-  .pdt{padding:0 20px}
-  .pd h1{font-size:clamp(38px,10.6vw,50px)}
-  .pd .lede{margin-top:16px;font-size:16px}
   .lbl{margin-top:30px}
   .specs li{font-size:15px;padding:12px 0}
-  .where .btn{width:100%}
-  .where .inn{gap:28px}
-  .where h2{font-size:clamp(32px,9vw,42px)}
-  .where .lede{margin:14px 0 26px}
   .head .all{order:3}
   .none{padding:110px 20px 72px}
-  /* app page: the bar is 58 px here */
-  .mob{padding-top:58px}
   /* the line runs down the left, the point of light travelling from the phone to the house */
   .path{grid-template-columns:1fr;gap:36px;padding-left:34px}
   .path::before{left:5px;right:auto;top:6px;bottom:6px;width:1px;height:auto}
@@ -511,5 +596,12 @@ footer .inn{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
   .cue{display:none!important}
   .txt p{margin-top:12px}
   .k{margin-bottom:10px}
+}
+/* phones held sideways: a 4:5 room would be taller than the screen, so the rooms are shown whole */
+@media(max-height:519px){
+  .rv{aspect-ratio:16/9}
+  .strip{transform:none;animation:none}
+  /* narrow enough that a 16:9 room fits between the top bar and the tab bar */
+  .rooms{max-width:calc((100svh - 130px) * 16 / 9)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

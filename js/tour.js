@@ -14,8 +14,13 @@
    - At rest on a beat, the sharp photo is shown (lit or dark).
    Where video can't be used (reduced motion asked for, no H.264 decoder, a clip still loading)
    the same moments are shown as crossfades between the photos.
-   Scroll progress and the sections come from window.NV (js/app.js). */
-(() => {
+   Scroll progress and the sections come from window.NV (js/app.js).
+   The film is the home page's laptop interface. Phones get their own (.mob in index.html) and never
+   load the film's photos or clips: it starts only once the window is laptop-sized, the same sizes
+   as css/style.css. */
+{
+const LAPTOP = matchMedia('(min-width: 900px) and (min-height: 520px)');
+const film = () => {
 const NV = window.NV, {getF, secs} = NV;
 const BASE = 'assets/tour/web/';
 const ASPECT = 16 / 9; // every photo and clip; the photos were cropped to match Flow's framing
@@ -273,4 +278,9 @@ new ResizeObserver(resize).observe(stage); // the picture area changes size with
 new ResizeObserver(() => { measureBands(); draw() }).observe(document.querySelector('.story'));
 addEventListener('scroll', () => { scrolled = true; draw() }, {passive: true});
 document.querySelectorAll('.panel').forEach(p => p.addEventListener('transitionend', draw));
-})();
+};
+if (LAPTOP.matches) film();
+else LAPTOP.addEventListener('change', function start(e) {
+  if (e.matches) { LAPTOP.removeEventListener('change', start); film(); }
+});
+}

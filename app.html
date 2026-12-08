@@ -19,14 +19,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.className = "js"</script>
 <!-- the same stylesheet and script as the other pages; raise ?v= on all four together -->
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body class="page">
 <a class="skip" href="#main">Skip to the page</a>
 <nav id="nav" class="solid"><div class="in">
   <a class="logo" href="index.html">Nivaas</a>
   <div class="links" id="links"><a href="index.html">Home tour</a><a href="products.html">Products</a><a href="app.html" aria-current="page">Mobile app</a><a href="index.html#how">How it works</a></div>
-  <button class="menub" id="menuBtn" aria-controls="links" aria-expanded="false">Menu</button>
 </div></nav>
 
 <main id="main">
@@ -308,9 +307,8 @@
 
 </main>
 
-<!-- phones only: the same WhatsApp button, kept at the bottom of the screen once the app part has
-     scrolled away, until the panel above is in view (js/app.js) -->
-<div class="wabar" id="wabar"><a class="btn" data-wa="Hello Nivaas, I would like to book a free home visit." target="_blank" rel="noopener">Book a free home visit</a></div>
+<!-- phones: the pages along the bottom of the screen, and the WhatsApp button -->
+<nav class="tabbar" aria-label="Pages"><a href="index.html">Tour</a><a href="products.html">Products</a><a href="app.html" aria-current="page">App</a><a class="visit" data-wa="Hello Nivaas, I would like to book a free home visit." target="_blank" rel="noopener">Book a visit</a></nav>
 
 <footer><div class="inn">
   <span class="fw">Nivaas</span>
@@ -321,6 +319,6 @@
 <!-- business settings: the WhatsApp number -->
 <script src="js/config.js?v=12"></script>
 <!-- the app page's two interfaces and the menu (the same script as the other pages) -->
-<script src="js/app.js?v=13"></script>
+<script src="js/app.js?v=14"></script>
 </body>
 </html>

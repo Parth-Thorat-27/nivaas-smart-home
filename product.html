@@ -15,19 +15,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.className = "js"</script>
 <!-- the same stylesheet and script as the other pages; raise ?v= on all four together -->
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body class="page">
 <a class="skip" href="#pd">Skip to the product</a>
 <nav id="nav" class="solid"><div class="in">
   <a class="logo" href="index.html">Nivaas</a>
   <div class="links" id="links"><a href="index.html">Home tour</a><a href="products.html">Products</a><a href="app.html">Mobile app</a><a href="index.html#how">How it works</a></div>
-  <button class="menub" id="menuBtn" aria-controls="links" aria-expanded="false">Menu</button>
 </div></nav>
 
+<!-- js/app.js writes both interfaces here: on laptops the picture beside the details, then where it
+     sits in the house; on phones the pictures to swipe, then the details (css/style.css shows one) -->
 <main id="main">
   <div id="pd"><noscript><div class="none"><h1>This page needs <em>JavaScript</em></h1><a class="btn" href="index.html">Back to the home tour</a></div></noscript></div>
 </main>
+
+<!-- phones: the pages along the bottom of the screen, and the WhatsApp button -->
+<nav class="tabbar" aria-label="Pages"><a href="index.html">Tour</a><a href="products.html">Products</a><a href="app.html">App</a><a class="visit" data-wa="Hello Nivaas, I would like to book a free home visit." target="_blank" rel="noopener">Book a visit</a></nav>
 
 <footer><div class="inn">
   <span class="fw">Nivaas</span>
@@ -35,6 +39,8 @@
   <span>© 2026 Nivaas Smart Home</span>
 </div></footer>
 
-<script src="js/app.js?v=13"></script>
+<!-- business settings: the WhatsApp number, for the tab bar's button on phones -->
+<script src="js/config.js?v=12"></script>
+<script src="js/app.js?v=14"></script>
 </body>
 </html>
