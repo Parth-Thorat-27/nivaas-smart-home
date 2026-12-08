@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.className = "js"</script>
 <!-- the same stylesheet and script as the other pages; raise ?v= on all four together -->
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=13">
 </head>
 <body class="page">
 <a class="skip" href="#main">Skip to the page</a>
@@ -30,79 +30,253 @@
 </div></nav>
 
 <main id="main">
-<!-- The living room behind a drawn phone. The phone's switches change the pictures (js/app.js):
-     the room's lights and curtains, and the porch light in its front-door camera. It shows the idea,
-     not the real app's screens, so it is labelled as an illustration. -->
-<header class="ahero">
-  <div class="abg" aria-hidden="true">
-    <img data-bg="open-off" class="show" src="assets/tour/web/photos/3-living-off-1920.webp" alt="" width="1920" height="1080" fetchpriority="high">
-    <img data-bg="open-on" src="assets/tour/web/photos/3-living-on-1920.webp" alt="" width="1920" height="1080">
-    <img data-bg="closed-off" src="assets/tour/web/photos/3-living-closed-off-1920.webp" alt="" width="1920" height="1080">
-    <img data-bg="closed-on" src="assets/tour/web/photos/3-living-closed-on-1920.webp" alt="" width="1920" height="1080">
+<!-- Two interfaces for one illustrative house (the client's request, 8 Dec 2026). Laptops get .lap:
+     the rooms fill the screen, a drawn phone stays pinned on the right, and each scroll step turns it
+     to one of the app's screens. Phones get .mob: no drawn phone, because the visitor is already
+     holding one, so the page itself works like the app. css/style.css shows one or the other. Both
+     run on the same switches in js/app.js, which also fills every [data-view] with that room's
+     pictures. Nothing here names the real app or shows its real screens: both are illustrations. -->
+
+<!-- ================= laptop: the rooms, with a pinned phone ================= -->
+<div class="lap" id="lap">
+  <div class="lpin">
+    <!-- the room behind the phone, one per scroll step (data-bg on each step below) -->
+    <div class="lbg" aria-hidden="true">
+      <div class="view on" data-bg="living" data-view="living" data-big></div>
+      <div class="view" data-bg="door" data-view="door" data-big></div>
+      <div class="view" data-bg="garden" data-view="garden" data-big></div>
+      <div class="view" data-bg="bedroom" data-view="bedroom" data-big></div>
+      <div class="view" data-bg="washroom" data-view="washroom" data-big></div>
+      <div class="mosaic" data-bg="home">
+        <div class="view" data-view="door"><span class="tag">Front door</span></div>
+        <div class="view" data-view="living"><span class="tag">Living room</span></div>
+        <div class="view" data-view="bedroom"><span class="tag">Bedroom</span></div>
+        <div class="view" data-view="washroom"><span class="tag">Washroom</span></div>
+      </div>
+    </div>
+    <div class="lside"><div class="pw">
+      <div class="phone" id="ldemo" role="group" aria-label="A drawn phone with the app. Its switches change the pictures."><div class="scr">
+
+        <div class="pane on" data-pane="0">
+          <div class="ah"><b>Home</b><span class="onl">Online · you are away</span></div>
+          <figure class="cam"><div class="view" data-view="door"></div><figcaption><b>Front door</b><span class="live">Live</span></figcaption></figure>
+          <div class="tiles">
+            <button class="tile" role="switch" aria-checked="false" data-sw="porch"><i class="led" aria-hidden="true"></i><b>Porch light</b><span aria-hidden="true" data-say="porch" data-yes="On" data-no="Off">Off</span></button>
+            <button class="tile" role="switch" aria-checked="false" data-sw="living"><i class="led" aria-hidden="true"></i><b>Living room lights</b><span aria-hidden="true" data-say="living" data-yes="{n}%" data-no="Off">Off</span></button>
+            <button class="tile" role="switch" aria-checked="true" data-sw="lcurt" aria-label="Curtains open"><i class="led" aria-hidden="true"></i><b>Curtains</b><span aria-hidden="true" data-say="lcurt" data-yes="Open" data-no="Closed">Open</span></button>
+            <button class="tile" role="switch" aria-checked="true" data-sw="lock" aria-label="Front door locked"><i class="led" aria-hidden="true"></i><b>Front door</b><span aria-hidden="true" data-say="lock" data-yes="Locked" data-no="Unlocked">Locked</span></button>
+          </div>
+          <div class="scn"><p>Scenes</p><div><button data-scene="home">Welcome home</button><button data-scene="night">Good night</button></div></div>
+        </div>
+
+        <div class="pane" data-pane="1">
+          <div class="ah"><b>Front door</b><span class="onl">Online</span></div>
+          <div class="lockv" data-class="locked:lock" aria-hidden="true"><i class="shackle"></i><i class="body"></i></div>
+          <p class="lockst" data-say="lock" data-yes="Locked" data-no="Unlocked">Locked</p>
+          <button class="big" data-flip="lock"><span data-say="lock" data-yes="Unlock the door" data-no="Lock the door">Unlock the door</span></button>
+          <button class="big ghost" data-act="code">Share a one-time code</button>
+          <p class="msg" data-msg="code" aria-live="polite"></p>
+          <button class="row" role="switch" aria-checked="false" data-sw="porch"><span>Porch light</span><i class="knob" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="pane" data-pane="2">
+          <div class="ah"><b>Outside</b><span class="live">Live</span></div>
+          <figure class="cam tall"><div class="view" data-view="door"></div>
+            <div class="talk" data-if="talk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>Talking</span></div>
+            <figcaption><b>Front door camera</b></figcaption></figure>
+          <button class="big" aria-pressed="false" data-flip="talk">Talk through the camera</button>
+          <button class="row" role="switch" aria-checked="false" data-sw="porch"><span>Porch light</span><i class="knob" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="pane" data-pane="3">
+          <div class="ah"><b>Living room</b><span data-say="living" data-yes="Lights {n}%" data-no="Lights off">Lights off</span></div>
+          <figure class="cam"><div class="view" data-view="living"></div></figure>
+          <label class="dimw"><span>Brightness</span><input type="range" class="dim" min="0" max="100" value="0" data-dim="living"></label>
+          <button class="row" role="switch" aria-checked="false" data-sw="living"><span>Lights</span><i class="knob" aria-hidden="true"></i></button>
+          <button class="row" role="switch" aria-checked="true" data-sw="lcurt"><span>Curtains open</span><i class="knob" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="pane" data-pane="4">
+          <div class="ah"><b>Bedroom</b><span data-say="bcurt" data-yes="Curtains open" data-no="Curtains closed">Curtains open</span></div>
+          <div class="win open" data-class="open:bcurt" aria-hidden="true"><i></i><i></i></div>
+          <div class="pair"><button class="big ghost" aria-pressed="true" data-set="bcurt:true">Open</button><button class="big ghost" aria-pressed="false" data-set="bcurt:false">Close</button></div>
+          <button class="row" role="switch" aria-checked="true" data-sw="sunrise"><span>Open at sunrise</span><i class="knob" aria-hidden="true"></i></button>
+          <button class="row" role="switch" aria-checked="true" data-sw="sunset"><span>Close at sunset</span><i class="knob" aria-hidden="true"></i></button>
+          <button class="row" role="switch" aria-checked="false" data-sw="bed"><span>Bedroom lights</span><i class="knob" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="pane" data-pane="5">
+          <div class="ah"><b>Before you arrive</b></div>
+          <figure class="cam"><div class="view" data-view="washroom"></div><figcaption><b>Washroom</b></figcaption></figure>
+          <div class="tiles">
+            <button class="tile" role="switch" aria-checked="false" data-sw="geyser"><i class="led" aria-hidden="true"></i><b>Geyser</b><span aria-hidden="true" data-say="geyser" data-yes="On" data-no="Off">Off</span></button>
+            <button class="tile" role="switch" aria-checked="false" data-sw="ac"><i class="led" aria-hidden="true"></i><b>AC</b><span aria-hidden="true" data-say="ac" data-yes="On" data-no="Off">Off</span></button>
+          </div>
+          <button class="row" role="switch" aria-checked="false" data-sw="wash"><span>Washroom lights</span><i class="knob" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="pane" data-pane="6">
+          <div class="ah"><b>Scenes</b><span>Whole home</span></div>
+          <button class="scene" data-scene="home"><b>Welcome home</b><span>Porch, living-room and bedroom lights on, curtains open</span><i aria-hidden="true">Done</i></button>
+          <button class="scene" data-scene="night"><b>Good night</b><span>Every light off, curtains closed</span><i aria-hidden="true">Done</i></button>
+          <p class="sub">Right now</p>
+          <ul class="stat">
+            <li><span>Porch light</span><b data-say="porch" data-yes="On" data-no="Off">Off</b></li>
+            <li><span>Living room</span><b data-say="living" data-yes="{n}%" data-no="Off">Off</b></li>
+            <li><span>Bedroom</span><b data-say="bed" data-yes="On" data-no="Off">Off</b></li>
+            <li><span>Washroom</span><b data-say="wash" data-yes="On" data-no="Off">Off</b></li>
+            <li><span>Curtains</span><b data-say="lcurt" data-yes="Open" data-no="Closed">Open</b></li>
+          </ul>
+        </div>
+
+      </div></div>
+      <p class="ill">Illustrative screen and house</p>
+    </div></div>
   </div>
-  <div class="atxt">
+
+  <!-- the steps scroll up over the pinned rooms; each turns the phone to its screen (data-pane) and
+       the background to its room (data-bg) -->
+  <div class="lch">
+    <section class="ch" data-pane="0" data-bg="living"><div class="txt">
+      <p class="k">The app</p>
+      <h1>Your whole home, <em>wherever you are</em></h1>
+      <p>Lock the door, watch the cameras, switch the lights and draw the curtains from one app on your phone, whether you are in the next room or another country.</p>
+      <p class="hint">Try it: tap a switch on the phone</p>
+    </div></section>
+    <section class="ch" data-pane="1" data-bg="door"><div class="txt">
+      <p class="k"><span>01</span>Front door</p>
+      <h2>Let someone <em>in</em></h2>
+      <p>Unlock the door from the app for family or a delivery, or share a one-time code with a visitor.</p>
+      <a class="all" href="product.html?id=lock">Smart Door Lock <i aria-hidden="true">→</i></a>
+    </div></section>
+    <section class="ch" data-pane="2" data-bg="garden"><div class="txt">
+      <p class="k"><span>02</span>Outside</p>
+      <h2>See who is <em>there</em></h2>
+      <p>Watch the cameras live and talk through them, with colour night vision after dark.</p>
+      <a class="all" href="product.html?id=cam">Smart Camera 2K <i aria-hidden="true">→</i></a>
+    </div></section>
+    <section class="ch" data-pane="3" data-bg="living"><div class="txt">
+      <p class="k"><span>03</span>Every room</p>
+      <h2>Set the <em>lights</em></h2>
+      <p>Switch any light on or off, dim it, or take it from warm white to daylight.</p>
+      <a class="all" href="product.html?id=cob">Smart COB Light <i aria-hidden="true">→</i></a>
+    </div></section>
+    <section class="ch" data-pane="4" data-bg="bedroom"><div class="txt">
+      <p class="k"><span>04</span>Bedroom</p>
+      <h2>Open the <em>curtains</em></h2>
+      <p>Open or close them from the app, or let them open at sunrise and close at sunset.</p>
+      <a class="all" href="product.html?id=curtain">Smart Curtain <i aria-hidden="true">→</i></a>
+    </div></section>
+    <section class="ch" data-pane="5" data-bg="washroom"><div class="txt">
+      <p class="k"><span>05</span>Geyser and AC</p>
+      <h2>Ready when you <em>arrive</em></h2>
+      <p>Switch the geyser on from the app on your way home, or the AC before you walk in.</p>
+      <a class="all" href="product.html?id=switch">Smart Switch Module Panel <i aria-hidden="true">→</i></a>
+    </div></section>
+    <section class="ch" data-pane="6" data-bg="home"><div class="txt">
+      <p class="k"><span>06</span>Whole home</p>
+      <h2>One tap for <em>everything</em></h2>
+      <p>Scenes set many devices at once: every light off and the curtains closed for the night, or the house lit up for your arrival.</p>
+      <a class="all" href="product.html?id=hub">Nivaas Hub <i aria-hidden="true">→</i></a>
+    </div></section>
+  </div>
+</div>
+
+<!-- ================= phone: the page works like the app ================= -->
+<div class="mob">
+  <header class="mhead">
     <p class="k">The app</p>
     <h1>Your whole home, <em>wherever you are</em></h1>
-    <p class="lede">Lock and unlock the door, watch the cameras, switch the lights and draw the curtains from one app on your phone, whether you are in the next room or another country.</p>
-    <p class="hint">Try it: tap a switch</p>
-  </div>
-  <div class="demo" id="demo" role="group" aria-label="A drawn phone with the app. Its switches change the pictures.">
-    <div class="phone"><div class="scr">
-      <div class="ah"><b>Home</b><span>Online · you are away</span></div>
-      <figure class="cam">
-        <img data-cam="off" class="show" src="assets/app/door-off.webp" alt="" width="720" height="405">
-        <img data-cam="on" src="assets/app/door-on.webp" alt="" width="720" height="405">
-        <figcaption><b>Front door</b><span class="live">Live</span></figcaption>
-      </figure>
-      <div class="tiles">
-        <button class="tile" role="switch" aria-checked="false" data-sw="porch" data-on="On" data-off="Off"><i class="led" aria-hidden="true"></i><b>Porch light</b><span aria-hidden="true">Off</span></button>
-        <button class="tile" role="switch" aria-checked="false" data-sw="living" data-on="On" data-off="Off"><i class="led" aria-hidden="true"></i><b>Living room lights</b><span aria-hidden="true">Off</span></button>
-        <button class="tile" role="switch" aria-checked="true" data-sw="curtains" data-on="Open" data-off="Closed" aria-label="Curtains open"><i class="led" aria-hidden="true"></i><b>Curtains</b><span aria-hidden="true">Open</span></button>
-        <button class="tile" role="switch" aria-checked="true" data-sw="lock" data-on="Locked" data-off="Unlocked" aria-label="Front door locked"><i class="led" aria-hidden="true"></i><b>Front door</b><span aria-hidden="true">Locked</span></button>
-      </div>
-      <div class="scn"><p>Scenes</p><div>
-        <button data-scene="home">Welcome home</button>
-        <button data-scene="night">Good night</button>
-      </div></div>
-    </div></div>
-    <p class="ill">Illustrative screen</p>
-  </div>
-  <p class="credit">Illustrative images</p>
-</header>
+    <p class="lede">Lock the door, watch the cameras and switch the lights from your phone, in the next room or another country. Try it on the house below.</p>
+  </header>
 
-<!-- what the app does, device by device; only what each device's own page says it can do -->
-<section class="band" id="do" aria-labelledby="do-h"><div class="inn">
-  <div class="head"><h2 class="t" id="do-h">From the next room <em>or another country</em></h2>
-  <p class="lede">Every device we fit is paired to the same app, so one phone runs the whole house.</p></div>
-  <div class="grid three">
-    <article class="card"><figure class="ph"><img src="assets/tour/products/lock.webp" alt="" loading="lazy" width="750" height="500"><figcaption>Illustrative image</figcaption></figure>
-      <p class="cat">Front door</p><h3>Let someone in</h3>
-      <p>Unlock the door from the app for family or a delivery, or send a visitor a one-time code.</p>
-      <a class="go" href="product.html?id=lock">Smart Door Lock <i aria-hidden="true">→</i></a></article>
-    <article class="card"><figure class="ph"><img src="assets/tour/products/cam.webp" alt="" loading="lazy" width="750" height="500"><figcaption>Illustrative image</figcaption></figure>
-      <p class="cat">Outside</p><h3>See who is there</h3>
-      <p>Watch the cameras live and talk through them, with colour night vision after dark.</p>
-      <a class="go" href="product.html?id=cam">Smart Camera 2K <i aria-hidden="true">→</i></a></article>
-    <article class="card"><figure class="ph"><img src="assets/tour/products/cob.webp" alt="" loading="lazy" width="750" height="500"><figcaption>Illustrative image</figcaption></figure>
-      <p class="cat">Every room</p><h3>Set the lights</h3>
-      <p>Switch any light on or off, dim it, or take it from warm white to daylight.</p>
-      <a class="go" href="product.html?id=cob">Smart COB Light <i aria-hidden="true">→</i></a></article>
-    <article class="card"><figure class="ph"><img src="assets/tour/products/curtain.webp" alt="" loading="lazy" width="750" height="500"><figcaption>Illustrative image</figcaption></figure>
-      <p class="cat">Bedroom</p><h3>Open the curtains</h3>
-      <p>Open or close them from the app, or let them open at sunrise and close at sunset.</p>
-      <a class="go" href="product.html?id=curtain">Smart Curtain <i aria-hidden="true">→</i></a></article>
-    <article class="card"><figure class="ph"><img src="assets/tour/products/switch.webp" alt="" loading="lazy" width="750" height="500"><figcaption>Illustrative image</figcaption></figure>
-      <p class="cat">Geyser and AC</p><h3>Ready when you arrive</h3>
-      <p>Switch the geyser on from the app on your way home, or the AC before you walk in.</p>
-      <a class="go" href="product.html?id=switch">Smart Switch Module Panel <i aria-hidden="true">→</i></a></article>
-    <article class="card"><figure class="ph"><img src="assets/tour/products/hub.webp" alt="" loading="lazy" width="750" height="500"><figcaption>Illustrative image</figcaption></figure>
-      <p class="cat">Whole home</p><h3>One tap for everything</h3>
-      <p>Scenes set many devices at once: every light off and the curtains closed for the night, or the house lit up for your arrival.</p>
-      <a class="go" href="product.html?id=hub">Nivaas Hub <i aria-hidden="true">→</i></a></article>
-  </div>
-</div></section>
+  <section class="mapp" id="mdemo" aria-labelledby="mapp-h">
+    <div class="ah"><h2 id="mapp-h">Home</h2><span class="onl">Online · you are away</span></div>
+    <div class="mosaic" aria-hidden="true">
+      <div class="view" data-view="door"><span class="tag">Front door</span></div>
+      <div class="view" data-view="living"><span class="tag">Living room</span></div>
+      <div class="view" data-view="bedroom"><span class="tag">Bedroom</span></div>
+      <div class="view" data-view="washroom"><span class="tag">Washroom</span></div>
+    </div>
+    <div class="tiles six">
+      <button class="tile" role="switch" aria-checked="false" data-sw="porch"><i class="led" aria-hidden="true"></i><b>Porch light</b><span aria-hidden="true" data-say="porch" data-yes="On" data-no="Off">Off</span></button>
+      <button class="tile" role="switch" aria-checked="false" data-sw="living" aria-label="Living room lights"><i class="led" aria-hidden="true"></i><b>Living room</b><span aria-hidden="true" data-say="living" data-yes="{n}%" data-no="Off">Off</span></button>
+      <button class="tile" role="switch" aria-checked="false" data-sw="bed" aria-label="Bedroom lights"><i class="led" aria-hidden="true"></i><b>Bedroom</b><span aria-hidden="true" data-say="bed" data-yes="On" data-no="Off">Off</span></button>
+      <button class="tile" role="switch" aria-checked="false" data-sw="wash" aria-label="Washroom lights"><i class="led" aria-hidden="true"></i><b>Washroom</b><span aria-hidden="true" data-say="wash" data-yes="On" data-no="Off">Off</span></button>
+      <button class="tile" role="switch" aria-checked="true" data-sw="lcurt" aria-label="Curtains open"><i class="led" aria-hidden="true"></i><b>Curtains</b><span aria-hidden="true" data-say="lcurt" data-yes="Open" data-no="Closed">Open</span></button>
+      <button class="tile" role="switch" aria-checked="true" data-sw="lock" aria-label="Front door locked"><i class="led" aria-hidden="true"></i><b>Front door</b><span aria-hidden="true" data-say="lock" data-yes="Locked" data-no="Unlocked">Locked</span></button>
+    </div>
+    <div class="scn"><p>Scenes</p><div><button data-scene="home">Welcome home</button><button data-scene="night">Good night</button></div></div>
+    <p class="ill">Illustrative screen and house</p>
+  </section>
 
-<!-- how a tap in another city reaches the house: a point of light runs along the line -->
+  <section class="mrooms" aria-labelledby="mrooms-h">
+    <div class="mh"><h2 id="mrooms-h">Room <em>by room</em></h2><p aria-hidden="true">Swipe</p></div>
+    <div class="swipe">
+      <article class="rc" aria-label="Living room">
+        <div class="view" data-view="living"><span class="tag">Living room</span></div>
+        <div class="in">
+          <label class="dimw"><span>Brightness <b data-say="living" data-yes="{n}%" data-no="off">off</b></span><input type="range" class="dim" min="0" max="100" value="0" data-dim="living"></label>
+          <button class="row" role="switch" aria-checked="true" data-sw="lcurt"><span>Curtains open</span><i class="knob" aria-hidden="true"></i></button>
+          <a class="all" href="product.html?id=cob">Smart COB Light <i aria-hidden="true">→</i></a>
+        </div>
+      </article>
+      <article class="rc" aria-label="Front door">
+        <div class="view" data-view="door"><span class="tag">Front door</span></div>
+        <div class="in">
+          <p class="lockst"><i class="led" data-class="on:lock" aria-hidden="true"></i><span data-say="lock" data-yes="Locked" data-no="Unlocked">Locked</span></p>
+          <button class="big" data-flip="lock"><span data-say="lock" data-yes="Unlock the door" data-no="Lock the door">Unlock the door</span></button>
+          <button class="big ghost" data-act="code">Share a one-time code</button>
+          <p class="msg" data-msg="code" aria-live="polite"></p>
+          <button class="row" role="switch" aria-checked="false" data-sw="porch"><span>Porch light</span><i class="knob" aria-hidden="true"></i></button>
+          <a class="all" href="product.html?id=lock">Smart Door Lock <i aria-hidden="true">→</i></a>
+        </div>
+      </article>
+      <article class="rc" aria-label="Outside camera">
+        <div class="view" data-view="garden"><span class="tag">Outside</span><span class="live">Live</span>
+          <div class="talk" data-if="talk" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>Talking</span></div></div>
+        <div class="in">
+          <button class="big" aria-pressed="false" data-flip="talk">Talk through the camera</button>
+          <a class="all" href="product.html?id=cam">Smart Camera 2K <i aria-hidden="true">→</i></a>
+        </div>
+      </article>
+      <article class="rc" aria-label="Bedroom">
+        <div class="view" data-view="bedroom"><span class="tag">Bedroom</span></div>
+        <div class="in">
+          <div class="pair"><button class="big ghost" aria-pressed="true" data-set="bcurt:true">Open</button><button class="big ghost" aria-pressed="false" data-set="bcurt:false">Close</button></div>
+          <button class="row" role="switch" aria-checked="true" data-sw="sunrise"><span>Open at sunrise</span><i class="knob" aria-hidden="true"></i></button>
+          <button class="row" role="switch" aria-checked="true" data-sw="sunset"><span>Close at sunset</span><i class="knob" aria-hidden="true"></i></button>
+          <button class="row" role="switch" aria-checked="false" data-sw="bed"><span>Bedroom lights</span><i class="knob" aria-hidden="true"></i></button>
+          <a class="all" href="product.html?id=curtain">Smart Curtain <i aria-hidden="true">→</i></a>
+        </div>
+      </article>
+      <article class="rc" aria-label="Washroom, geyser and AC">
+        <div class="view" data-view="washroom"><span class="tag">Washroom</span></div>
+        <div class="in">
+          <button class="row" role="switch" aria-checked="false" data-sw="geyser"><span>Geyser</span><i class="knob" aria-hidden="true"></i></button>
+          <button class="row" role="switch" aria-checked="false" data-sw="ac"><span>AC</span><i class="knob" aria-hidden="true"></i></button>
+          <button class="row" role="switch" aria-checked="false" data-sw="wash"><span>Washroom lights</span><i class="knob" aria-hidden="true"></i></button>
+          <a class="all" href="product.html?id=switch">Smart Switch Module Panel <i aria-hidden="true">→</i></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mdev" aria-labelledby="mdev-h">
+    <h2 id="mdev-h">The devices <em>behind it</em></h2>
+    <ul class="dlist">
+      <li><a href="product.html?id=lock"><img src="assets/tour/products/lock.webp" alt="" loading="lazy" width="750" height="500"><span><b>Smart Door Lock</b>Unlock it and share one-time codes</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="product.html?id=cam"><img src="assets/tour/products/cam.webp" alt="" loading="lazy" width="750" height="500"><span><b>Smart Camera 2K</b>Watch live and talk through it</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="product.html?id=cob"><img src="assets/tour/products/cob.webp" alt="" loading="lazy" width="750" height="500"><span><b>Smart COB Light</b>Dim it, from warm white to daylight</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="product.html?id=curtain"><img src="assets/tour/products/curtain.webp" alt="" loading="lazy" width="750" height="500"><span><b>Smart Curtain</b>Opens at sunrise, closes at sunset</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="product.html?id=switch"><img src="assets/tour/products/switch.webp" alt="" loading="lazy" width="750" height="500"><span><b>Smart Switch Module Panel</b>Geyser and AC from anywhere</span><i aria-hidden="true">→</i></a></li>
+      <li><a href="product.html?id=hub"><img src="assets/tour/products/hub.webp" alt="" loading="lazy" width="750" height="500"><span><b>Nivaas Hub</b>Scenes that run without the internet</span><i aria-hidden="true">→</i></a></li>
+    </ul>
+    <p class="note">Pictures are illustrative.</p>
+  </section>
+</div>
+
+<!-- shared by both: how a tap in another city reaches the house (a point of light runs along the line) -->
 <section class="band" id="reach" aria-labelledby="reach-h"><div class="inn">
   <div class="head"><h2 class="t" id="reach-h">How it reaches <em>home</em></h2>
   <p class="lede">The app talks to your house over the internet. As long as the house is online and your phone has a signal or Wi‑Fi, every device is a tap away, in the same city or on another continent.</p></div>
@@ -134,6 +308,10 @@
 
 </main>
 
+<!-- phones only: the same WhatsApp button, kept at the bottom of the screen once the app part has
+     scrolled away, until the panel above is in view (js/app.js) -->
+<div class="wabar" id="wabar"><a class="btn" data-wa="Hello Nivaas, I would like to book a free home visit." target="_blank" rel="noopener">Book a free home visit</a></div>
+
 <footer><div class="inn">
   <span class="fw">Nivaas</span>
   <span>Smart locks · Cameras · Switch panels · Curtains · Lighting</span>
@@ -142,7 +320,7 @@
 
 <!-- business settings: the WhatsApp number -->
 <script src="js/config.js?v=12"></script>
-<!-- the phone demo and menu (the same script as the other pages) -->
-<script src="js/app.js?v=12"></script>
+<!-- the app page's two interfaces and the menu (the same script as the other pages) -->
+<script src="js/app.js?v=13"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /* Nivaas Smart Home: products, the rooms' product lists, chapters, products page, product page,
-   the app page's phone demo and scroll tracking. Shared by the home page (index.html, with the
+   the app page's two interfaces and scroll tracking. Shared by the home page (index.html, with the
    house film), the products page (products.html), the product page (product.html?id=lock) and the
    app page (app.html): each part runs only on the page that has its elements. The house film
    itself is js/tour.js; it reads the scroll position through window.NV.
@@ -106,48 +106,117 @@ if(pd){
   }
 }
 
-/* ---------- app page (app.html): the drawn phone ---------- */
-// Its switches change the pictures: the living room behind the phone (lights, curtains) and the
-// porch light in its front-door camera. The lock only changes its own label. Scenes set several at
-// once; "Good night" leaves the lock alone, because nothing on the site says a scene can lock it.
-const demo=$('#demo');
-if(demo){
-  const st={porch:false,living:false,curtains:true,lock:true};
-  const SCENES={home:{porch:true,living:true,curtains:true},night:{porch:false,living:false,curtains:false}};
-  const show=()=>{
-    $$('[data-sw]').forEach(b=>{
-      const on=st[b.dataset.sw];
-      b.setAttribute('aria-checked',on);
-      b.querySelector('span').textContent=on?b.dataset.on:b.dataset.off;
-    });
-    // the room has four pictures: curtains open or closed, lights on or off
-    const room=`${st.curtains?'open':'closed'}-${st.living?'on':'off'}`;
-    $$('[data-bg]').forEach(i=>i.classList.toggle('show',i.dataset.bg===room));
-    $$('[data-cam]').forEach(i=>i.classList.toggle('show',i.dataset.cam===(st.porch?'on':'off')));
+/* ---------- app page (app.html): two interfaces for one illustrative house ---------- */
+// Laptops get .lap: a drawn phone pinned beside the rooms, turning to a new screen at each scroll
+// step. Phones get .mob: the page works like the app. css/style.css shows one or the other; both run
+// on the one set of switches below, so the house is the same whichever is on screen.
+const lap=$('#lap');
+if(lap){
+  // every switch in the house as it starts: lights off, curtains open, door locked
+  const st={porch:false,living:0,bed:false,wash:false,lcurt:true,bcurt:true,lock:true,
+            geyser:false,ac:false,talk:false,sunrise:true,sunset:true};
+  let lastLevel=100;   // switched back on, the living-room lights return to their last brightness
+  // "Good night" leaves the lock alone: nothing on the site says a scene can lock the door
+  const SCENES={home:{porch:true,living:100,bed:true,lcurt:true,bcurt:true},
+                night:{porch:false,living:0,bed:false,wash:false,lcurt:false,bcurt:false}};
+
+  // Each room's pictures, bottom layer first. A layer names the switches that show it ("!" = when
+  // off). Its opacity is the product of them, and the dimmer counts as its brightness, so the lit
+  // photo fades in as the slider rises.
+  const VIEWS={
+    living:[['3-living-off'],['3-living-closed-off','!lcurt'],['3-living-on','lcurt living'],['3-living-closed-on','!lcurt living']],
+    door:[['1-door-off'],['1-door-on','porch']],
+    bedroom:[['4-bedroom-off'],['4-bedroom-closed-off','!bcurt'],['4-bedroom-on','bcurt bed'],['4-bedroom-closed-on','!bcurt bed']],
+    washroom:[['5-washroom-off'],['5-washroom-on','wash']],
+    garden:[['0-garden-on']],
   };
-  let touched=false;
-  demo.addEventListener('click',e=>{
-    const b=e.target.closest('[data-sw],[data-scene]');
+  // Full-screen backgrounds (data-big) use the tour's 1920 px photos, the rest 960 px copies. All are
+  // lazy, so the interface that is hidden never downloads its pictures.
+  $$('[data-view]').forEach(v=>v.insertAdjacentHTML('afterbegin',VIEWS[v.dataset.view].map(([f,when])=>
+    `<img src="${'big' in v.dataset?`assets/tour/web/photos/${f}-1920.webp`:`assets/app/${f}.webp`}" alt="" loading="lazy"${when?` data-if="${when}"`:''}>`).join('')));
+
+  const amount=k=>typeof st[k]==='number'?st[k]/100:st[k]?1:0;
+  const shown=when=>when.split(' ').reduce((a,c)=>a*(c[0]==='!'?1-amount(c.slice(1)):amount(c)),1);
+  // draw the state everywhere: pictures, switches, buttons, labels, sliders, the padlock and curtains
+  function show(){
+    $$('[data-if]').forEach(e=>e.style.opacity=shown(e.dataset.if));
+    $$('[data-sw]').forEach(b=>b.setAttribute('aria-checked',!!st[b.dataset.sw]));
+    $$('[data-flip][aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',!!st[b.dataset.flip]));
+    $$('[data-set]').forEach(b=>{const [k,v]=b.dataset.set.split(':');b.setAttribute('aria-pressed',String(st[k])===v)});
+    $$('[data-say]').forEach(e=>{const v=st[e.dataset.say];e.textContent=v?e.dataset.yes.replace('{n}',v):e.dataset.no});
+    $$('[data-dim]').forEach(r=>{r.value=st[r.dataset.dim];r.style.setProperty('--v',st[r.dataset.dim]+'%')});
+    $$('[data-class]').forEach(e=>{const [c,k]=e.dataset.class.split(':');e.classList.toggle(c,!!st[k])});
+  }
+  function scene(name){
+    Object.assign(st,SCENES[name]);
+    $$(`[data-scene=${name}]`).forEach(b=>{b.classList.add('done');setTimeout(()=>b.classList.remove('done'),1600)});
+  }
+
+  // data-sw / data-flip toggle a switch (the dimmer goes between off and its last level), data-set
+  // sets one, data-scene runs a scene, data-act="code" says a visitor's code is ready
+  let touched=false,codeTimer;
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-sw],[data-flip],[data-set],[data-scene],[data-act]');
     if(!b)return;
     touched=true;
-    if(b.dataset.sw)st[b.dataset.sw]=!st[b.dataset.sw];
-    else Object.assign(st,SCENES[b.dataset.scene]);
+    const k=b.dataset.sw||b.dataset.flip;
+    if(k)st[k]=typeof st[k]==='number'?(st[k]?0:lastLevel):!st[k];
+    if(b.dataset.set){const [k2,v]=b.dataset.set.split(':');st[k2]=v==='true'}
+    if(b.dataset.scene)scene(b.dataset.scene);
+    if(b.dataset.act==='code'){
+      $$('[data-msg=code]').forEach(m=>m.textContent='A one-time code is ready to share with your visitor.');
+      clearTimeout(codeTimer);
+      codeTimer=setTimeout(()=>$$('[data-msg=code]').forEach(m=>m.textContent=''),6000);
+    }
     show();
   });
-  // The room starts dark. The first time the phone is in view, it runs "Welcome home" by itself
-  // after a moment, so the visitor sees the lights come on from the phone before touching anything.
-  const welcome=$('[data-scene=home]');
-  const io=new IntersectionObserver(([e])=>{
-    if(!e.isIntersecting)return;
+  document.addEventListener('input',e=>{
+    const r=e.target.closest('[data-dim]');
+    if(!r)return;
+    touched=true;
+    st[r.dataset.dim]=+r.value;
+    if(+r.value)lastLevel=+r.value;
+    show();
+  });
+  show();
+
+  // The house starts dark. The first time either interface's home screen is in view, it presses
+  // "Welcome home" by itself after a moment, so the lights are seen coming on before anyone taps.
+  const io=new IntersectionObserver(es=>{
+    const e=es.find(x=>x.isIntersecting);
+    if(!e)return;
     io.disconnect();
     setTimeout(()=>{
       if(touched)return;
-      welcome.classList.add('tap');
-      Object.assign(st,SCENES.home);show();
-      setTimeout(()=>welcome.classList.remove('tap'),900);
+      const b=e.target.querySelector('.scn [data-scene=home]');
+      b.classList.add('tap');
+      setTimeout(()=>b.classList.remove('tap'),900);
+      scene('home');show();
     },1400);
-  },{threshold:.6});
-  io.observe(demo);
+  },{threshold:.5});
+  [$('#ldemo'),$('#mdemo')].forEach(d=>io.observe(d));
+
+  // laptop: the step crossing the middle of the window turns the phone to its screen (data-pane) and
+  // the background to its room (data-bg)
+  const steps=$$('.ch'),panes=$$('.pane'),rooms=$$('.lbg>[data-bg]');
+  const turn=s=>{
+    steps.forEach(x=>x.classList.toggle('cur',x===s));
+    panes.forEach(p=>p.classList.toggle('on',p.dataset.pane===s.dataset.pane));
+    rooms.forEach(r=>r.classList.toggle('on',r.dataset.bg===s.dataset.bg));
+  };
+  const sio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&turn(e.target)),{rootMargin:'-50% 0px -50% 0px'});
+  steps.forEach(s=>sio.observe(s));
+  // the drawn phone shrinks to fit shorter laptop screens (the bar takes 66 px)
+  const pw=$('.pw');
+  const fit=()=>pw.style.setProperty('--k',Math.min(1,(innerHeight-96)/pw.offsetHeight||1));
+  addEventListener('resize',fit);fit();
+
+  // phones: the WhatsApp bar shows once the app part has scrolled away, and hides at the panel
+  const bar=$('#wabar');
+  let past=false,atPanel=false;
+  const bt=()=>bar.classList.toggle('show',past&&!atPanel);
+  new IntersectionObserver(([e])=>{past=!e.isIntersecting&&e.boundingClientRect.top<0;bt()}).observe($('#mdemo'));
+  new IntersectionObserver(([e])=>{atPanel=e.isIntersecting;bt()}).observe($('.cta'));
 }
 
 /* WhatsApp buttons: <a data-wa="message"> opens a chat with the business with the message already
