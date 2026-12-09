@@ -56,6 +56,9 @@ const lead = $('.wlead'), leadLine = lead.querySelector('line'), leadEnd = lead.
 const scrimL = $('.wscrim.l'), scrimR = $('.wscrim.r');
 const nav = document.getElementById('nav'), prog = document.getElementById('prog');
 const pad = n => String(n).padStart(2, '0');
+// the phone menu covers the walk while it is open (css/style.css), and the walk then stays still
+const menu = document.getElementById('menu');
+const menuOpen = () => { try { return !!menu && menu.matches(':popover-open') } catch (e) { return false } };
 
 // the rooms as chapters in the top bar (wide laptop windows), each opening its room
 const chapters = document.getElementById('chapters');
@@ -289,7 +292,7 @@ const steer = k => { if (k >= 0 && (!glide || glide.k !== k)) glideTo(k) };
 // scrolling below the walk stays ordinary, and is settled onto a step if it ends inside the walk.
 const wh = {last: -1e9, dir: 0, sum: 0, done: false, mine: false, mags: [], rising: false};
 addEventListener('wheel', e => {
-  if (e.ctrlKey || !S) return;   // ctrl + wheel, or a pinch on a trackpad, is zooming
+  if (e.ctrlKey || !S || menuOpen()) return;   // ctrl + wheel, or a pinch on a trackpad, is zooming
   const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
   if (!dy || Math.abs(e.deltaX) > Math.abs(dy)) return;   // sideways (back and forward swipes)
   const dir = Math.sign(dy), m = wh.mags;
@@ -313,7 +316,7 @@ addEventListener('wheel', e => {
 // Keys: the arrows, Page Up and Down, and the space bar (Shift + space goes back). Not while typing,
 // and the space bar still presses a focused button.
 addEventListener('keydown', e => {
-  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || menuOpen()) return;
   const el = e.target;
   if (el.closest && el.closest('input,textarea,select,[contenteditable]')) return;
   if (e.key === ' ' && el.closest && el.closest('button,summary,[role=button]')) return;

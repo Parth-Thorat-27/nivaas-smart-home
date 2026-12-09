@@ -1,8 +1,9 @@
 /* Nivaas Smart Home styles.
    Look: a film about a house at dusk. The walkthrough's photos fill the screen and each room's
-   words are set over them like titles, in a high-contrast serif, on a soft gradient rather than in
-   cards. The controls are drawn as the product itself: a black glass switch plate whose LEDs glow
-   amber when a device is on. Light grain over the photos keeps them from looking too clean.
+   words are set over them like titles, in a light grotesk (Clash Grotesk Light), on a soft gradient
+   rather than in cards. A high-contrast serif (Bodoni Moda) is kept for the name and for small
+   italic touches. The controls are drawn as the product itself: a black glass switch plate whose
+   LEDs glow amber when a device is on. Light grain over the photos keeps them from looking too clean.
    Amber means "on"; everything else is warm white on near-black. Light mode (further down) is the
    same house by day: ink on dimmed ivory. Every colour below is a token, so the two themes differ only
    in the tokens and in what the photos fade into. */
@@ -28,7 +29,10 @@
   --screen:linear-gradient(#15130f,#0b0a09);   /* the drawn phone's screen */
   --tshadow:0 2px 30px rgba(0,0,0,.35);        /* behind titles set over a photo */
   --photo-text:#f3eee6;           /* words printed on a photo: light in both themes, as the photos are at dusk */
-  --display:"Bodoni Moda",Didot,"Bodoni 72","Times New Roman",serif;
+  /* every title, in Light (300). Until the font arrives, titles show in Manrope, the body face, which
+     is already loading. Clash Grotesk has no italic, so the words in a title's <em> stay upright. */
+  --title:"Clash Grotesk",Manrope,system-ui,sans-serif;
+  --display:"Bodoni Moda",Didot,"Bodoni 72","Times New Roman",serif;   /* the name, and the italic touches */
   --sans:Manrope,system-ui,sans-serif;
   --pad:clamp(20px,5vw,84px);
 }
@@ -44,8 +48,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* text for screen readers only */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 ::selection{background:var(--amber);color:var(--bg)}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02;letter-spacing:-.015em;margin:0;text-wrap:balance}
-h1 em,h2 em,h3 em{font-style:italic}
+/* A title's width is set in em, never ch: ch is measured from whichever font has arrived, so a
+   title could wrap one way on one visit and another way on the next. 0.614 em is one ch of the
+   titles' font, so 11 characters' width is 6.75 em. */
+h1,h2,h3{font-family:var(--title);font-weight:300;line-height:1.02;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1 em,h2 em,h3 em{font-style:normal}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 26px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;letter-spacing:.04em;text-decoration:none;transition:background .25s,color .25s}
 .btn:hover{background:transparent;color:var(--ink)}
@@ -81,7 +88,7 @@ nav .in{display:flex;align-items:center;gap:28px;height:66px;padding:0 var(--pad
 .band{padding:clamp(96px,12vw,180px) var(--pad);border-top:1px solid var(--line)}
 .inn{max-width:1320px;margin:0 auto}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 64px;margin-bottom:56px}
-h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
+h2.t{font-size:clamp(48px,6.4vw,104px);max-width:7.4em}
 .lede{margin:0;max-width:40ch;color:var(--mute);font-size:17px}
 .note{margin:56px 0 0;font-size:13px;color:var(--mute)}
 
@@ -104,12 +111,12 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
   linear-gradient(to top,var(--bg) 0%,rgba(var(--bg-rgb),.86) 28%,rgba(var(--bg-rgb),.3) 62%,rgba(var(--bg-rgb),.6) 100%),
   linear-gradient(to right,rgba(var(--bg-rgb),.55) 0%,rgba(var(--bg-rgb),0) 60%)}
 .phead .inn{width:100%}
-.phead h1{font-size:clamp(56px,9vw,150px);max-width:10ch;text-shadow:var(--tshadow)}
+.phead h1{font-size:clamp(56px,9vw,150px);max-width:6.15em;text-shadow:var(--tshadow)}
 .phead .lede{margin-top:28px;max-width:46ch;color:var(--soft)}
 .page #shop{border-top:0;padding-top:0}
 /* "Not sure where to start?": the WhatsApp button, centred */
 .cta{text-align:center}
-.cta h2.t{margin:0 auto;max-width:14ch}
+.cta h2.t{margin:0 auto;max-width:8.6em}
 .cta .lede{margin:24px auto 40px}
 
 /* products page: category tabs and product cards */
@@ -143,7 +150,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .crumbs a{text-decoration:none;color:var(--mute)}
 .crumbs a:hover{color:var(--ink)}
 .crumbs span{color:var(--mute)}
-.pd h1{font-size:clamp(44px,5.2vw,88px);max-width:11ch}
+.pd h1{font-size:clamp(44px,5.2vw,88px);max-width:6.75em}
 .pd .lede{margin-top:24px;max-width:44ch;font-size:18px;color:var(--soft)}
 .lbl{margin:40px 0 0;font:600 11px/1.6 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 /* the specs as a numbered sheet */
@@ -153,7 +160,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 /* where it sits in the house tour */
 .where .inn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,104px);align-items:center}
 .where .ph{aspect-ratio:4/3;margin:0}
-.where h2{font-size:clamp(38px,4.4vw,68px);max-width:12ch}
+.where h2{font-size:clamp(38px,4.4vw,68px);max-width:7.4em}
 .where .lede{margin:22px 0 34px}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--bg)}
@@ -164,24 +171,27 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .picks.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 /* an unknown or missing ?id= */
 .none{display:grid;justify-items:start;gap:26px;min-height:70vh;align-content:center;padding:140px var(--pad) 96px;max-width:1480px;margin:0 auto}
-.none h1{font-size:clamp(44px,6vw,96px);max-width:14ch}
+.none h1{font-size:clamp(44px,6vw,96px);max-width:8.6em}
 
 /* ---------- two interfaces: laptops and phones ---------- */
 /* The products, product and app pages each have a laptop interface (.lap) and a phone one (.mob),
    and the CSS shows one of them. On every page, phones and landscape screens too short for the
-   laptop layouts get a top bar with just the name, and the tab bar along the bottom in place of the
-   links. The home page's house tour is one walkthrough that lays itself out for both (below), and
-   js/walk.js uses the same sizes. */
-.mob,.tabbar{display:none}
+   laptop layouts get a top bar with the name, the light and dark button and, at the top right, a
+   menu button in place of the links (the menu itself is further down). The home page's house tour
+   is one walkthrough that lays itself out for both (below), and js/walk.js and js/app.js use the
+   same sizes. */
+.mob,.burger{display:none}
 @media(max-width:899px),(max-height:519px){
   .lap{display:none}
   .mob{display:block}
   nav,nav.solid{background:var(--bg);border-bottom-color:var(--line)}
   nav .in{height:58px;padding:0 20px}
   .links,.chapters,.prog{display:none}
-  nav .theme{margin-left:auto}
-  .tabbar{display:flex}
-  body{padding-bottom:calc(61px + env(safe-area-inset-bottom))}
+  nav .theme{margin:0 -6px 0 auto}
+  .burger{display:block}
+  .menu:popover-open{display:flex}
+  /* the page stays where it is under the open menu */
+  html:has(#menu:popover-open){overflow:hidden}
   /* the products page's category bar sits under the top bar: a category's heading lands below both */
   html:has(#chipbar){scroll-padding-top:132px}
   /* the home page's walkthrough keeps the hairline along the bar's foot as its progress */
@@ -226,8 +236,8 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
    a link reached with the keyboard shows its step. */
 .js .ch .txt{opacity:0}
 .js .ch.cur .txt,.js .ch .txt:focus-within{opacity:1}
-.ch h1{font-size:clamp(52px,6.6vw,112px);max-width:9ch;text-shadow:var(--tshadow)}
-.ch h2{font-size:clamp(42px,5vw,84px);max-width:10ch;text-shadow:var(--tshadow)}
+.ch h1{font-size:clamp(52px,6.6vw,112px);max-width:5.5em;text-shadow:var(--tshadow)}
+.ch h2{font-size:clamp(42px,5vw,84px);max-width:6.15em;text-shadow:var(--tshadow)}
 .ch .txt>p:not(.k){margin:26px 0 0;max-width:40ch;font-size:17px;color:var(--soft)}
 .ch .all{margin-top:22px}
 .ch .txt>p.hint{display:flex;align-items:center;gap:14px;max-width:none;margin-top:40px;white-space:nowrap;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(var(--ink-rgb),.72)}
@@ -246,7 +256,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 
 /* ---- the app's parts, in the site's own look (amber = on), shared by both interfaces ---- */
 .ah{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 2px}
-.ah b,.ah h2{font:400 28px/1 var(--display)}
+.ah b,.ah h2{font:300 28px/1 var(--title)}
 .ah span{font-size:11px;color:var(--mute)}
 .onl{display:flex;align-items:center;gap:7px}
 .onl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--glow);box-shadow:0 0 8px var(--glow)}
@@ -300,7 +310,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .lockv .shackle{position:absolute;left:50%;top:30px;width:30px;height:34px;margin-left:-15px;border:4px solid currentColor;border-bottom:0;border-radius:15px 15px 0 0;transform:translateY(-9px);transition:transform .35s}
 .lockv.locked .shackle{transform:none}
 .lockv .body{position:absolute;left:50%;top:60px;width:46px;height:38px;margin-left:-23px;border-radius:5px;background:currentColor}
-.lockst{margin:0;text-align:center;font:400 30px/1 var(--display)}
+.lockst{margin:0;text-align:center;font:300 30px/1 var(--title)}
 .msg{min-height:18px;margin:-6px 0 0;font-size:12px;line-height:1.4;color:var(--amber);text-align:center}
 /* the living-room dimmer: a wide bar that fills amber up to the level (--v, set by js/app.js) */
 .dimw{display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
@@ -317,7 +327,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .win i:last-child{right:0}
 .win.open i{width:12%}
 .scene{position:relative;display:flex;flex-direction:column;gap:6px;width:100%;padding:16px;border:1px solid rgba(var(--ink-rgb),.28);border-radius:8px;background:var(--plate);text-align:left;transition:border-color .3s,transform .15s}
-.scene b{font:400 24px/1.1 var(--display)}
+.scene b{font:300 24px/1.1 var(--title)}
 .scene span{font-size:12px;color:var(--mute)}
 .scene i{position:absolute;top:14px;right:14px;font-style:normal;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);opacity:0;transition:opacity .3s}
 .scene:hover{border-color:rgba(var(--ink-rgb),.6)}
@@ -333,7 +343,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 /* ---- phones: the page works like the app, with no drawn phone around it ---- */
 .mob{max-width:640px;margin:0 auto;padding-top:58px}
 .mhead{padding:44px 20px 32px}
-.mhead h1{font-size:clamp(42px,12vw,58px);max-width:9ch}
+.mhead h1{font-size:clamp(42px,12vw,58px);max-width:5.5em}
 .mhead .lede{margin-top:16px;font-size:16px;color:var(--soft)}
 .mapp{display:flex;flex-direction:column;gap:14px;padding:0 20px 56px}
 .mapp .ah h2{font-size:34px}
@@ -364,30 +374,52 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .dlist b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
 .dlist i{font-style:normal;color:var(--mute)}
 
-/* ---------- phones: the tab bar, on every page ---------- */
-/* The pages in small spaced capitals; the current one is lit by a small amber dot under its name,
-   like the light on a switch. The WhatsApp button is a hairline amber frame with its words in the
-   titles' italic serif. The bar is 61 px tall (6 + 48 + 6 + the 1 px edge), which the page's bottom
-   padding and the home page's walkthrough (--S) allow for. It is a <nav> like the top bar, so it
-   undoes the top bar's top edge and border. */
-.tabbar{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:40;border-bottom:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom)) 4px;background:var(--bg);border-top:1px solid var(--line)}
-.tabbar a{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:var(--faint);transition:color .25s}
-.tabbar a:hover,.tabbar a[aria-current=page]{color:var(--ink)}
-.tabbar a[aria-current=page]::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--glow);box-shadow:0 0 8px 1px rgba(var(--glow-rgb),.7)}
-.tabbar .visit{flex:1.45;align-self:center;min-height:40px;margin-left:10px;border:1px solid rgba(var(--amber-rgb),.55);border-radius:2px;color:var(--amber);font-family:var(--display);font-style:italic;font-size:17px;font-weight:400;letter-spacing:.01em;text-transform:none;transition:background .25s,border-color .25s}
-.tabbar .visit:hover,.tabbar .visit:active{color:var(--amber);border-color:var(--amber);background:rgba(var(--amber-rgb),.1)}
+/* ---------- phones: the menu, on every page ---------- */
+/* The button at the top right is two hairlines, the lower one shorter, that cross into an X while the
+   menu is open. The menu (#menu, a popover the browser opens and closes) covers the page below the
+   top bar: the pages as large light titles, each numbered in amber, with the current one lit by a
+   small glowing dot like the light on a switch; then the WhatsApp button at the foot. The lines
+   rise into place one after another as it opens. */
+.burger{position:relative;flex:none;width:44px;height:44px;margin:0 -12px 0 -14px;padding:0;border:0;background:none;color:rgba(var(--ink-rgb),.75);transition:color .25s}
+.burger:hover{color:var(--ink)}
+.burger i{position:absolute;left:11px;top:21.25px;width:22px;height:1.5px;background:currentColor;transform-origin:right;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.burger i:first-child{transform:translateY(-4px)}
+.burger i:last-child{transform:translateY(4px) scaleX(.6)}
+html:has(#menu:popover-open) .burger{color:var(--ink)}
+html:has(#menu:popover-open) .burger i{transform-origin:center}
+html:has(#menu:popover-open) .burger i:first-child{transform:rotate(45deg)}
+html:has(#menu:popover-open) .burger i:last-child{transform:rotate(-45deg)}
+/* undoes the browser's own popover box; it shows only on phones (above) */
+.menu{position:fixed;inset:58px 0 0;width:auto;height:auto;max-width:none;max-height:none;margin:0;display:none;flex-direction:column;padding:8px 20px calc(28px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--line);background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+.menu ol{margin:0;padding:0;list-style:none;counter-reset:m}
+.menu li{border-bottom:1px solid var(--line);counter-increment:m}
+.menu ol a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;min-height:84px;padding:12px 0;font:300 clamp(34px,10vw,44px)/1.05 var(--title);letter-spacing:-.015em;text-decoration:none;color:var(--ink)}
+.menu ol a::before{content:counter(m,decimal-leading-zero);align-self:start;padding-top:.5em;font:500 11px/1 var(--sans);letter-spacing:.2em;color:var(--amber)}
+.menu ol a::after{content:"→";font:400 18px/1 var(--sans);color:var(--mute);transition:transform .25s,color .25s}
+.menu ol a:hover::after{transform:translateX(4px);color:var(--ink)}
+.menu ol a[aria-current=page]::after{content:"";width:6px;height:6px;margin-right:6px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px 2px rgba(var(--glow-rgb),.7)}
+.menu p{margin:auto 0 0;padding-top:40px;max-width:34ch;font-size:15px;color:var(--soft)}
+.menu .btn{margin-top:18px;width:100%}
+.menu:popover-open{animation:menu-in .3s ease-out both}
+.menu:popover-open :is(li,p,.btn){animation:menu-rise .7s cubic-bezier(.2,.7,.2,1) both}
+.menu:popover-open li:nth-child(2){animation-delay:.05s}
+.menu:popover-open li:nth-child(3){animation-delay:.1s}
+.menu:popover-open li:nth-child(4){animation-delay:.15s}
+.menu:popover-open :is(p,.btn){animation-delay:.2s}
+@keyframes menu-in{from{opacity:0}}
+@keyframes menu-rise{from{opacity:0;transform:translateY(16px)}}
 
 /* ---------- home page: the house tour, a photo walkthrough (js/walk.js) ---------- */
 /* The room photos stay pinned on a stage (--S tall, pinned --T from the top) while the steps scroll
    over them, one step per --S of page; js/walk.js moves the page one whole step per scroll. On
-   laptops the stage fills the window behind the clear top bar. On phones it sits between the top
-   bar and the tab bar. Upright phones see the photo as a frame at the top of the stage (--band,
+   laptops the stage fills the window behind the clear top bar. On phones it fills the screen below
+   the top bar. Upright phones see the photo as a frame at the top of the stage (--band,
    which js/walk.js sets per step) that fades into the page, with each step's card below it. Wider
    screens see the photo fill the stage with the card on its dark side (further down). Amber marks
    the device being shown. */
 .mwalk{--T:0px;--S:100svh}
 @media(max-width:899px),(max-height:519px){
-  .mwalk{--T:58px;--S:calc(100svh - 58px - 61px - env(safe-area-inset-bottom));padding-top:58px}
+  .mwalk{--T:58px;--S:calc(100svh - 58px - env(safe-area-inset-bottom));padding-top:58px}
 }
 /* With js/walk.js running, a swipe on the walk is a step rather than a pan; pinching still zooms.
    The walk places the page itself, so the browser must not nudge it when text reflows (when the
@@ -410,7 +442,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 /* the next room's name, between rooms */
 .wct{position:absolute;left:50%;top:calc(var(--band,100%) * .5);z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none;opacity:0;white-space:nowrap;transform:translate(-50%,-50%)}
 .wct .n{font-size:12px;letter-spacing:.3em;color:var(--amber)}
-.wct .nm{font-family:var(--display);font-style:italic;font-size:clamp(56px,10vw,120px);line-height:1;letter-spacing:inherit}
+.wct .nm{font-family:var(--title);font-weight:300;font-size:clamp(56px,10vw,120px);line-height:1;letter-spacing:inherit}
 /* the ring on the device being shown draws itself, then pulses */
 .wpins{z-index:2;pointer-events:none}
 .wpin{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .2s}
@@ -440,11 +472,11 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .ws{min-height:var(--S);display:flex;align-items:flex-end;padding:0 var(--pad) calc(var(--S) * .05);pointer-events:none;scroll-margin-top:calc(var(--T) - 70px)}
 .wt{width:100%;max-width:560px;pointer-events:auto}
 .mwalk .k{margin-bottom:14px}
-.wi :is(h1,h2){font-size:clamp(36px,10.6vw,52px);max-width:11ch;text-shadow:var(--tshadow)}
+.wi :is(h1,h2){font-size:clamp(36px,10.6vw,52px);max-width:6.75em;text-shadow:var(--tshadow)}
 .wi p{margin:16px 0 0;max-width:40ch;font-size:15px;color:var(--soft)}
 .wi .count{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(var(--ink-rgb),.6)}
 .wd .cat{margin:0 0 10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
-.wd h2{font-size:clamp(30px,9vw,42px);max-width:12ch}
+.wd h2{font-size:clamp(30px,9vw,42px);max-width:7.4em}
 .wd .loc{margin:8px 0 0;font-family:var(--display);font-style:italic;font-size:18px;line-height:1.35;color:var(--soft)}
 /* the catalogue product behind the device, as a button that opens its page: the product's name in
    bold capitals and "View product", in the site's solid button (warm white on dark, ink on ivory),
@@ -492,12 +524,15 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 @media(min-width:900px) and (min-height:520px){
   .ws{padding:96px var(--pad) 64px}
   .wt{max-width:440px}
+  /* a room's introduction is as wide as its title (6.75 em), which is wider than a device's card,
+     so that "answers to you" stays on one line */
+  .wi .wt{width:auto;max-width:none}
   .wct .nm{font-size:clamp(56px,10vw,170px)}
   .wspot{--r:120px}
   .mwalk .k{margin-bottom:22px}
   .wi :is(h1,h2){font-size:clamp(46px,5.6vw,92px)}
   .wi p{margin-top:24px;font-size:17px}
-  .wd h2{font-size:clamp(40px,4.4vw,68px);max-width:10ch}
+  .wd h2{font-size:clamp(40px,4.4vw,68px);max-width:6.15em}
   .wd .loc{margin-top:12px;font-size:21px}
   .wd .pl{margin-top:22px}
   .wd .d{margin-top:16px;font-size:16px}
@@ -517,7 +552,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 /* each product as a row: its picture, name, a line about it and two of its specs */
 .prow{display:grid;grid-template-columns:min(36%,180px) minmax(0,1fr);gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .prow img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
-.prow b{display:block;font:400 22px/1.1 var(--display)}
+.prow b{display:block;font:300 22px/1.1 var(--title);text-wrap:balance}
 .prow span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:13px;line-height:1.45;color:var(--mute)}
 .prow em{display:block;margin-top:8px;font-style:normal;font-size:12px;color:var(--amber)}
 .prow em i{font-style:normal;white-space:nowrap}
@@ -534,13 +569,13 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .dots i{width:20px;height:2px;background:rgba(var(--ink-rgb),.25);transition:background .3s}
 .dots i.on{background:var(--amber)}
 .mpt{padding:18px 20px 0}
-.mpt h1{font-size:clamp(40px,11vw,54px);max-width:11ch}
+.mpt h1{font-size:clamp(40px,11vw,54px);max-width:6.75em}
 .mpt .lede{margin-top:14px;font-size:16px;color:var(--soft)}
 /* where it sits in the house, as one card that opens the tour at that room */
 .inh{display:block;margin-top:30px;padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);text-decoration:none;transition:border-color .25s}
 .inh:hover{border-color:rgba(var(--ink-rgb),.45)}
 .inh .k{margin-bottom:10px}
-.inh b{display:block;font:400 28px/1.1 var(--display)}
+.inh b{display:block;font:300 28px/1.1 var(--title)}
 .inh>span{display:flex;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
 .inh>span i{font-style:normal;color:var(--amber)}
 .mmore{padding:56px 0 8px}
@@ -556,12 +591,12 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 @keyframes signal-down{0%{top:0;opacity:0}8%{opacity:1}88%{opacity:1}100%{top:calc(100% - 7px);opacity:0}}
 .path li{position:relative;padding-top:44px}
 .path li::before{content:"";position:absolute;top:0;left:0;width:11px;height:11px;border:1px solid rgba(var(--ink-rgb),.55);border-radius:50%;background:var(--bg)}
-.path b{display:block;font:400 34px/1.08 var(--display)}
+.path b{display:block;font:300 34px/1.08 var(--title)}
 .path span{display:block;margin-top:12px;max-width:32ch;color:var(--mute)}
 
 /* no internet, and voice: two columns */
 .duo .inn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(56px,8vw,140px)}
-.duo h2{font-size:clamp(38px,4.4vw,68px);max-width:12ch}
+.duo h2{font-size:clamp(38px,4.4vw,68px);max-width:7.4em}
 .duo .lede{margin:22px 0 26px}
 
 /* home page: the app page in brief, over the garden at dusk */

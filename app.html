@@ -17,6 +17,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- the titles' typeface, Clash Grotesk Light, from Fontshare (Indian Type Foundry's free fonts, licensed
+     for commercial websites). The licence does not allow the font files in a public repository, so
+     they are not copied into this one. -->
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@300&display=swap" rel="stylesheet">
 <!-- Before anything is drawn: "js" on <html> lets the CSS hide text that the scripts will reveal
      (without scripts it stays visible), and data-theme picks light or dark: the visitor's own choice
      from the button in the top bar if they made one (js/app.js), otherwise the device's setting. -->
@@ -26,7 +32,7 @@ document.documentElement.className = "js";
   document.documentElement.dataset.theme = t === "light" || t === "dark" ? t : matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark" }
 </script>
 <!-- the same stylesheet and script as the other pages; raise ?v= on all four together -->
-<link rel="stylesheet" href="css/style.css?v=20">
+<link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body class="page">
 <a class="skip" href="#main">Skip to the page</a>
@@ -34,6 +40,7 @@ document.documentElement.className = "js";
   <a class="logo" href="index.html">Nivaas</a>
   <div class="links" id="links"><a href="index.html">Home tour</a><a href="products.html">Products</a><a href="app.html" aria-current="page">Mobile app</a><a href="index.html#how">How it works</a></div>
   <button class="theme" id="theme" type="button" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="theme-cut"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="cut" cx="17.5" cy="6.5" r="6.5"/></mask><circle class="disc" cx="12" cy="12" r="7.5" mask="url(#theme-cut)"/><path class="rays" d="M12 1.5V4M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button>
+  <button class="burger" id="burger" type="button" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
 </div></nav>
 
 <main id="main">
@@ -312,8 +319,14 @@ document.documentElement.className = "js";
 
 </main>
 
-<!-- phones: the pages along the bottom of the screen, and the WhatsApp button -->
-<nav class="tabbar" aria-label="Pages"><a href="index.html">Tour</a><a href="products.html">Products</a><a href="app.html" aria-current="page">App</a><a class="visit" data-wa="Hello Nivaas, I would like to book a free home visit." target="_blank" rel="noopener">Book a visit</a></nav>
+<!-- phones: the menu behind the two lines at the top right, with the pages and the WhatsApp button.
+     It is a popover, so the browser opens and closes it (the button, a tap outside it, Esc) even
+     without scripts; js/app.js closes it when one of its links is followed. -->
+<div class="menu" id="menu" popover role="navigation" aria-label="Menu">
+  <ol><li><a href="index.html">Home tour</a></li><li><a href="products.html">Products</a></li><li><a href="app.html" aria-current="page">Mobile app</a></li><li><a href="index.html#how">How it works</a></li></ol>
+  <p>Tell us about your home and we will suggest a setup and quote.</p>
+  <a class="btn" data-wa="Hello Nivaas, I would like to book a free home visit." target="_blank" rel="noopener">Book a free home visit</a>
+</div>
 
 <footer><div class="inn">
   <span class="fw">Nivaas</span>
@@ -324,6 +337,6 @@ document.documentElement.className = "js";
 <!-- business settings: the WhatsApp number -->
 <script src="js/config.js?v=12"></script>
 <!-- the app page's two interfaces and the menu (the same script as the other pages) -->
-<script src="js/app.js?v=19"></script>
+<script src="js/app.js?v=20"></script>
 </body>
 </html>

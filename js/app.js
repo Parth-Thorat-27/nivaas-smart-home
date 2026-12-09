@@ -5,8 +5,8 @@
    The products, product and app pages have two interfaces, one for laptops (.lap) and one for
    phones (.mob), and css/style.css shows one of them. This file fills in and runs both.
    The site is a showcase: no prices, no cart and no enquiry form (the client's choice). Its one
-   way to reach the business is a WhatsApp button (data-wa, below). Last, it runs the light and dark
-   button in every page's top bar. */
+   way to reach the business is a WhatsApp button (data-wa, below). Last, it looks after the phone
+   menu and runs the light and dark button in every page's top bar. */
 {
 // Each product's picture is assets/tour/products/<id>.webp (AI-generated, 3:2), and
 // its crop from the house tour is assets/tour/web/shop/<id>.webp (4:3).
@@ -253,6 +253,20 @@ $$('[data-wa]').forEach(a=>{
   if(/^\d{10,15}$/.test(waNumber))a.href=`https://wa.me/${waNumber}?text=${encodeURIComponent(a.dataset.wa)}`;
   else console.error('WhatsApp number missing or not digits only: fill in js/config.js');
 });
+
+/* The phone menu (#menu) is a popover: the browser opens and closes it from the button at the top
+   right, a tap outside it and Esc, scripts or not. Two things it cannot know are done here: it closes
+   when one of its links is followed, as a link to a part of the same page (How it works, say) would
+   otherwise leave it covering that part, and when the window widens into the laptop layout, which
+   has no menu. */
+const menu=$('#menu'),burger=$('#burger');
+if(menu&&menu.hidePopover){
+  const shut=()=>{try{menu.hidePopover()}catch(e){}};   // throws if it is already closed
+  // the button says whether the menu is open, for screen readers that do not work it out themselves
+  menu.addEventListener('toggle',e=>{if(burger)burger.setAttribute('aria-expanded',e.newState==='open')});
+  menu.addEventListener('click',e=>{if(e.target.closest('a'))shut()});
+  matchMedia('(min-width: 900px) and (min-height: 520px)').addEventListener('change',e=>{if(e.matches)shut()});
+}
 
 /* Light and dark. Every page follows the device's setting: the script in its <head> sets data-theme
    on <html> before anything is drawn, and css/style.css holds both themes. The button in the top bar
