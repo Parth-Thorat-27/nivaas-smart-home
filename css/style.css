@@ -4,7 +4,7 @@
    cards. The controls are drawn as the product itself: a black glass switch plate whose LEDs glow
    amber when a device is on. Light grain over the photos keeps them from looking too clean.
    Amber means "on"; everything else is warm white on near-black. Light mode (further down) is the
-   same house by day: ink on warm paper. Every colour below is a token, so the two themes differ only
+   same house by day: ink on dimmed ivory. Every colour below is a token, so the two themes differ only
    in the tokens and in what the photos fade into. */
 
 :root{
@@ -596,43 +596,45 @@ footer .inn{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
 
 /* ---------- light mode ---------- */
-/* The same house by day: ink on warm paper, with the amber deepened to bronze so that amber words
+/* The same house by day: ink on a dimmed ivory, with the amber deepened to bronze so that amber words
    stay readable. Lights that glow (LEDs, the ring on a device) stay amber. The photos are dusk shots,
-   so where words sit on one it now fades into paper rather than dark, and words printed on a photo
+   so where words sit on one it now fades into ivory rather than dark, and words printed on a photo
    (--photo-text) stay light. The drawn phone stays a black handset; its screen turns light. Set by
    the script in each page's <head> from the device's setting or the button. */
 [data-theme=light]{
   color-scheme:light;
-  --bg:#f4efe8;
-  --bg-rgb:244,239,232;
-  --bg2:#ebe4d9;
+  --bg:#e8e0cd;                   /* a dimmed ivory rather than white, softer on the eyes */
+  --bg-rgb:232,224,205;
+  --bg2:#ded4bf;
   --ink:#17140f;
   --ink-rgb:23,20,15;
   --soft:#433d35;
-  --mute:#6b6357;
-  --faint:rgba(23,20,15,.62);     /* half-strength ink would be too faint on paper to read */
+  --mute:#5f574b;
+  --faint:rgba(23,20,15,.68);     /* half-strength ink would be too faint on ivory to read */
   --line:rgba(23,20,15,.14);
-  --amber:#94530f;
-  --amber-rgb:148,83,15;
+  --amber:#874a0b;
+  --amber-rgb:135,74,11;
   --glow:#e9963a;
   --glow-rgb:233,150,58;
-  --shade-rgb:244,239,232;
-  --plate:#fffdf9;
-  --plate-on:#fbf0e0;
-  --screen:linear-gradient(#fbf8f3,#f1ebe2);
+  --shade-rgb:232,224,205;
+  --plate:#f3ecdd;                /* a paler ivory, so the switches stand out from the page */
+  --plate-on:#f3e4ca;
+  --screen:linear-gradient(#f1eadb,#e6ddc9);
   --tshadow:none;
 }
-/* the top bar is paper over the house tour too: ink words over a dusk photo would not read */
+/* the top bar is ivory over the house tour too: ink words over a dusk photo would not read */
 [data-theme=light] nav{background:rgba(var(--bg-rgb),.94);border-bottom-color:var(--line)}
-/* the tour's stage, and its dip between rooms, are paper rather than black */
+/* the tour's stage, and its dip between rooms, are ivory rather than black */
 [data-theme=light] .wstage,[data-theme=light] .wdip{background:var(--bg)}
-/* around the device being shown, the photo softens into paper a little less than it darkens at night */
+/* around the device being shown, the photo softens into ivory a little less than it darkens at night */
 [data-theme=light] .wspot{background:radial-gradient(circle at var(--x) var(--y),rgba(var(--shade-rgb),0) 0,rgba(var(--shade-rgb),0) var(--r),rgba(var(--shade-rgb),.42) calc(var(--r) * 3.4))}
 /* the gaps between the app page's four rooms; behind the laptop's last step the left-hand rooms
-   fade into paper, so their names are printed in ink */
+   fade into ivory, so their names are printed in ink */
 [data-theme=light] .mosaic{background:var(--bg)}
 [data-theme=light] .lbg .mosaic>.view:nth-child(odd) .tag{color:var(--ink);text-shadow:none}
-/* a chosen option (the bedroom curtains' Open or Close) is a white plate: bronze words on a bronze
+/* a room's "2 devices in this room": at the dark theme's strength it would be too faint on ivory */
+[data-theme=light] .wi .count{color:var(--faint)}
+/* a chosen option (the bedroom curtains' Open or Close) is a pale ivory plate: bronze words on a bronze
    tint would be too faint to read */
 [data-theme=light] .big.ghost[aria-pressed=true]{background:var(--plate)}
 /* the dimmer's level as a softer amber, so it doesn't shout on a light screen */
