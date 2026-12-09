@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nivaas Smart Home: smart locks, lighting, curtains and switches</title>
-<meta name="description" content="Walk through a smart home room by room and watch its lights switch off and on. Explore smart locks, cameras, switch panels, curtains and lighting.">
+<meta name="description" content="Walk through a smart home room by room and see the devices fitted in each: smart locks, cameras, switch panels, curtains and lighting.">
 <meta name="theme-color" content="#0b0a09">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -22,100 +22,26 @@
 <!-- "js" on <html> lets the CSS hide text that the scripts will reveal; without scripts it stays visible -->
 <script>document.documentElement.className = "js"</script>
 <!-- ?v= changes with each release so browsers fetch the new file instead of a cached one -->
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body>
 <a class="skip" href="#shop">Skip the house tour</a>
 <nav id="nav"><div class="in">
-  <a class="logo" href="#s0">Nivaas</a>
+  <a class="logo" href="#w0">Nivaas</a>
   <div class="chapters" id="chapters" aria-label="Rooms in the tour"></div>
-  <div class="links" id="links"><a href="#s0">Home tour</a><a href="products.html">Products</a><a href="app.html">Mobile app</a><a href="#how">How it works</a></div>
+  <div class="links" id="links"><a href="#w0">Home tour</a><a href="products.html">Products</a><a href="app.html">Mobile app</a><a href="#how">How it works</a></div>
 </div><i class="prog" id="prog" aria-hidden="true"></i></nav>
 
 <main id="main">
-<!-- Two interfaces for the house tour (css/style.css shows one). Laptops get the film (.lap); phones
-     get the photo walkthrough (.mob), which shows each room's devices one at a time. The products,
-     the app band, how it works and the WhatsApp panel after them are shared. -->
-
-<!-- The film: the walkthrough (drawn by js/tour.js) stays pinned full-screen while the sections
-     scroll over it. Each room has three beats: arrive (lights on), lights off, lights back on. The off and on
-     beats are empty sections with no text; data-room and data-beat tell js/tour.js what to show. -->
-<div class="lap">
-<div class="film">
-  <div class="stage" id="stage">
-    <canvas id="gl" role="img" aria-label="Walkthrough of a smart home, room by room"></canvas>
-    <div class="grain" aria-hidden="true"></div>
-    <div id="load"><div><span class="lw">Nivaas</span><div id="lbar"><i></i></div></div></div>
-  </div>
-
-  <div class="story">
-    <section class="sec hero" id="s0" data-room="0" data-beat="arrive"><div class="panel">
-      <div class="txt"><p class="k"><span>01</span>Garden</p>
-        <h1>Step inside a home <em>that answers to you</em></h1>
-        <p>Scroll to walk from the garden through every room, and watch each one switch its lights off and on.</p>
-        <p class="cue"><i></i>Scroll to walk in</p></div>
-      <div class="side"><div class="mp" data-prods="facade,cam"></div></div>
-    </div></section>
-    <section class="sec beat" id="s0-off" data-room="0" data-beat="off" aria-hidden="true"></section>
-    <section class="sec beat" id="s0-on" data-room="0" data-beat="on" aria-hidden="true"></section>
-    <section class="sec" id="s1" data-room="1" data-beat="arrive"><div class="panel">
-      <div class="txt"><p class="k"><span>02</span>Front door</p>
-        <h2>Your door <em>knows you</em></h2>
-        <p>Fingerprint, PIN, card or phone. Keep scrolling and it unlocks as you arrive, then locks itself behind you.</p></div>
-      <div class="side"><div class="mp" data-prods="lock,cob"></div></div>
-    </div></section>
-    <section class="sec beat" id="s1-off" data-room="1" data-beat="off" aria-hidden="true"></section>
-    <section class="sec beat" id="s1-on" data-room="1" data-beat="on" aria-hidden="true"></section>
-    <section class="sec" id="s2" data-room="2" data-beat="arrive"><div class="panel">
-      <div class="txt"><p class="k"><span>03</span>Entrance</p>
-        <h2>One tap to <em>welcome you home</em></h2>
-        <p>The glass switch panel by the door runs a welcome scene: entrance spots and living-room lights come on together.</p></div>
-      <div class="side"><div class="mp" data-prods="switch,cob"></div></div>
-    </div></section>
-    <section class="sec beat" id="s2-off" data-room="2" data-beat="off" aria-hidden="true"></section>
-    <section class="sec beat" id="s2-on" data-room="2" data-beat="on" aria-hidden="true"></section>
-    <section class="sec" id="s3" data-room="3" data-beat="arrive"><div class="panel">
-      <div class="txt"><p class="k"><span>04</span>Living room</p>
-        <h2>Light the room <em>for the moment</em></h2>
-        <p>Curtains that open with the sun, a slim panel light for evenings, COB spots for art and a glowing strip behind the TV.</p></div>
-      <div class="side"><div class="mp" data-prods="curtain,panel,cob,strip"></div></div>
-    </div></section>
-    <section class="sec beat" id="s3-off" data-room="3" data-beat="off" aria-hidden="true"></section>
-    <section class="sec beat" id="s3-on" data-room="3" data-beat="on" aria-hidden="true"></section>
-    <section class="sec" id="s4" data-room="4" data-beat="arrive"><div class="panel">
-      <div class="txt"><p class="k"><span>05</span>Bedroom</p>
-        <h2>Wind down <em>without getting up</em></h2>
-        <p>Dim the pendant lights, draw the curtains and leave a soft glow under the bed for night-time steps.</p></div>
-      <div class="side"><div class="mp" data-prods="dimmer,curtain,panel,strip"></div></div>
-    </div></section>
-    <section class="sec beat" id="s4-off" data-room="4" data-beat="off" aria-hidden="true"></section>
-    <section class="sec beat" id="s4-on" data-room="4" data-beat="on" aria-hidden="true"></section>
-    <section class="sec" id="s5" data-room="5" data-beat="arrive"><div class="panel">
-      <div class="txt"><p class="k"><span>06</span>Washroom</p>
-        <h2>Hot water <em>before you walk in</em></h2>
-        <p>A smart switch module schedules the geyser, the mirror light comes on to your touch and shower spots stay splash-safe.</p></div>
-      <div class="side"><div class="mp" data-prods="switch,panel,cob"></div></div>
-    </div></section>
-    <section class="sec beat" id="s5-off" data-room="5" data-beat="off" aria-hidden="true"></section>
-    <section class="sec beat" id="s5-on" data-room="5" data-beat="on" aria-hidden="true"></section>
-    <section class="sec" id="s6" data-room="6" data-beat="aerial"><div class="panel">
-      <div class="txt"><p class="k"><span>07</span>Whole home</p><h2>Every room, <em>one app</em></h2>
-        <p>Every device you have just walked past works on its own over Wi‑Fi and gets smarter together through the Nivaas hub.</p></div>
-      <div class="side"><div class="mp" data-prods="hub"></div><a class="btn" href="products.html">See all products</a></div>
-    </div></section>
-  </div>
-</div>
-<!-- js/tour.js keeps the tour's video clips here; they are drawn onto the canvas, not shown directly -->
-<div id="vids" aria-hidden="true"></div>
-</div>
-
-<!-- Phones: the photo walkthrough (js/walk.js), first shown as concepts/photo-tour/. The room photos
-     stay pinned between the top bar and the tab bar while the steps scroll over them. A room's
-     introduction (.wi) gives its lit photo (data-photo) and the point the camera pushes towards when
-     leaving it (data-exit). Each device step (.wd) after it says where the device sits in that photo
-     (data-at, fractions of its width and height) and how far to zoom in (data-z); js/app.js adds the
-     product (data-p) to its card. No video is loaded on phones. -->
-<div class="mob mwalk">
+<!-- The house tour: the photo walkthrough (js/walk.js), the same on laptops and phones. The room
+     photos stay pinned while the steps scroll over them, and each scroll (a wheel notch, a swipe, an
+     arrow key) moves exactly one step. Laptops see the photo full-screen with the card on its dark
+     side; upright phones see it as a frame at the top with the card below.
+     A room's introduction (.wi) gives its lit photo (data-photo) and the point the camera pushes
+     towards when leaving it (data-exit). Each device step (.wd) after it says where the device sits
+     in that photo (data-at, fractions of its width and height) and how far to zoom in (data-z);
+     js/app.js adds the product (data-p) to its card. -->
+<div class="mwalk">
   <div class="wstage" aria-hidden="true">
     <div class="wframes"></div>
     <!-- a pool of light on the device being shown -->
@@ -252,11 +178,9 @@
 
 <!-- business settings: the WhatsApp number -->
 <script src="js/config.js?v=12"></script>
-<!-- products, menu, WhatsApp button and scroll logic -->
-<script src="js/app.js?v=16"></script>
-<!-- house tour on laptops: the walkthrough video and photos drawn on the canvas -->
-<script src="js/tour.js?v=9"></script>
-<!-- house tour on phones: the photo walkthrough -->
-<script src="js/walk.js?v=1"></script>
+<!-- products, the device cards and the WhatsApp button -->
+<script src="js/app.js?v=17"></script>
+<!-- the house tour: the photo walkthrough -->
+<script src="js/walk.js?v=2"></script>
 </body>
 </html>

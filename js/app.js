@@ -1,18 +1,16 @@
-/* Nivaas Smart Home: products, the rooms' product lists, chapters, products page, product page,
-   the app page and scroll tracking. Shared by the home page (index.html, with the house film), the
-   products page (products.html), the product page (product.html?id=lock) and the app page
-   (app.html): each part runs only on the page that has its elements. The house film itself is
-   js/tour.js; it reads the scroll position through window.NV. The photo walkthrough that phones
-   get in its place is js/walk.js.
-   Every page has two interfaces, one for laptops (.lap) and one for phones (.mob), and
-   css/style.css shows one of them. This file fills in and runs both.
+/* Nivaas Smart Home: the products, the house tour's device cards, the products page, the product
+   page and the app page. Shared by the home page (index.html), the products page (products.html),
+   the product page (product.html?id=lock) and the app page (app.html): each part runs only on the
+   page that has its elements. The house tour itself is js/walk.js.
+   The products, product and app pages have two interfaces, one for laptops (.lap) and one for
+   phones (.mob), and css/style.css shows one of them. This file fills in and runs both.
    The site is a showcase: no prices, no cart and no enquiry form (the client's choice). Its one
    way to reach the business is a WhatsApp button (data-wa, below). */
 {
 // Each product's picture is assets/tour/products/<id>.webp (AI-generated, 3:2), and
 // its crop from the house tour is assets/tour/web/shop/<id>.webp (4:3).
-// room: the film's room (chapter number) whose crop shows it, so the product page's "See it in the
-// tour" opens that room; where: where it sits in that picture.
+// room: the tour's room (its number, from 0) whose crop shows it, so the product page's "See it in
+// the tour" opens that room; where: where it sits in that picture.
 const P=[
  {id:'lock',name:'Smart Door Lock',cat:'Security',room:1,where:'On the front door',d:'Fingerprint, PIN, RFID card, app and key — with auto-lock and tamper alarm.',s:['5 unlock modes','Visitor OTP codes','12-month battery']},
  {id:'cam',name:'Smart Camera 2K',cat:'Security',room:0,where:'On the corner of the house',d:'Indoor and outdoor cameras with colour night vision, person detection and two-way talk.',s:['2K video, pan-tilt','Person detection','SD + cloud storage']},
@@ -34,50 +32,18 @@ const pic=(p,card)=>`<figure class="ph"><img src="assets/tour/products/${p.id}.w
 // the product in its place in the house, described for screen readers ("The Smart Door Lock, on the front door")
 const inPlace=p=>`The ${p.name}, ${p.where[0].toLowerCase()+p.where.slice(1)}`;
 const tiles=list=>list.map(p=>`<a href="${page(p)}">${pic(p)}<span>${p.name}</span></a>`).join('');
-// the film's rooms, in order; a room's arrival section on the home page is #s<number>
+// the tour's rooms, in order; a room's introduction on the home page is #w<number>
 const CHAPTERS=['Garden','Front door','Entrance','Living room','Bedroom','Washroom','Whole home'];
 const pad=n=>String(n).padStart(2,'0');
-// true when the laptop interface is the one on screen (the same sizes as css/style.css)
-const LAPTOP=matchMedia('(min-width: 900px) and (min-height: 520px)');
 
-// each room's products, listed beside its title in the film, each opening its product page
-$$('[data-prods]').forEach(c=>c.innerHTML='<p class="mph">In this room</p>'+c.dataset.prods.split(',').map(id=>{const p=byId(id);return `<a href="${page(p)}"><b>${p.name}</b><span aria-hidden="true">→</span></a>`}).join(''));
-// Phones' photo walkthrough: each device card (data-p) gets its product's category above its name,
-// then the product's name, opening its page, and what it does. The card already says what the device
-// is called in this house and where it sits.
+// The house tour (js/walk.js): each device card (data-p) gets its product's category above its name,
+// then the product's name, opening its page, what it does and its three specs (laptops only). The
+// card already says what the device is called in this house and where it sits.
 $$('[data-p]').forEach(c=>{
   const p=byId(c.dataset.p);
   c.querySelector('.k').insertAdjacentHTML('afterend',`<p class="cat">${p.cat}</p>`);
-  c.insertAdjacentHTML('beforeend',`<a class="pl" href="${page(p)}">${p.name}<i aria-hidden="true">→</i></a><p class="d">${p.d}</p>`);
+  c.insertAdjacentHTML('beforeend',`<a class="pl" href="${page(p)}">${p.name}<i aria-hidden="true">→</i></a><p class="d">${p.d}</p><ul class="sp">${p.s.map(x=>`<li>${x}</li>`).join('')}</ul>`);
 });
-
-/* ---------- the film (home page) ---------- */
-const secs=$$('.sec');
-// A section counts as the current one when its middle crosses the middle of the window
-// (the film fills the window on every screen size).
-const refY=()=>innerHeight/2;
-function go(i,instant){const s=secs[i];scrollTo({top:s.getBoundingClientRect().top+scrollY+s.offsetHeight/2-refY(),behavior:instant||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-const arrival=room=>secs.findIndex(s=>+s.dataset.room===room);
-// the film's chapters in the nav, one per room, each jumping to that room's arrival;
-// js/tour.js marks the current one
-const chapters=$('#chapters');
-if(chapters){
-  chapters.innerHTML=CHAPTERS.map((c,i)=>`<button data-go="${i}">${c}</button>`).join('');
-  chapters.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(arrival(+b.dataset.go))});
-}
-// Arriving from a product page's "See it in the tour" link (index.html#s3). On laptops the browser
-// puts the section's top under the nav, which is part-way into the walk from the room before, so
-// move it to the point where the room is at rest. On phones the film is hidden, so open the same
-// room's introduction in the walkthrough (#w3). Once now and again when the page has loaded (the
-// browser may scroll to the anchor again at that point). On phones the logo links to #s0 as well,
-// and the browser can't scroll to a hidden section, so a change to #s<number> opens the room too.
-const hashRoom=()=>(location.hash.match(/^#s(\d)$/)||[])[1];
-const openRoom=n=>LAPTOP.matches?go(arrival(+n),true):$('#w'+n).scrollIntoView();
-if(secs.length&&hashRoom()!==undefined){
-  const open=()=>openRoom(hashRoom());
-  open();addEventListener('load',open);
-}
-if(secs.length)addEventListener('hashchange',()=>{if(!LAPTOP.matches&&hashRoom()!==undefined)openRoom(hashRoom())});
 
 // home page: every product in a row, each opening its product page
 const picks=$('#picks');
@@ -142,7 +108,7 @@ if(pd){
       <div><p class="k"><span>${pad(p.room+1)}</span>${room}</p>
         <h2>${p.where}</h2>
         <p class="lede">See it in place in our walk through the house, with the rest of the room's devices.</p>
-        <a class="btn ghost" href="index.html#s${p.room}">See it in the tour</a></div>
+        <a class="btn ghost" href="index.html#w${p.room}">See it in the tour</a></div>
     </div></section>
     <section class="band"><div class="inn">
       <div class="head"><h2 class="t">More <em>devices</em></h2><a class="all" href="products.html">All products <i aria-hidden="true">→</i></a></div>
@@ -160,7 +126,7 @@ if(pd){
         <p class="lede">${p.d}</p>
         <h2 class="lbl">At a glance</h2>
         <ul class="specs">${p.s.map(x=>`<li>${x}</li>`).join('')}</ul>
-        <a class="inh" href="index.html#s${p.room}"><p class="k"><span>${pad(p.room+1)}</span>${room}</p><b>${p.where}</b><span>See it in the tour <i aria-hidden="true">→</i></span></a>
+        <a class="inh" href="index.html#w${p.room}"><p class="k"><span>${pad(p.room+1)}</span>${room}</p><b>${p.where}</b><span>See it in the tour <i aria-hidden="true">→</i></span></a>
       </div>
       <section class="mmore" aria-labelledby="mm-h"><div class="mh"><h2 id="mm-h">More <em>devices</em></h2><a class="all" href="products.html">All products <i aria-hidden="true">→</i></a></div>
         <div class="picks">${tiles(more)}</div></section>
@@ -285,20 +251,4 @@ $$('[data-wa]').forEach(a=>{
   if(/^\d{10,15}$/.test(waNumber))a.href=`https://wa.me/${waNumber}?text=${encodeURIComponent(a.dataset.wa)}`;
   else console.error('WhatsApp number missing or not digits only: fill in js/config.js');
 });
-
-
-/* scroll progress through the film, as a section number: 3.5 = half way from section 3 to section 4 */
-if(secs.length){
-let cs=[];const measure=()=>{cs=secs.map(s=>s.getBoundingClientRect().top+scrollY+s.offsetHeight/2)};
-const ro0=new ResizeObserver(measure);ro0.observe(document.body);measure();
-function getF(){const y=scrollY+refY();if(y<=cs[0])return 0;for(let i=0;i<cs.length-1;i++)if(y<cs[i+1])return i+(y-cs[i])/(cs[i+1]-cs[i]);return cs.length-1}
-
-const loadMsg=m=>{const l=$('#load');if(l)l.textContent=m};
-window.NV={getF,secs,ready:false};
-// Slow is not the same as failed (a slow phone or connection), so after 20 s say only that it is slow.
-setTimeout(()=>{if(!window.NV.ready)loadMsg('The house tour is taking a while on this device. The products page already works.')},20000);
 }
-}
-
-/* fade-in story panels */
-{const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});document.querySelectorAll('.panel').forEach(p=>io.observe(p))}
