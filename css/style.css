@@ -29,8 +29,9 @@
   --screen:linear-gradient(#15130f,#0b0a09);   /* the drawn phone's screen */
   --tshadow:0 2px 30px rgba(0,0,0,.35);        /* behind titles set over a photo */
   --photo-text:#f3eee6;           /* words printed on a photo: light in both themes, as the photos are at dusk */
-  /* every title, in Light (300). Until the font arrives, titles show in Manrope, the body face, which
-     is already loading. Clash Grotesk has no italic, so the words in a title's <em> stay upright. */
+  /* every title, in Light (300), and in light mode the house tour's small words, in Medium (500; see
+     "light mode"). Until the font arrives, they show in Manrope, the body face, which is already
+     loading. Clash Grotesk has no italic, so the words in a title's <em> stay upright. */
   --title:"Clash Grotesk",Manrope,system-ui,sans-serif;
   --display:"Bodoni Moda",Didot,"Bodoni 72","Times New Roman",serif;   /* the name, and the italic touches */
   --sans:Manrope,system-ui,sans-serif;
@@ -473,7 +474,7 @@ html:has(#menu:popover-open) .burger i:last-child{transform:rotate(-45deg)}
 .wt{width:100%;max-width:560px;pointer-events:auto}
 .mwalk .k{margin-bottom:14px}
 .wi :is(h1,h2){font-size:clamp(36px,10.6vw,52px);max-width:6.75em;text-shadow:var(--tshadow)}
-.wi p{margin:16px 0 0;max-width:40ch;font-size:15px;color:var(--soft)}
+.wi p{margin:16px 0 0;max-width:24.4em;font-size:15px;color:var(--soft)}
 .wi .count{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(var(--ink-rgb),.6)}
 .wd .cat{margin:0 0 10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
 .wd h2{font-size:clamp(30px,9vw,42px);max-width:7.4em}
@@ -487,7 +488,7 @@ html:has(#menu:popover-open) .burger i:last-child{transform:rotate(-45deg)}
 .wd .pl i{font-style:normal;transition:transform .25s}
 .wd .pl:hover{background:transparent;color:var(--ink)}
 .wd .pl:hover i{transform:translateX(4px)}
-.wd .d{margin:12px 0 0;max-width:40ch;font-size:15px;color:var(--soft)}
+.wd .d{margin:12px 0 0;max-width:24.4em;font-size:15px;color:var(--soft)}
 /* the product's specs, on laptops only, each over a hairline that draws itself */
 .wd .sp{display:none;margin:14px 0 0;padding:0;list-style:none}
 .wd .sp li{position:relative;padding:8px 0;font-size:14px;color:var(--soft)}
@@ -674,6 +675,11 @@ footer .inn{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
 [data-theme=light] .lbg .mosaic>.view:nth-child(odd) .tag{color:var(--ink);text-shadow:none}
 /* a room's "2 devices in this room": at the dark theme's strength it would be too faint on ivory */
 [data-theme=light] .wi .count{color:var(--faint)}
+/* the small words over the tour's photos (a room's introduction, a device's description and specs) are
+   in the titles' font at Medium, a step heavier than the body text, so they stand clear of the photo
+   showing through the ivory (Parth's choice, 9 Dec 2026). Their widths are in em (24.4 em, which is
+   40 ch of Manrope), so the wider font does not widen them. */
+[data-theme=light] :is(.wi p:not(.k,.count),.wd .d,.wd .sp li){font-family:var(--title);font-weight:500}
 /* a chosen option (the bedroom curtains' Open or Close) is a pale ivory plate: bronze words on a bronze
    tint would be too faint to read */
 [data-theme=light] .big.ghost[aria-pressed=true]{background:var(--plate)}
