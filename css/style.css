@@ -3,17 +3,31 @@
    words are set over them like titles, in a high-contrast serif, on a soft gradient rather than in
    cards. The controls are drawn as the product itself: a black glass switch plate whose LEDs glow
    amber when a device is on. Light grain over the photos keeps them from looking too clean.
-   Amber means "on"; everything else is warm white on near-black. */
+   Amber means "on"; everything else is warm white on near-black. Light mode (further down) is the
+   same house by day: ink on warm paper. Every colour below is a token, so the two themes differ only
+   in the tokens and in what the photos fade into. */
 
 :root{
   color-scheme:dark;
   --bg:#0b0a09;
+  --bg-rgb:11,10,9;               /* the same colours as r,g,b, for see-through shades of them */
   --bg2:#14120f;
   --ink:#f3eee6;
+  --ink-rgb:243,238,230;
   --soft:#d6cfc3;                 /* body copy over the photos */
   --mute:#9d968a;
+  --faint:rgba(243,238,230,.5);   /* small links that are not the current one */
   --line:rgba(243,238,230,.14);
-  --amber:#f2b46a;                /* a light or device that is on */
+  --amber:#f2b46a;                /* amber words and lines on the page */
+  --amber-rgb:242,180,106;
+  --glow:#f2b46a;                 /* a light or device that is on: LEDs, the ring on a device */
+  --glow-rgb:242,180,106;
+  --shade-rgb:8,7,6;              /* what the house tour's photo fades into under its words */
+  --plate:#16140f;                /* the app's switches, and the same when on */
+  --plate-on:#1e1912;
+  --screen:linear-gradient(#15130f,#0b0a09);   /* the drawn phone's screen */
+  --tshadow:0 2px 30px rgba(0,0,0,.35);        /* behind titles set over a photo */
+  --photo-text:#f3eee6;           /* words printed on a photo: light in both themes, as the photos are at dusk */
   --display:"Bodoni Moda",Didot,"Bodoni 72","Times New Roman",serif;
   --sans:Manrope,system-ui,sans-serif;
   --pad:clamp(20px,5vw,84px);
@@ -39,14 +53,14 @@ h1 em,h2 em,h3 em{font-style:italic}
 
 /* ---------- nav: wordmark, the tour's rooms, links ---------- */
 nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
-nav.solid{background:rgba(11,10,9,.94);border-bottom-color:var(--line)}
+nav.solid{background:rgba(var(--bg-rgb),.94);border-bottom-color:var(--line)}
 nav .in{display:flex;align-items:center;gap:28px;height:66px;padding:0 var(--pad)}
 .logo{font-family:var(--display);font-size:19px;letter-spacing:.32em;text-transform:uppercase;text-decoration:none}
 .chapters{display:flex;gap:22px;margin:0 auto}
-.chapters a{padding:6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:rgba(243,238,230,.5);transition:color .3s}
+.chapters a{padding:6px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:var(--faint);transition:color .3s}
 .chapters a:hover,.chapters a[aria-current]{color:var(--ink)}
 .links{display:flex;gap:26px}
-.links a{text-decoration:none;font-size:13px;letter-spacing:.06em;color:rgba(243,238,230,.75);white-space:nowrap}
+.links a{text-decoration:none;font-size:13px;letter-spacing:.06em;color:rgba(var(--ink-rgb),.75);white-space:nowrap}
 .links a:hover{color:var(--ink)}
 /* progress through the house tour: a hairline along the bottom of the nav */
 .prog{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--amber);transform-origin:left;transform:scaleX(0)}
@@ -57,10 +71,10 @@ nav .in{display:flex;align-items:center;gap:28px;height:66px;padding:0 var(--pad
 
 /* words set over a photo (the app page's laptop steps), and the small line above a title */
 .txt{pointer-events:auto;will-change:opacity}
-.k{display:flex;align-items:center;gap:14px;margin:0 0 22px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,230,.72)}
+.k{display:flex;align-items:center;gap:14px;margin:0 0 22px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(var(--ink-rgb),.72)}
 .k span{color:var(--amber)}
-.k::after{content:"";width:48px;height:1px;background:rgba(243,238,230,.35)}
-.txt h1,.txt h2{text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.k::after{content:"";width:48px;height:1px;background:rgba(var(--ink-rgb),.35)}
+.txt h1,.txt h2{text-shadow:var(--tshadow)}
 .txt p{margin:26px 0 0;max-width:44ch;font-size:17px;color:var(--soft)}
 
 /* ---------- after the house tour ---------- */
@@ -87,10 +101,10 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .phead{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:min(80vh,820px);padding:150px var(--pad) clamp(56px,7vw,104px);overflow:hidden}
 .phead>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
 .phead::before{content:"";position:absolute;inset:0;z-index:-1;background:
-  linear-gradient(to top,var(--bg) 0%,rgba(11,10,9,.86) 28%,rgba(11,10,9,.3) 62%,rgba(11,10,9,.6) 100%),
-  linear-gradient(to right,rgba(11,10,9,.55) 0%,rgba(11,10,9,0) 60%)}
+  linear-gradient(to top,var(--bg) 0%,rgba(var(--bg-rgb),.86) 28%,rgba(var(--bg-rgb),.3) 62%,rgba(var(--bg-rgb),.6) 100%),
+  linear-gradient(to right,rgba(var(--bg-rgb),.55) 0%,rgba(var(--bg-rgb),0) 60%)}
 .phead .inn{width:100%}
-.phead h1{font-size:clamp(56px,9vw,150px);max-width:10ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.phead h1{font-size:clamp(56px,9vw,150px);max-width:10ch;text-shadow:var(--tshadow)}
 .phead .lede{margin-top:28px;max-width:46ch;color:var(--soft)}
 .page #shop{border-top:0;padding-top:0}
 /* "Not sure where to start?": the WhatsApp button, centred */
@@ -165,6 +179,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
   nav,nav.solid{background:var(--bg);border-bottom-color:var(--line)}
   nav .in{height:58px;padding:0 20px}
   .links,.chapters,.prog{display:none}
+  nav .theme{margin-left:auto}
   .tabbar{display:flex}
   body{padding-bottom:calc(61px + env(safe-area-inset-bottom))}
   /* the products page's category bar sits under the top bar: a category's heading lands below both */
@@ -183,7 +198,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .view{position:absolute;inset:0;overflow:hidden;background:#000}
 .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1s ease}
 .view img[data-if]{opacity:0}
-.tag{position:absolute;z-index:1;left:10px;bottom:8px;font-size:11px;font-weight:600;letter-spacing:.04em;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.tag{position:absolute;z-index:1;left:10px;bottom:8px;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--photo-text);text-shadow:0 1px 8px rgba(0,0,0,.85)}
 /* four rooms at once */
 .mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#000}
 .mosaic>.view{position:relative}
@@ -198,8 +213,8 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .lbg>.on{opacity:1}
 /* dark on the left under the words, and a little at the bottom */
 .lpin::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
-  linear-gradient(to right,rgba(11,10,9,.9) 0%,rgba(11,10,9,.62) 36%,rgba(11,10,9,.1) 66%),
-  linear-gradient(to top,rgba(11,10,9,.55) 0%,rgba(11,10,9,0) 26%)}
+  linear-gradient(to right,rgba(var(--bg-rgb),.9) 0%,rgba(var(--bg-rgb),.62) 36%,rgba(var(--bg-rgb),.1) 66%),
+  linear-gradient(to top,rgba(var(--bg-rgb),.55) 0%,rgba(var(--bg-rgb),0) 26%)}
 .lside{position:absolute;z-index:2;top:66px;bottom:0;right:var(--pad);display:flex;align-items:center}
 /* js/app.js sets --k so the phone fits shorter screens */
 .pw{transform:scale(var(--k,1));transform-origin:50% 50%}
@@ -211,20 +226,20 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
    a link reached with the keyboard shows its step. */
 .js .ch .txt{opacity:0}
 .js .ch.cur .txt,.js .ch .txt:focus-within{opacity:1}
-.ch h1{font-size:clamp(52px,6.6vw,112px);max-width:9ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
-.ch h2{font-size:clamp(42px,5vw,84px);max-width:10ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.ch h1{font-size:clamp(52px,6.6vw,112px);max-width:9ch;text-shadow:var(--tshadow)}
+.ch h2{font-size:clamp(42px,5vw,84px);max-width:10ch;text-shadow:var(--tshadow)}
 .ch .txt>p:not(.k){margin:26px 0 0;max-width:40ch;font-size:17px;color:var(--soft)}
 .ch .all{margin-top:22px}
-.ch .txt>p.hint{display:flex;align-items:center;gap:14px;max-width:none;margin-top:40px;white-space:nowrap;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,230,.72)}
+.ch .txt>p.hint{display:flex;align-items:center;gap:14px;max-width:none;margin-top:40px;white-space:nowrap;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(var(--ink-rgb),.72)}
 .hint::after{content:"";width:64px;height:1px;background:var(--amber)}
 .no-js .hint{display:none}
 
-/* the drawn phone: a black handset whose screen turns to one pane per step */
+/* the drawn phone: a black handset in both themes, whose screen turns to one pane per step */
 .phone{width:300px;padding:11px;border-radius:46px;background:#060605;border:1px solid rgba(243,238,230,.2);box-shadow:0 50px 120px -20px rgba(0,0,0,.85),inset 0 0 0 1px #000}
-.scr{position:relative;height:620px;border-radius:36px;overflow:hidden;background:linear-gradient(#15130f,#0b0a09)}
+.scr{position:relative;height:620px;border-radius:36px;overflow:hidden;background:var(--screen)}
 /* the camera cut-out at the top of the screen, and the home bar at the bottom */
 .scr::before{content:"";position:absolute;z-index:2;top:13px;left:50%;width:86px;height:25px;margin-left:-43px;border-radius:13px;background:#000}
-.scr::after{content:"";position:absolute;z-index:2;bottom:9px;left:50%;width:104px;height:4px;margin-left:-52px;border-radius:2px;background:rgba(243,238,230,.32)}
+.scr::after{content:"";position:absolute;z-index:2;bottom:9px;left:50%;width:104px;height:4px;margin-left:-52px;border-radius:2px;background:rgba(var(--ink-rgb),.32)}
 /* panes that are not showing are hidden from the keyboard and screen readers too (visibility) */
 .pane{position:absolute;inset:0;display:flex;flex-direction:column;gap:14px;padding:52px 14px 30px;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .45s,transform .45s,visibility 0s .45s}
 .pane.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s .12s,transform .5s .12s}
@@ -234,53 +249,54 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .ah b,.ah h2{font:400 28px/1 var(--display)}
 .ah span{font-size:11px;color:var(--mute)}
 .onl{display:flex;align-items:center;gap:7px}
-.onl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.onl::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--glow);box-shadow:0 0 8px var(--glow)}
 .cam{position:relative;flex:none;margin:0;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#000}
 .cam.tall{aspect-ratio:4/5}
-.cam figcaption{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:24px 10px 8px;font-size:12px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72))}
+.cam figcaption{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:24px 10px 8px;font-size:12px;color:var(--photo-text);background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72))}
 .cam b{font-weight:600}
 .live,.ah .live{display:flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
-.live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amber);animation:live 1.6s ease-in-out infinite}
+.cam .live,.view .live{color:var(--photo-text)}
+.live::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--glow);animation:live 1.6s ease-in-out infinite}
 @keyframes live{50%{opacity:.25}}
 /* talking through the camera: bars that move like a voice */
 .talk{position:absolute;z-index:1;left:50%;top:50%;display:flex;align-items:center;gap:4px;padding:10px 14px;transform:translate(-50%,-50%);border-radius:6px;background:rgba(0,0,0,.62);opacity:0;transition:opacity .3s}
-.talk i{width:3px;height:16px;background:var(--amber);animation:talk .9s ease-in-out infinite}
+.talk i{width:3px;height:16px;background:var(--glow);animation:talk .9s ease-in-out infinite}
 .talk i:nth-child(2){animation-delay:.15s}.talk i:nth-child(3){animation-delay:.3s}.talk i:nth-child(4){animation-delay:.45s}.talk i:nth-child(5){animation-delay:.6s}
-.talk span{margin-left:8px;font-size:11px;font-weight:600}
+.talk span{margin-left:8px;font-size:11px;font-weight:600;color:var(--photo-text)}
 @keyframes talk{50%{transform:scaleY(.3)}}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 /* each switch is a small black plate whose LED glows amber when it is on */
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:92px;padding:12px;border:1px solid var(--line);border-radius:8px;background:#16140f;text-align:left;transition:border-color .3s,background .3s,transform .15s}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:92px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--plate);text-align:left;transition:border-color .3s,background .3s,transform .15s}
 .tile b{font-size:13px;font-weight:600;line-height:1.25}
 .tile span{margin-top:auto;font-size:12px;color:var(--mute);transition:color .3s}
-.led{flex:none;width:7px;height:7px;border-radius:50%;background:rgba(243,238,230,.22);transition:background .3s,box-shadow .3s}
-.tile[aria-checked=true]{border-color:rgba(242,180,106,.5);background:#1e1912}
-.tile[aria-checked=true] .led,.led.on{background:var(--amber);box-shadow:0 0 10px 1px var(--amber)}
+.led{flex:none;width:7px;height:7px;border-radius:50%;background:rgba(var(--ink-rgb),.22);transition:background .3s,box-shadow .3s}
+.tile[aria-checked=true]{border-color:rgba(var(--amber-rgb),.5);background:var(--plate-on)}
+.tile[aria-checked=true] .led,.led.on{background:var(--glow);box-shadow:0 0 10px 1px var(--glow)}
 .tile[aria-checked=true] span{color:var(--amber)}
 .scn p{margin:0 0 8px;padding:0 2px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .scn div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.scn button{min-height:44px;padding:8px;border:1px solid rgba(243,238,230,.28);border-radius:8px;background:none;font-size:13px;font-weight:600;transition:border-color .25s,color .25s,transform .15s}
-.scn button:hover,.tile:hover{border-color:rgba(243,238,230,.6)}
+.scn button{min-height:44px;padding:8px;border:1px solid rgba(var(--ink-rgb),.28);border-radius:8px;background:none;font-size:13px;font-weight:600;transition:border-color .25s,color .25s,transform .15s}
+.scn button:hover,.tile:hover{border-color:rgba(var(--ink-rgb),.6)}
 .scn button.done{border-color:var(--amber);color:var(--amber)}
 .tile:active,.scn button:active,.scn button.tap{transform:scale(.96)}
 /* the "Welcome home" press the page makes by itself the first time (js/app.js) */
 .scn button.tap{border-color:var(--amber);animation:tap .9s ease-out}
-@keyframes tap{from{box-shadow:0 0 0 0 rgba(242,180,106,.55)}to{box-shadow:0 0 0 16px rgba(242,180,106,0)}}
+@keyframes tap{from{box-shadow:0 0 0 0 rgba(var(--glow-rgb),.55)}to{box-shadow:0 0 0 16px rgba(var(--glow-rgb),0)}}
 .big{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--ink);border-radius:8px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;transition:background .25s,color .25s,border-color .25s,transform .15s}
-.big.ghost{background:none;color:var(--ink);border-color:rgba(243,238,230,.32)}
+.big.ghost{background:none;color:var(--ink);border-color:rgba(var(--ink-rgb),.32)}
 .big[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:var(--bg)}
-.big.ghost[aria-pressed=true]{background:rgba(242,180,106,.12);border-color:var(--amber);color:var(--amber)}
+.big.ghost[aria-pressed=true]{background:rgba(var(--amber-rgb),.12);border-color:var(--amber);color:var(--amber)}
 .big:active{transform:scale(.97)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 /* a setting and its switch: a small plate whose square knob slides across and glows amber when on */
 .row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:46px;padding:8px 2px;border:0;border-top:1px solid var(--line);background:none;font-size:14px;text-align:left}
-.knob{position:relative;flex:none;width:46px;height:26px;border:1px solid rgba(243,238,230,.3);border-radius:5px;transition:border-color .3s}
-.knob::after{content:"";position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:3px;background:rgba(243,238,230,.45);transition:transform .3s,background .3s,box-shadow .3s}
-[role=switch][aria-checked=true] .knob{border-color:rgba(242,180,106,.6)}
-[role=switch][aria-checked=true] .knob::after{transform:translateX(20px);background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.knob{position:relative;flex:none;width:46px;height:26px;border:1px solid rgba(var(--ink-rgb),.3);border-radius:5px;transition:border-color .3s}
+.knob::after{content:"";position:absolute;top:4px;left:4px;width:16px;height:16px;border-radius:3px;background:rgba(var(--ink-rgb),.45);transition:transform .3s,background .3s,box-shadow .3s}
+[role=switch][aria-checked=true] .knob{border-color:rgba(var(--amber-rgb),.6)}
+[role=switch][aria-checked=true] .knob::after{transform:translateX(20px);background:var(--glow);box-shadow:0 0 10px var(--glow)}
 /* the front door: a padlock that glows when locked and lifts its shackle when unlocked */
-.lockv{position:relative;flex:none;width:128px;height:128px;margin:6px auto 0;border:1px solid var(--line);border-radius:50%;color:rgba(243,238,230,.7);transition:border-color .4s,box-shadow .4s,color .4s}
-.lockv.locked{border-color:rgba(242,180,106,.55);box-shadow:0 0 50px -10px rgba(242,180,106,.5);color:var(--amber)}
+.lockv{position:relative;flex:none;width:128px;height:128px;margin:6px auto 0;border:1px solid var(--line);border-radius:50%;color:rgba(var(--ink-rgb),.7);transition:border-color .4s,box-shadow .4s,color .4s}
+.lockv.locked{border-color:rgba(var(--amber-rgb),.55);box-shadow:0 0 50px -10px rgba(var(--glow-rgb),.5);color:var(--amber)}
 .lockv .shackle{position:absolute;left:50%;top:30px;width:30px;height:34px;margin-left:-15px;border:4px solid currentColor;border-bottom:0;border-radius:15px 15px 0 0;transform:translateY(-9px);transition:transform .35s}
 .lockv.locked .shackle{transform:none}
 .lockv .body{position:absolute;left:50%;top:60px;width:46px;height:38px;margin-left:-23px;border-radius:5px;background:currentColor}
@@ -289,22 +305,22 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 /* the living-room dimmer: a wide bar that fills amber up to the level (--v, set by js/app.js) */
 .dimw{display:flex;flex-direction:column;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .dimw b{font-weight:600;letter-spacing:.06em;color:var(--amber)}
-.dim{-webkit-appearance:none;appearance:none;width:100%;height:52px;margin:0;border:1px solid var(--line);border-radius:8px;background:linear-gradient(90deg,rgba(242,180,106,.85) var(--v,0%),#16140f var(--v,0%));cursor:pointer}
+.dim{-webkit-appearance:none;appearance:none;width:100%;height:52px;margin:0;border:1px solid var(--line);border-radius:8px;background:linear-gradient(90deg,rgba(var(--glow-rgb),.85) var(--v,0%),var(--plate) var(--v,0%));cursor:pointer}
 .dim::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:3px;height:52px;border:0;background:var(--ink)}
 .dim::-moz-range-thumb{width:3px;height:50px;border:0;border-radius:0;background:var(--ink)}
 .dim::-moz-range-track{background:transparent}
-/* the bedroom window: two curtains that draw apart */
+/* the bedroom window at night, in both themes: two curtains that draw apart */
 .win{position:relative;flex:none;height:150px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:radial-gradient(circle at 70% 30%,rgba(243,238,230,.5) 0 5px,rgba(0,0,0,0) 6px),linear-gradient(#1d2a40,#0d121b)}
 .win::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:6px;background:#2b2620}
 .win i{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#cfc2ac 0 7px,#b6a68e 7px 14px);transition:width 1s cubic-bezier(.4,0,.2,1)}
 .win i:first-child{left:0}
 .win i:last-child{right:0}
 .win.open i{width:12%}
-.scene{position:relative;display:flex;flex-direction:column;gap:6px;width:100%;padding:16px;border:1px solid rgba(243,238,230,.28);border-radius:8px;background:#16140f;text-align:left;transition:border-color .3s,transform .15s}
+.scene{position:relative;display:flex;flex-direction:column;gap:6px;width:100%;padding:16px;border:1px solid rgba(var(--ink-rgb),.28);border-radius:8px;background:var(--plate);text-align:left;transition:border-color .3s,transform .15s}
 .scene b{font:400 24px/1.1 var(--display)}
 .scene span{font-size:12px;color:var(--mute)}
 .scene i{position:absolute;top:14px;right:14px;font-style:normal;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);opacity:0;transition:opacity .3s}
-.scene:hover{border-color:rgba(243,238,230,.6)}
+.scene:hover{border-color:rgba(var(--ink-rgb),.6)}
 .scene.done{border-color:var(--amber)}
 .scene.done i{opacity:1}
 .scene:active{transform:scale(.98)}
@@ -355,11 +371,11 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
    padding and the home page's walkthrough (--S) allow for. It is a <nav> like the top bar, so it
    undoes the top bar's top edge and border. */
 .tabbar{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:40;border-bottom:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom)) 4px;background:var(--bg);border-top:1px solid var(--line)}
-.tabbar a{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:rgba(243,238,230,.5);transition:color .25s}
+.tabbar a{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:var(--faint);transition:color .25s}
 .tabbar a:hover,.tabbar a[aria-current=page]{color:var(--ink)}
-.tabbar a[aria-current=page]::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px 1px rgba(242,180,106,.7)}
-.tabbar .visit{flex:1.45;align-self:center;min-height:40px;margin-left:10px;border:1px solid rgba(242,180,106,.55);border-radius:2px;color:var(--amber);font-family:var(--display);font-style:italic;font-size:17px;font-weight:400;letter-spacing:.01em;text-transform:none;transition:background .25s,border-color .25s}
-.tabbar .visit:hover,.tabbar .visit:active{color:var(--amber);border-color:var(--amber);background:rgba(242,180,106,.1)}
+.tabbar a[aria-current=page]::after{content:"";position:absolute;left:50%;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--glow);box-shadow:0 0 8px 1px rgba(var(--glow-rgb),.7)}
+.tabbar .visit{flex:1.45;align-self:center;min-height:40px;margin-left:10px;border:1px solid rgba(var(--amber-rgb),.55);border-radius:2px;color:var(--amber);font-family:var(--display);font-style:italic;font-size:17px;font-weight:400;letter-spacing:.01em;text-transform:none;transition:background .25s,border-color .25s}
+.tabbar .visit:hover,.tabbar .visit:active{color:var(--amber);border-color:var(--amber);background:rgba(var(--amber-rgb),.1)}
 
 /* ---------- home page: the house tour, a photo walkthrough (js/walk.js) ---------- */
 /* The room photos stay pinned on a stage (--S tall, pinned --T from the top) while the steps scroll
@@ -387,10 +403,10 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .wdip{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 /* a pool of light on the device being shown: everything else dims */
 .wspot{--x:50%;--y:50%;--r:80px;position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;
-  background:radial-gradient(circle at var(--x) var(--y),rgba(8,7,6,0) 0,rgba(8,7,6,0) var(--r),rgba(8,7,6,.6) calc(var(--r) * 3.4))}
+  background:radial-gradient(circle at var(--x) var(--y),rgba(var(--shade-rgb),0) 0,rgba(var(--shade-rgb),0) var(--r),rgba(var(--shade-rgb),.6) calc(var(--r) * 3.4))}
 .wspot.on{opacity:1}
 /* the photo fades into the page at the foot of its frame, with a little shade at the top under the bar */
-.wstage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(8,7,6,.45) 0,rgba(8,7,6,0) 60px,rgba(8,7,6,0) calc(var(--band,100%) - 170px),rgba(8,7,6,.72) calc(var(--band,100%) - 70px),var(--bg) var(--band,100%))}
+.wstage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(var(--shade-rgb),.45) 0,rgba(var(--shade-rgb),0) 60px,rgba(var(--shade-rgb),0) calc(var(--band,100%) - 170px),rgba(var(--shade-rgb),.72) calc(var(--band,100%) - 70px),var(--bg) var(--band,100%))}
 /* the next room's name, between rooms */
 .wct{position:absolute;left:50%;top:calc(var(--band,100%) * .5);z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;pointer-events:none;opacity:0;white-space:nowrap;transform:translate(-50%,-50%)}
 .wct .n{font-size:12px;letter-spacing:.3em;color:var(--amber)}
@@ -400,23 +416,23 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .wpin{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .2s}
 .wpin.on{opacity:1;transition-duration:.4s}
 .wpin svg{position:absolute;left:-20px;top:-20px;width:40px;height:40px;overflow:visible}
-.wpin .ring{fill:none;stroke:var(--amber);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 6px rgba(242,180,106,.6));transition:stroke-dashoffset .9s cubic-bezier(.6,0,.2,1) .1s}
+.wpin .ring{fill:none;stroke:var(--glow);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 6px rgba(var(--glow-rgb),.6));transition:stroke-dashoffset .9s cubic-bezier(.6,0,.2,1) .1s}
 .wpin.on .ring{stroke-dashoffset:0}
-.wpin .dot{fill:var(--amber);opacity:0;transition:opacity .4s .6s}
+.wpin .dot{fill:var(--glow);opacity:0;transition:opacity .4s .6s}
 .wpin.on .dot{opacity:1}
-.wpin::after{content:"";position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:1px solid var(--amber);opacity:0}
+.wpin::after{content:"";position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:1px solid var(--glow);opacity:0}
 .wpin.on::after{animation:ping 2.4s cubic-bezier(.2,.7,.2,1) 1s infinite}
 @keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
 /* the wide layout only: the line from the device to its card, and the dark side the card sits on */
 .wlead,.wscrim{display:none}
 .wlead{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;overflow:visible}
-.wlead line{stroke:var(--amber);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;opacity:.75;transition:stroke-dashoffset .8s cubic-bezier(.6,0,.2,1) .45s}
-.wlead circle{fill:var(--amber);opacity:0;transition:opacity .3s 1.1s}
+.wlead line{stroke:var(--glow);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;opacity:.75;transition:stroke-dashoffset .8s cubic-bezier(.6,0,.2,1) .45s}
+.wlead circle{fill:var(--glow);opacity:0;transition:opacity .3s 1.1s}
 .wlead.on line{stroke-dashoffset:0}
 .wlead.on circle{opacity:1}
 .wlead:not(.on) line,.wlead:not(.on) circle{transition-delay:0s;transition-duration:.2s}
-.wscrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(8,7,6,.88) 0%,rgba(8,7,6,.62) 26%,rgba(8,7,6,.12) 50%,rgba(8,7,6,0) 62%)}
-.wscrim.r{opacity:0;background:linear-gradient(to left,rgba(8,7,6,.88) 0%,rgba(8,7,6,.62) 26%,rgba(8,7,6,.12) 50%,rgba(8,7,6,0) 62%)}
+.wscrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,rgba(var(--shade-rgb),.88) 0%,rgba(var(--shade-rgb),.62) 26%,rgba(var(--shade-rgb),.12) 50%,rgba(var(--shade-rgb),0) 62%)}
+.wscrim.r{opacity:0;background:linear-gradient(to left,rgba(var(--shade-rgb),.88) 0%,rgba(var(--shade-rgb),.62) 26%,rgba(var(--shade-rgb),.12) 50%,rgba(var(--shade-rgb),0) 62%)}
 /* the steps: each as tall as the stage, its card resting at the foot (upright phones). A step's top
    lands on the top of the stage when a room is opened from a link (the page otherwise keeps 70 px
    clear for the top bar). */
@@ -424,9 +440,9 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .ws{min-height:var(--S);display:flex;align-items:flex-end;padding:0 var(--pad) calc(var(--S) * .05);pointer-events:none;scroll-margin-top:calc(var(--T) - 70px)}
 .wt{width:100%;max-width:560px;pointer-events:auto}
 .mwalk .k{margin-bottom:14px}
-.wi :is(h1,h2){font-size:clamp(36px,10.6vw,52px);max-width:11ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.wi :is(h1,h2){font-size:clamp(36px,10.6vw,52px);max-width:11ch;text-shadow:var(--tshadow)}
 .wi p{margin:16px 0 0;max-width:40ch;font-size:15px;color:var(--soft)}
-.wi .count{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,230,.6)}
+.wi .count{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(var(--ink-rgb),.6)}
 .wd .cat{margin:0 0 10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
 .wd h2{font-size:clamp(30px,9vw,42px);max-width:12ch}
 .wd .loc{margin:8px 0 0;font-family:var(--display);font-style:italic;font-size:18px;line-height:1.35;color:var(--soft)}
@@ -465,6 +481,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
   .wframes,.wpins,.wlead{transform-origin:64% 50%}
   .ws{align-items:center}
   .ws.right{justify-content:flex-end}
+  [data-theme=light] .wstage::after{background:none}
 }
 /* laptops: the stage fills the window, behind the clear top bar */
 @media(min-width:900px) and (min-height:520px){
@@ -487,7 +504,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 /* the categories stay under the top bar and jump to their group; the one on screen is outlined */
 .chipbar{position:sticky;top:58px;z-index:5;display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
 .chipbar::-webkit-scrollbar{display:none}
-.chipbar a{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid rgba(243,238,230,.2);border-radius:4px;font-size:13px;font-weight:600;text-decoration:none;color:var(--soft);transition:border-color .25s,color .25s}
+.chipbar a{flex:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid rgba(var(--ink-rgb),.2);border-radius:4px;font-size:13px;font-weight:600;text-decoration:none;color:var(--soft);transition:border-color .25s,color .25s}
 .chipbar a span{font-weight:500;color:var(--mute)}
 .chipbar a.cur{border-color:var(--amber);color:var(--ink)}
 .cgroup{padding-top:36px}
@@ -507,16 +524,16 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .gal::-webkit-scrollbar{display:none}
 .gal figure{position:relative;margin:0;aspect-ratio:4/3;scroll-snap-align:start;background:var(--bg2)}
 .gal img{display:block;width:100%;height:100%;object-fit:cover}
-.gal figcaption{position:absolute;left:14px;right:14px;bottom:12px;display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(243,238,230,.88);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.gal figcaption{position:absolute;left:14px;right:14px;bottom:12px;display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--photo-text);text-shadow:0 1px 8px rgba(0,0,0,.7)}
 .dots{display:flex;justify-content:center;gap:8px;margin:14px 0 0}
-.dots i{width:20px;height:2px;background:rgba(243,238,230,.25);transition:background .3s}
+.dots i{width:20px;height:2px;background:rgba(var(--ink-rgb),.25);transition:background .3s}
 .dots i.on{background:var(--amber)}
 .mpt{padding:18px 20px 0}
 .mpt h1{font-size:clamp(40px,11vw,54px);max-width:11ch}
 .mpt .lede{margin-top:14px;font-size:16px;color:var(--soft)}
 /* where it sits in the house, as one card that opens the tour at that room */
 .inh{display:block;margin-top:30px;padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);text-decoration:none;transition:border-color .25s}
-.inh:hover{border-color:rgba(243,238,230,.45)}
+.inh:hover{border-color:rgba(var(--ink-rgb),.45)}
 .inh .k{margin-bottom:10px}
 .inh b{display:block;font:400 28px/1.1 var(--display)}
 .inh>span{display:flex;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;font-weight:600}
@@ -528,12 +545,12 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 
 /* how a tap reaches the house: three stops on a line, with a point of light running along it */
 .path{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin:0;padding:0;list-style:none}
-.path::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:rgba(243,238,230,.22)}
-.path::after{content:"";position:absolute;top:2px;left:0;width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px 3px rgba(242,180,106,.8);animation:signal 4.5s cubic-bezier(.55,0,.45,1) infinite}
+.path::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:rgba(var(--ink-rgb),.22)}
+.path::after{content:"";position:absolute;top:2px;left:0;width:7px;height:7px;border-radius:50%;background:var(--glow);box-shadow:0 0 14px 3px rgba(var(--glow-rgb),.8);animation:signal 4.5s cubic-bezier(.55,0,.45,1) infinite}
 @keyframes signal{0%{left:0;opacity:0}8%{opacity:1}88%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
 @keyframes signal-down{0%{top:0;opacity:0}8%{opacity:1}88%{opacity:1}100%{top:calc(100% - 7px);opacity:0}}
 .path li{position:relative;padding-top:44px}
-.path li::before{content:"";position:absolute;top:0;left:0;width:11px;height:11px;border:1px solid rgba(243,238,230,.55);border-radius:50%;background:var(--bg)}
+.path li::before{content:"";position:absolute;top:0;left:0;width:11px;height:11px;border:1px solid rgba(var(--ink-rgb),.55);border-radius:50%;background:var(--bg)}
 .path b{display:block;font:400 34px/1.08 var(--display)}
 .path span{display:block;margin-top:12px;max-width:32ch;color:var(--mute)}
 
@@ -545,9 +562,9 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 /* home page: the app page in brief, over the garden at dusk */
 .away{border-top:1px solid var(--line)}
 .away::before{background:
-  linear-gradient(to top,var(--bg) 0%,rgba(11,10,9,.82) 30%,rgba(11,10,9,.2) 66%,rgba(11,10,9,.6) 100%),
-  linear-gradient(to right,rgba(11,10,9,.6) 0%,rgba(11,10,9,0) 62%)}
-.away h2.t{text-shadow:0 2px 30px rgba(0,0,0,.35)}
+  linear-gradient(to top,var(--bg) 0%,rgba(var(--bg-rgb),.82) 30%,rgba(var(--bg-rgb),.2) 66%,rgba(var(--bg-rgb),.6) 100%),
+  linear-gradient(to right,rgba(var(--bg-rgb),.6) 0%,rgba(var(--bg-rgb),0) 62%)}
+.away h2.t{text-shadow:var(--tshadow)}
 .away .lede{margin-bottom:36px}
 
 /* how it works */
@@ -561,6 +578,65 @@ footer{border-top:1px solid var(--line);padding:48px var(--pad);font-size:13px;c
 footer .inn{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:18px}
 .fw{font-family:var(--display);font-size:26px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
 
+/* ---------- the light and dark button, at the end of the top bar ---------- */
+/* A moon in dark mode, a sun in light: the moon's shadow slides off and the rays open out. It is a
+   toggle for light mode (aria-pressed), set by js/app.js, which needs scripts, so without them it is
+   hidden and the page stays dark. */
+.theme{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;margin:0 -12px 0 -6px;padding:0;border:0;background:none;color:rgba(var(--ink-rgb),.75);transition:color .25s}
+.theme:hover{color:var(--ink)}
+.no-js .theme{display:none}
+.theme svg{width:19px;height:19px;overflow:visible}
+.theme .disc{fill:currentColor;transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.theme .cut{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.theme .rays{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;opacity:0;transform-box:fill-box;transform-origin:center;transform:rotate(-40deg) scale(.5);transition:opacity .3s,transform .6s cubic-bezier(.2,.7,.2,1)}
+[data-theme=light] .theme .disc{transform:scale(.58)}
+[data-theme=light] .theme .cut{transform:translate(9px,-9px)}
+[data-theme=light] .theme .rays{opacity:1;transform:none;transition-delay:.1s}
+/* switching themes crossfades the whole page (js/app.js), where the browser can */
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+
+/* ---------- light mode ---------- */
+/* The same house by day: ink on warm paper, with the amber deepened to bronze so that amber words
+   stay readable. Lights that glow (LEDs, the ring on a device) stay amber. The photos are dusk shots,
+   so where words sit on one it now fades into paper rather than dark, and words printed on a photo
+   (--photo-text) stay light. The drawn phone stays a black handset; its screen turns light. Set by
+   the script in each page's <head> from the device's setting or the button. */
+[data-theme=light]{
+  color-scheme:light;
+  --bg:#f4efe8;
+  --bg-rgb:244,239,232;
+  --bg2:#ebe4d9;
+  --ink:#17140f;
+  --ink-rgb:23,20,15;
+  --soft:#433d35;
+  --mute:#6b6357;
+  --faint:rgba(23,20,15,.62);     /* half-strength ink would be too faint on paper to read */
+  --line:rgba(23,20,15,.14);
+  --amber:#94530f;
+  --amber-rgb:148,83,15;
+  --glow:#e9963a;
+  --glow-rgb:233,150,58;
+  --shade-rgb:244,239,232;
+  --plate:#fffdf9;
+  --plate-on:#fbf0e0;
+  --screen:linear-gradient(#fbf8f3,#f1ebe2);
+  --tshadow:none;
+}
+/* the top bar is paper over the house tour too: ink words over a dusk photo would not read */
+[data-theme=light] nav{background:rgba(var(--bg-rgb),.94);border-bottom-color:var(--line)}
+/* the tour's stage, and its dip between rooms, are paper rather than black */
+[data-theme=light] .wstage,[data-theme=light] .wdip{background:var(--bg)}
+/* around the device being shown, the photo softens into paper a little less than it darkens at night */
+[data-theme=light] .wspot{background:radial-gradient(circle at var(--x) var(--y),rgba(var(--shade-rgb),0) 0,rgba(var(--shade-rgb),0) var(--r),rgba(var(--shade-rgb),.42) calc(var(--r) * 3.4))}
+/* the gaps between the app page's four rooms; behind the laptop's last step the left-hand rooms
+   fade into paper, so their names are printed in ink */
+[data-theme=light] .mosaic{background:var(--bg)}
+[data-theme=light] .lbg .mosaic>.view:nth-child(odd) .tag{color:var(--ink);text-shadow:none}
+/* a chosen option (the bedroom curtains' Open or Close) is a white plate: bronze words on a bronze
+   tint would be too faint to read */
+[data-theme=light] .big.ghost[aria-pressed=true]{background:var(--plate)}
+/* the dimmer's level as a softer amber, so it doesn't shout on a light screen */
+[data-theme=light] .dim{background:linear-gradient(90deg,rgba(var(--glow-rgb),.55) var(--v,0%),var(--plate) var(--v,0%))}
 
 /* ---------- narrower screens ---------- */
 /* the tour's rooms need about 1220 px beside the logo and the four links; below that the nav

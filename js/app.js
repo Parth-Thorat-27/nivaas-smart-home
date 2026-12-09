@@ -5,7 +5,8 @@
    The products, product and app pages have two interfaces, one for laptops (.lap) and one for
    phones (.mob), and css/style.css shows one of them. This file fills in and runs both.
    The site is a showcase: no prices, no cart and no enquiry form (the client's choice). Its one
-   way to reach the business is a WhatsApp button (data-wa, below). */
+   way to reach the business is a WhatsApp button (data-wa, below). Last, it runs the light and dark
+   button in every page's top bar. */
 {
 // Each product's picture is assets/tour/products/<id>.webp (AI-generated, 3:2), and
 // its crop from the house tour is assets/tour/web/shop/<id>.webp (4:3).
@@ -251,4 +252,31 @@ $$('[data-wa]').forEach(a=>{
   if(/^\d{10,15}$/.test(waNumber))a.href=`https://wa.me/${waNumber}?text=${encodeURIComponent(a.dataset.wa)}`;
   else console.error('WhatsApp number missing or not digits only: fill in js/config.js');
 });
+
+/* Light and dark. Every page follows the device's setting: the script in its <head> sets data-theme
+   on <html> before anything is drawn, and css/style.css holds both themes. The button in the top bar
+   switches to the other theme and remembers it on this device (localStorage "nv-theme"). Switching
+   back to the device's own setting forgets the choice, so the site follows the device again,
+   including when the device itself changes (at sunset, say). */
+const html=document.documentElement,deviceLight=matchMedia('(prefers-color-scheme: light)'),themeBtn=$('#theme');
+const deviceTheme=()=>deviceLight.matches?'light':'dark';
+let chosen=null;
+try{chosen=localStorage.getItem('nv-theme')}catch(e){}   // storage can be blocked; the device decides then
+function setTheme(t){
+  html.dataset.theme=t;
+  // the browser's own bar on phones takes the page's colour
+  const meta=$('meta[name=theme-color]');
+  if(meta)meta.content=getComputedStyle(html).getPropertyValue('--bg').trim();
+  if(themeBtn){themeBtn.setAttribute('aria-pressed',t==='light');themeBtn.title=t==='light'?'Switch to dark mode':'Switch to light mode'}
+}
+if(themeBtn)themeBtn.addEventListener('click',()=>{
+  const t=html.dataset.theme==='light'?'dark':'light';
+  chosen=t===deviceTheme()?null:t;
+  try{chosen?localStorage.setItem('nv-theme',chosen):localStorage.removeItem('nv-theme')}catch(e){}
+  // a soft crossfade between the two where the browser can, and none for reduced motion
+  if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.startViewTransition(()=>setTheme(t));
+  else setTheme(t);
+});
+deviceLight.addEventListener('change',()=>{if(!chosen)setTheme(deviceTheme())});
+setTheme(html.dataset.theme||'dark');
 }
