@@ -446,9 +446,14 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:12ch}
 .wd .cat{margin:0 0 10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
 .wd h2{font-size:clamp(30px,9vw,42px);max-width:12ch}
 .wd .loc{margin:8px 0 0;font-family:var(--display);font-style:italic;font-size:18px;line-height:1.35;color:var(--soft)}
-/* the catalogue product behind the device, opening its page */
-.wd .pl{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;margin:14px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
-.wd .pl i{font-style:normal;color:var(--amber);transition:transform .25s}
+/* the catalogue product behind the device, as a button that opens its page: the product's name in
+   bold capitals and "View product", in the site's solid button (warm white on dark, ink on ivory),
+   so it is plainly something to press. A name too long for one line wraps beside "View product". */
+.wd .pl{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;min-height:52px;margin:16px 0 0;padding:12px 18px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;line-height:1.35;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s}
+.wd .pl b{font-weight:inherit;text-wrap:balance}
+.wd .pl span{display:flex;align-items:center;gap:8px;flex:none;font-size:13px;font-weight:600;letter-spacing:.02em;text-transform:none}
+.wd .pl i{font-style:normal;transition:transform .25s}
+.wd .pl:hover{background:transparent;color:var(--ink)}
 .wd .pl:hover i{transform:translateX(4px)}
 .wd .d{margin:12px 0 0;max-width:40ch;font-size:15px;color:var(--soft)}
 /* the product's specs, on laptops only, each over a hairline that draws itself */

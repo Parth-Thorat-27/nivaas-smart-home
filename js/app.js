@@ -38,12 +38,13 @@ const CHAPTERS=['Garden','Front door','Entrance','Living room','Bedroom','Washro
 const pad=n=>String(n).padStart(2,'0');
 
 // The house tour (js/walk.js): each device card (data-p) gets its product's category above its name,
-// then the product's name, opening its page, what it does and its three specs (laptops only). The
-// card already says what the device is called in this house and where it sits.
+// then a button with the product's name and "View product" that opens its page (the client's
+// customer didn't see that the name alone was a link), what it does and its three specs (laptops
+// only). The card already says what the device is called in this house and where it sits.
 $$('[data-p]').forEach(c=>{
   const p=byId(c.dataset.p);
   c.querySelector('.k').insertAdjacentHTML('afterend',`<p class="cat">${p.cat}</p>`);
-  c.insertAdjacentHTML('beforeend',`<a class="pl" href="${page(p)}">${p.name}<i aria-hidden="true">→</i></a><p class="d">${p.d}</p><ul class="sp">${p.s.map(x=>`<li>${x}</li>`).join('')}</ul>`);
+  c.insertAdjacentHTML('beforeend',`<a class="pl" href="${page(p)}"><b>${p.name}</b><span>View product <i aria-hidden="true">→</i></span></a><p class="d">${p.d}</p><ul class="sp">${p.s.map(x=>`<li>${x}</li>`).join('')}</ul>`);
 });
 
 // home page: every product in a row, each opening its product page
