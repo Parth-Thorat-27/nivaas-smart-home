@@ -70,6 +70,12 @@ nav .in{display:flex;align-items:center;gap:28px;height:66px;padding:0 var(--pad
 .links{display:flex;gap:26px}
 .links a{text-decoration:none;font-size:13px;letter-spacing:.06em;color:rgba(var(--ink-rgb),.75);white-space:nowrap}
 .links a:hover{color:var(--ink)}
+/* laptops: the contact button at the top right ("Let's talk"), which opens a WhatsApp chat. A smaller
+   .btn: solid, 2 px corners. Phones have the same button in their menu, so it is hidden there. */
+.hello{flex:none;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 18px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;white-space:nowrap;transition:background .25s,color .25s}
+.hello i{font-style:normal;transition:transform .25s}
+.hello:hover{background:transparent;color:var(--ink)}
+.hello:hover i{transform:translateX(3px)}
 /* progress through the house tour: a hairline along the bottom of the nav */
 .prog{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--amber);transform-origin:left;transform:scaleX(0)}
 
@@ -187,7 +193,7 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:7.4em}
   .mob{display:block}
   nav,nav.solid{background:var(--bg);border-bottom-color:var(--line)}
   nav .in{height:58px;padding:0 20px}
-  .links,.chapters,.prog{display:none}
+  .links,.chapters,.prog,.hello{display:none}
   nav .theme{margin:0 -6px 0 auto}
   .burger{display:block}
   .menu:popover-open{display:flex}
@@ -689,8 +695,11 @@ footer .inn{display:flex;flex-wrap:wrap;justify-content:space-between;align-item
 /* ---------- narrower screens ---------- */
 /* the tour's rooms need about 1220 px beside the logo and the four links; below that the nav
    shows a "Home tour" link instead */
-@media(min-width:1241px){.links a[href="#w0"]{display:none}}
-@media(max-width:1240px){.chapters{display:none}.links{margin-left:auto}}
+/* The tour's seven rooms fit in the top bar, beside the four links and "Let's talk", from 1440 px wide
+   (set a little tighter up to 1599 px). Below that the bar shows a "Home tour" link instead. */
+@media(min-width:1440px){.links a[href="#w0"]{display:none}}
+@media(min-width:1440px) and (max-width:1599px){.chapters{gap:16px}.chapters a{letter-spacing:.12em}}
+@media(max-width:1439px){.chapters{display:none}.links{margin-left:auto}}
 @media(max-width:960px){
   .pd,.where .inn{grid-template-columns:1fr}
   .duo .inn{grid-template-columns:1fr}

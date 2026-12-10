@@ -33,7 +33,7 @@ document.documentElement.className = "js";
   document.documentElement.dataset.theme = t === "light" || t === "dark" ? t : matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark" }
 </script>
 <!-- the same stylesheet and script as the other pages; raise ?v= on all four together -->
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body class="page">
 <a class="skip" href="#main">Skip to the page</a>
@@ -41,6 +41,9 @@ document.documentElement.className = "js";
   <a class="logo" href="index.html">Nivaas</a>
   <div class="links" id="links"><a href="index.html">Home tour</a><a href="products.html">Products</a><a href="app.html" aria-current="page">Mobile app</a><a href="index.html#how">How it works</a></div>
   <button class="theme" id="theme" type="button" aria-label="Light mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="theme-cut"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="cut" cx="17.5" cy="6.5" r="6.5"/></mask><circle class="disc" cx="12" cy="12" r="7.5" mask="url(#theme-cut)"/><path class="rays" d="M12 1.5V4M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg></button>
+  <!-- laptops: the contact button at the top right, which opens a WhatsApp chat with the business
+       (data-wa; the number is in js/config.js). Phones have the same in their menu. -->
+  <a class="hello" data-wa="Hello Nivaas, I would like to know more about making my home smart." target="_blank" rel="noopener" title="Opens WhatsApp">Let's talk<span class="sr"> on WhatsApp</span> <i aria-hidden="true">→</i></a>
   <button class="burger" id="burger" type="button" popovertarget="menu" aria-label="Menu"><i></i><i></i></button>
 </div></nav>
 
