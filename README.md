@@ -4,12 +4,13 @@ A photo walkthrough of a smart home that moves one step per scroll (`index.html`
 
 ## Before the site goes live
 
-1. **WhatsApp number.** At the client's request (7 Dec 2026) the site is a showcase: no prices, no cart and no enquiry form. Its one way to reach the business is WhatsApp, from three places:
+1. **WhatsApp number.** At the client's request (7 Dec 2026) the site is a showcase: no prices, no cart and no enquiry form. Its one way to reach the business is WhatsApp, from four places:
    - the "Not sure where to start? / Book a free home visit" panel at the end of the home page, the products page and the app page;
    - on phones, the same button in the menu at the top right of every page;
-   - on laptops, a "Let's talk →" button at the top right of every page's top bar, which Parth asked for on 10 Dec 2026. It is a smaller copy of the site's solid buttons, and it is hidden on phones, which have the menu's button instead.
+   - on laptops, a "Let's talk →" button at the top right of every page's top bar, which Parth asked for on 10 Dec 2026. It is a smaller copy of the site's solid buttons, and it is hidden on phones, which have the menu's button instead;
+   - on every product page, an "Ask about this device →" button under the device's details ("At a glance"), with "Opens a chat with us on WhatsApp." beside it, which Parth asked for on 10 Dec 2026. On phones it runs the width of the screen.
 
-   "Book a free home visit" opens a WhatsApp chat with "Hello Nivaas, I would like to book a free home visit." already typed, and "Let's talk" with "Hello Nivaas, I would like to know more about making my home smart." The visitor still presses send. The number is `whatsapp` in `js/config.js` (digits only with the country code; set to +91 98194 14040 on 7 Dec 2026). If it is ever emptied, the button leads nowhere and the browser console says so. After changing it, raise `config.js?v=` in `index.html`, `products.html`, `product.html` and `app.html`. Any link with `data-wa="<message>"` becomes such a button (see `js/app.js`).
+   "Book a free home visit" opens a WhatsApp chat with "Hello Nivaas, I would like to book a free home visit." already typed, "Let's talk" with "Hello Nivaas, I would like to know more about making my home smart.", and "Ask about this device" with the device's name, for example "Hello Nivaas, I would like to know more about the Smart Door Lock." The visitor still presses send. The number is `whatsapp` in `js/config.js` (digits only with the country code; set to +91 98194 14040 on 7 Dec 2026). If it is ever emptied, the button leads nowhere and the browser console says so. After changing it, raise `config.js?v=` in `index.html`, `products.html`, `product.html` and `app.html`. Any link with `data-wa="<message>"` becomes such a button (see `js/app.js`).
 2. **Products.** Check every name and spec in the `P` array at the top of `js/app.js`. Each product's `room` and `where` say where its tour picture shows it.
 3. **Product photos.** See below.
 4. **Link preview.** Once the domain is known, change `og:image` in `index.html` to the full address, e.g. `https://your-domain/assets/og-image.jpg`. WhatsApp and Facebook often ignore relative paths.
@@ -34,7 +35,7 @@ At the client's request (8 Dec 2026) every page has a laptop interface and a dif
   - **What changed with it.** Booking is one tap further away than with the tab bar's button; the WhatsApp panel at the end of the home, products and app pages is unchanged. Without the bar, the tour's photos on phones reach the foot of the screen.
 - **Home page.** The photo walkthrough (see [The house tour](#the-house-tour-a-photo-walkthrough)). Laptops see the photo fill the window behind the top bar, with each card on the side of the photo that fades to dark (to ivory in light mode). Phones see it below the top bar. The products, the app band, how it works and the WhatsApp panel after the tour are the same on both.
 - **Products page.** Laptop: category tabs over a grid of cards. Phone: every product in one list of rows (picture, name, a line about it and two specs), grouped by category. A bar of the categories stays under the top bar, each jumping to its group, and the group on screen is outlined in it.
-- **Product page.** Laptop: the picture beside the details, then where it sits in the house, then more devices. Phone: the device's picture and its crop from the tour as two pictures you swipe, with dashes that follow, then the details, a card that opens the tour at its room, and more devices in a row that scrolls sideways.
+- **Product page.** Laptop: the picture beside the details and an "Ask about this device" WhatsApp button under them, then where it sits in the house, then more devices. Phone: the device's picture and its crop from the tour as two pictures you swipe, with dashes that follow, then the details and the same button, a card that opens the tour at its room, and more devices in a row that scrolls sideways.
 - **App page.** See [App page](#app-page).
 
 ## The house tour: a photo walkthrough
