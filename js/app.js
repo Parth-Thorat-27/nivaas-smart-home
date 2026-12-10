@@ -96,7 +96,7 @@ if(pd){
     const room=CHAPTERS[p.room];
     // the contact button under the details, in both interfaces: a WhatsApp chat with the device's name
     // already in the message (the data-wa loop below gives it its link)
-    const ask=`<div class="ask"><a class="btn" data-wa="Hello Nivaas, I would like to know more about the ${p.name}." target="_blank" rel="noopener">Ask about this device <i aria-hidden="true">→</i></a><p>Opens a chat with us on WhatsApp.</p></div>`;
+    const ask=`<div class="ask"><a class="btn" data-wa="Hello Nivaas, I would like to know more about the ${p.name}." target="_blank" rel="noopener">Ask about this device <i aria-hidden="true">→</i></a></div>`;
     // Laptops: the picture beside the details, then where it sits in the house, then more devices.
     pd.innerHTML=`<div class="lap"><article class="pd">
       <figure class="ph"><img src="assets/tour/products/${p.id}.webp" alt="${p.name}" width="750" height="500" loading="lazy"></figure>

@@ -168,7 +168,6 @@ h2.t{font-size:clamp(48px,6.4vw,104px);max-width:7.4em}
 .ask{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:36px}
 .ask .btn i{font-style:normal;transition:transform .25s}
 .ask .btn:hover i{transform:translateX(4px)}
-.ask p{margin:0;font-size:13px;color:var(--mute)}
 .mpt .ask{margin-top:26px}   /* phones: the button runs the width of the screen */
 .mpt .ask .btn{width:100%}
 /* where it sits in the house tour */
