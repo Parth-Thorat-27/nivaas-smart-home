@@ -94,6 +94,9 @@ if(pd){
     // more devices: others in the same category first, then the rest, four in all
     const more=[...P.filter(x=>x.cat===p.cat&&x!==p),...P.filter(x=>x.cat!==p.cat)].slice(0,4);
     const room=CHAPTERS[p.room];
+    // the contact button under the details, in both interfaces: a WhatsApp chat with the device's name
+    // already in the message (the data-wa loop below gives it its link)
+    const ask=`<div class="ask"><a class="btn" data-wa="Hello Nivaas, I would like to know more about the ${p.name}." target="_blank" rel="noopener">Ask about this device <i aria-hidden="true">→</i></a><p>Opens a chat with us on WhatsApp.</p></div>`;
     // Laptops: the picture beside the details, then where it sits in the house, then more devices.
     pd.innerHTML=`<div class="lap"><article class="pd">
       <figure class="ph"><img src="assets/tour/products/${p.id}.webp" alt="${p.name}" width="750" height="500" loading="lazy"></figure>
@@ -103,6 +106,7 @@ if(pd){
         <p class="lede">${p.d}</p>
         <h2 class="lbl">At a glance</h2>
         <ul class="specs">${p.s.map(x=>`<li>${x}</li>`).join('')}</ul>
+        ${ask}
       </div>
     </article>
     <section class="band where"><div class="inn">
@@ -128,6 +132,7 @@ if(pd){
         <p class="lede">${p.d}</p>
         <h2 class="lbl">At a glance</h2>
         <ul class="specs">${p.s.map(x=>`<li>${x}</li>`).join('')}</ul>
+        ${ask}
         <a class="inh" href="index.html#w${p.room}"><p class="k"><span>${pad(p.room+1)}</span>${room}</p><b>${p.where}</b><span>See it in the tour <i aria-hidden="true">→</i></span></a>
       </div>
       <section class="mmore" aria-labelledby="mm-h"><div class="mh"><h2 id="mm-h">More <em>devices</em></h2><a class="all" href="products.html">All products <i aria-hidden="true">→</i></a></div>
